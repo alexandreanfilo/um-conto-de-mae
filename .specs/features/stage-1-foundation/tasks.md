@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 implementation in progress; 1 of 21 tasks complete.
+**Status:** Phase 1 implementation in progress; 2 of 21 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -138,6 +138,8 @@ T20 -> T21
 
 #### T2: Create the backend HTTP bootstrap
 
+**Status**: Complete
+
 **What**: Create the NestJS entrypoint, global API prefix, error mapping, redacted logging, and Jest/Supertest harness as one runtime component.
 **Where**: `apps/backend/src/bootstrap`
 **Depends on**: T1
@@ -146,12 +148,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Custom error/log behavior has tests; the API boots in a test harness and shuts down; framework boilerplate is not counted as feature coverage.
-- [ ] Required checks pass and their commands/counts are recorded. At least 4 unit and 2 HTTP cases: error mapping, redaction, startup, and shutdown.
+- [x] Custom error/log behavior has tests; the API boots in a test harness and shuts down; framework boilerplate is not counted as feature coverage.
+- [x] Required checks pass and their commands/counts are recorded. At least 4 unit and 2 HTTP cases: error mapping, redaction, startup, and shutdown.
 
 **Tests**: Unit + HTTP integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(backend): establish the HTTP runtime`
+
+**Verification**: `pnpm --filter @story/backend test:unit` passed 7 tests; `pnpm --filter @story/backend test:integration` passed 4 HTTP tests with ephemeral-port permission; root lint, typecheck, build, and formatting checks passed. The integration harness asserted the server was listening before close and stopped afterward.
 
 #### T3: Validate backend configuration
 

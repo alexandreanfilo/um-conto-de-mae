@@ -3,8 +3,29 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
     "lint": "eslint .",
+    "start": "node dist/main.js",
+    "test:integration": "jest --config jest.integration.config.cjs --runInBand",
+    "test:unit": "jest --config jest.unit.config.cjs --runInBand",
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.2.5",
+    "@nestjs/core": "11.2.5",
+    "@nestjs/platform-express": "11.2.5",
+    "express": "5.2.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "11.2.5",
+    "@types/express": "5.0.6",
+    "@types/jest": "30.0.0",
+    "@types/node": "26.6.2",
+    "@types/supertest": "7.2.1",
+    "jest": "30.5.2",
+    "supertest": "7.2.2",
+    "ts-jest": "29.4.12"
   }
 }

@@ -1,0 +1,10 @@
+.agents
+.codex
+.specs
+AGENTS.md
+coverage
+dist
+node_modules
+pnpm-lock.yaml
+ROADMAP.md
+web-build

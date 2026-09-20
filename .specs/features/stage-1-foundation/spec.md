@@ -1,6 +1,6 @@
 # Stage 1 Foundation Specification
 
-**Status:** Draft planning package; no implementation or approval is claimed.
+**Status:** Phase 1 implementation in progress; later phases remain pending.
 **Scope source:** [ROADMAP.md](../../../ROADMAP.md), stage 1 and deliveries 01–03.
 **Engineering rules:** [AGENTS.md](../../../AGENTS.md).
 
@@ -31,7 +31,7 @@ The repository has planning documents but no runnable application. Developers ne
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Planning authorization | Produce the complete specification, design proposal, and task plan; do not execute implementation tasks | The user requested planning only | Yes, user request |
+| Implementation authorization | Implement and commit Phase 1 tasks T1 through T5 locally | The user requested Phase 1 implementation | Yes, user request |
 | Architecture and test types | NestJS modules, Prisma, local storage, isolated backend unit tests, integration tests, Playwright MCP | Already required by the roadmap and AGENTS.md | Yes, existing documents |
 | Session policy | One-hour access JWT; no refresh token | Bounds the local MVP session without adding session persistence | No, proposed default |
 | Account provisioning | Local creation command; duplicate email fails without resetting password or role | Prevents rerunning setup from changing existing accounts | No, proposed default |
@@ -183,8 +183,8 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 
 | Requirement ID | Story | Tasks | Phase | Status |
 | --- | --- | --- | --- | --- |
-| FND-01 | P1: Workspace | T1, T2, T4, T20 | Planning | Pending |
-| FND-02 | P1: Workspace | T1, T4, T18 | Planning | Pending |
+| FND-01 | P1: Workspace | T1, T2, T4, T20 | Phase 1 | Implementing |
+| FND-02 | P1: Workspace | T1, T4, T18 | Phase 1 | Implementing |
 | FND-03 | P1: Workspace | T3 | Planning | Pending |
 | FND-04 | P1: Workspace | T3 | Planning | Pending |
 | FND-05 | P1: Persistence | T5 | Planning | Pending |

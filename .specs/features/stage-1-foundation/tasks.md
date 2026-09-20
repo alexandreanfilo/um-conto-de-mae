@@ -1,11 +1,11 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Draft for review; 0 implementation tasks complete.
+**Status:** Phase 1 implementation in progress; 1 of 21 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
 
-Implement these tasks with the `tlc-spec-driven` skill: activate it by name and follow its Execute flow and Critical Rules. If the skill cannot be activated, stop and tell the user. The current request authorizes planning only.
+Implement these tasks with the `tlc-spec-driven` skill: activate it by name and follow its Execute flow and Critical Rules. If the skill cannot be activated, stop and tell the user. The current request authorizes local implementation and commits for Phase 1 only.
 
 For each task, write tests from acceptance criteria, implement the deliverable, pass its gate, update task/requirement status, and make one atomic Conventional Commit including those updates. Do not batch task commits or weaken failing tests. Include only files belonging to the task; preserve unrelated workspace changes.
 
@@ -117,6 +117,8 @@ T20 -> T21
 
 #### T1: Create workspace tooling
 
+**Status**: Complete
+
 **What**: Pin the toolchain, pnpm workspaces, Turborepo, shared TypeScript/lint settings, lockfile, ignore rules, and package script conventions.
 **Where**: `Repository-root workspace tooling component`
 **Depends on**: None
@@ -125,12 +127,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] A frozen-lockfile install succeeds; workspace discovery and configuration checks pass; no secrets or generated assets are tracked.
-- [ ] Required checks pass and their commands/counts are recorded. At least 3 recorded checks: install reproducibility, workspace discovery, and lint configuration.
+- [x] A frozen-lockfile install succeeds; workspace discovery and configuration checks pass; no secrets or generated assets are tracked.
+- [x] Required checks pass and their commands/counts are recorded. At least 3 recorded checks: install reproducibility, workspace discovery, and lint configuration.
 
 **Tests**: Static configuration and install checks
 **Gate**: Bootstrap, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `chore(workspace): establish monorepo tooling`
+
+**Verification**: `pnpm install --frozen-lockfile` passed without changing the lockfile; `pnpm list --depth -1 --recursive` discovered the root plus three packages; `pnpm lint`, `pnpm typecheck`, `pnpm build`, and `pnpm format:check` passed with three package tasks each where applicable.
 
 #### T2: Create the backend HTTP bootstrap
 

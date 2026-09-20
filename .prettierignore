@@ -1,6 +1,7 @@
 .agents
 .codex
 .specs
+.env.example
 AGENTS.md
 coverage
 dist

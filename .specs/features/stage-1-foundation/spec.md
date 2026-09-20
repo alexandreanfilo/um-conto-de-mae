@@ -185,8 +185,8 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | --- | --- | --- | --- | --- |
 | FND-01 | P1: Workspace | T1, T2, T4, T20 | Phase 1 | Implementing |
 | FND-02 | P1: Workspace | T1, T4, T18 | Phase 1 | Implementing |
-| FND-03 | P1: Workspace | T3 | Planning | Pending |
-| FND-04 | P1: Workspace | T3 | Planning | Pending |
+| FND-03 | P1: Workspace | T3 | Phase 1 | Implemented |
+| FND-04 | P1: Workspace | T3 | Phase 1 | Implemented |
 | FND-05 | P1: Persistence | T5 | Planning | Pending |
 | FND-06 | P1: Persistence | T7 | Planning | Pending |
 | FND-07 | P1: Persistence | T6 | Planning | Pending |

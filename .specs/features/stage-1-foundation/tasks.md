@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 implementation in progress; 2 of 21 tasks complete.
+**Status:** Phase 1 implementation in progress; 3 of 21 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -159,6 +159,8 @@ T20 -> T21
 
 #### T3: Validate backend configuration
 
+**Status**: Complete
+
 **What**: Implement typed startup validation and the associated example environment contract.
 **Where**: `apps/backend/src/config`
 **Depends on**: T2
@@ -167,12 +169,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Missing/invalid required values stop startup with exit 1 before listening; absent provider key is accepted; error messages contain no values.
-- [ ] Required checks pass and their commands/counts are recorded. At least 8 unit boundary cases and 2 process startup cases.
+- [x] Missing/invalid required values stop startup with exit 1 before listening; absent provider key is accepted; error messages contain no values.
+- [x] Required checks pass and their commands/counts are recorded. At least 8 unit boundary cases and 2 process startup cases.
 
 **Tests**: Unit + process integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(config): validate local runtime settings`
+
+**Verification**: `pnpm --filter @story/backend test:unit` passed 20 tests, including 13 configuration cases; `pnpm --filter @story/backend test:integration` built the runtime and passed 6 tests, including 2 child-process startup failures. Both processes exited 1 without printing supplied values. Root lint, typecheck, and build passed.
 
 #### T4: Define transport contracts
 

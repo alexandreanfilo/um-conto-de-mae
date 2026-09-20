@@ -1,108 +1,253 @@
-# ROADMAP DE DESENVOLVIMENTO: "UM CONTO DE MÃE"
-**Versão:** 2.0 (MVP Local em Docker Compose — NestJS)  
-**Objetivo:** Construção de um MVP funcional rodando localmente para validar a experiência de contação de histórias infantis *screen-free*, com acervo de domínio público, tratamento de áudio via API da ElevenLabs e mixagem de sonoplastia.
+# Roadmap e plano de implementação — Um Conto de Mãe
 
----
+**Versão:** 3.0 — MVP local em Docker Compose e NestJS.
+**Data do planejamento:** 20/09/2026.
 
-### 🏛️ 1. Arquitetura do Sistema e Stack Tecnológica (MVP Local)
+Este é o documento único de planejamento do produto: reúne escopo, arquitetura, etapas, entregas, dependências e critérios de aceite. As regras obrigatórias de implementação estão em [AGENTS.md](./AGENTS.md).
 
-| Camada | Tecnologia | Função Principal |
-| :--- | :--- | :--- |
-| **Monorepo** | pnpm Workspaces / Turborepo | Gerenciamento do código do aplicativo mobile e do backend NestJS. |
-| **Mobile App** | React Native (Expo) | Player de áudio *background play*, modo noturno e navegação no catálogo. |
-| **Backend API** | Node.js + NestJS (TypeScript) | API REST/GraphQL, regras de negócio, ingestão de áudio e chamadas às APIs externas. |
-| **Banco de Dados** | PostgreSQL (Docker Local) | Armazenamento de catálogo, categorias, histórico e metadados das histórias. |
-| **Storage Local** | Volume Docker / File System | Armazenamento local de arquivos `.mp3` brutos e processados para o MVP. |
-| **Audio Processing** | NestJS + `fluent-ffmpeg` | Orquestração de APIs externas e mixagem local da voz com fundo (-15dB a -20dB). |
-| **Tratamento de Voz & SFX**| ElevenLabs API | Isolamento/limpeza de voz (*Voice Isolator*) e geração de trilhas/SFX de fundo. |
-| **Distribuição Mínima** | NestJS RSS Generator | Emissão de Feed RSS básico para testes de ecossistema multicanal (ex: Spotify). |
+## 1. Objetivo e situação atual
 
----
+O objetivo é construir um MVP funcional local para validar a experiência de contação de histórias infantis sem necessidade de interação com a tela (*screen-free*), com acervo de domínio público, tratamento de voz pela ElevenLabs e mixagem de sonoplastia.
 
-### 📋 2. Etapas de Desenvolvimento do MVP Funcional
+O repositório está na fase de planejamento, sem aplicação, infraestrutura ou testes implementados. O trabalho começa pela criação do monorepo.
 
+O primeiro marco de produto será navegar no catálogo e ouvir uma história com a tela bloqueada. O MVP estará concluído quando também for possível enviar uma gravação, acompanhar seu processamento pela ElevenLabs e pelo FFmpeg, revisar o resultado, publicá-lo no catálogo e consumi-lo pelo feed RSS local.
+
+As etapas 1–4 compõem o MVP. As etapas 5–9 ficam planejadas como evolução após a validação. Testes básicos, autenticação, autorização e validação de arquivos entram desde suas primeiras funcionalidades; a etapa 9 amplia a governança.
+
+## 2. Arquitetura, stack e decisões de implementação
+
+| Tema | Proposta | Motivo e limite |
+| --- | --- | --- |
+| Monorepo | pnpm Workspaces + Turborepo; TypeScript | Scripts comuns para desenvolvimento, build, lint e testes. Fixar versões compatíveis no início e versionar o lockfile. |
+| API | REST com prefixo `/api/v1` e documentação OpenAPI | Atende ao app e ao upload sem acrescentar GraphQL ao MVP. |
+| Backend | Node.js + NestJS modular e Prisma/PostgreSQL | `AuthModule`, `CatalogModule`, `AudioModule`, `StorageModule`, `RssModule` e módulo de infraestrutura do banco. |
+| Execução local | PostgreSQL e backend no Compose; Expo executado no host | Celular acessa a API pelo endereço LAN da máquina. O hostname interno do Compose não será usado no app. |
+| Áudio mobile | `expo-audio`, com development build | Configurar reprodução em segundo plano e controles da tela bloqueada; validar em aparelhos reais. |
+| Storage | Interface `AudioStorage`, implementação local | Operações de leitura/escrita usam `STORAGE_LOCAL_PATH`; banco armazena chaves relativas, nunca caminhos absolutos. |
+| Tratamento e mixagem | ElevenLabs para isolamento de voz e geração de ambiência; NestJS + `fluent-ffmpeg` para mixagem local | Salvar arquivos brutos, intermediários e finais no volume local; atenuar o fundo entre -15 e -20 dB. |
+| Distribuição | Feed RSS gerado pelo `RssModule` | Simulação local de distribuição para Spotify ou outros agregadores; acesso externo exige infraestrutura alcançável. |
+| Processamento | Jobs persistidos no PostgreSQL e um executor de concorrência 1 no backend | Upload retorna `202` e ID consultável. Evita manter uma requisição aberta durante todo o processamento e dispensa Redis no MVP. |
+| Conta parental | E-mail/senha, hash seguro, JWT com expiração e token no armazenamento seguro do app | Sem perfis infantis, recuperação de senha ou login social nesta entrega. Criar conta local por comando documentado, sem senha padrão no código. |
+| Permissões | Responsável administra suas gravações; administrador local publica no catálogo | Leitura pública somente de histórias publicadas. Áudios brutos, intermediários e finais ainda privados exigem autorização. |
+| Operação editorial | Endpoints autenticados + OpenAPI/roteiro de comandos | Upload externo e publicação não exigem criar um painel web ou estúdio mobile neste MVP. |
+| Acervo inicial | Proposta de 3–5 histórias curtas, com texto e áudio de origem documentada | Monteiro Lobato, Irmãos Grimm e Hans Christian Andersen orientam a seleção; cada edição, tradução, gravação e trilha precisa de registro próprio de origem e permissão de uso. |
+
+O `fluent-ffmpeg` está descontinuado e seu repositório foi arquivado. Como seu uso é uma diretriz explícita do roadmap, o plano mantém um adaptador isolado e exige uma prova de compatibilidade antes de construir o pipeline. Se falhar, registrar uma revisão da diretriz para invocar o binário FFmpeg diretamente via `spawn`, com argumentos separados e sem shell. A troca não deve ficar implícita na implementação. [Fonte: repositório oficial](https://github.com/fluent-ffmpeg/node-fluent-ffmpeg).
+
+O Expo documenta a configuração nativa para áudio em segundo plano e a necessidade dos controles da tela bloqueada no Android para reprodução sustentada. Isso será validado cedo, em vez de deixar a descoberta para a entrega final. [Fonte: expo-audio](https://docs.expo.dev/versions/latest/sdk/audio/).
+
+### Diretrizes obrigatórias
+
+1. **Sonoplastia:** aplicar o filtro de atenuação do fundo entre **-15dB e -20dB**, com padrão `volume=-18dB`, no adaptador de mixagem do backend. Preparar os níveis das entradas e validar o resultado para preservar a clareza da voz.
+2. **Módulos e domínios:** manter a arquitetura modular NestJS, com `AudioModule`, `CatalogModule` e `RssModule`; isolar integrações externas em serviços dedicados. Cada domínio controla suas entidades e se comunica por contratos públicos, sem acesso direto aos repositórios de outro domínio nem dependências circulares. Fluxos entre domínios usam orquestração na camada de aplicação.
+3. **Persistência local:** toda leitura e escrita de áudio passa por `AudioStorage` e por caminhos resolvidos a partir de `STORAGE_LOCAL_PATH`, permitindo futura implementação em R2/S3 sem alterar as regras de negócio.
+4. **Código em inglês:** identificadores, tabelas, campos, enums, rotas, mensagens técnicas, comentários e testes usam exclusivamente inglês. Conteúdo das histórias e traduções de interface ficam separados da lógica.
+5. **Verificação obrigatória:** cada funcionalidade do backend exige testes unitários; todo frontend implementado ou alterado exige validação de navegação e funcionamento com Playwright MCP. Funcionalidades nativas exigem também validação na plataforma correspondente. Os detalhes e critérios de conclusão estão no `AGENTS.md` e na seção 7.
+
+## 3. Estrutura planejada
+
+```text
+apps/
+  backend/
+    prisma/                 # Schema, migrations, and seed
+    src/
+      auth/
+      catalog/
+      audio/                # Upload, jobs, validation, and mixing
+        providers/          # ElevenLabs integration
+      storage/
+      rss/
+      database/
+    test/
+    Dockerfile
+  mobile/
+    src/
+      features/auth/
+      features/catalog/
+      features/player/
+      services/
+      theme/
+packages/
+  contracts/                # Types/client derived from the REST contract
+docs/
+  decisions/
+  validation/
+docker-compose.yml
+.env.example
+pnpm-workspace.yaml
+turbo.json
+README.md
 ```
-[ETAPA 1: Infra Local & Monorepo] ──► [ETAPA 2: Acervo, Catálogo & Player] 
-                                                        │
-[ETAPA 4: Validação Mínima & RSS] ◄── [ETAPA 3: Pipeline de Áudio NestJS]
-             │
-             └──► [ETAPAS FUTURAS: Gemini, Gravação In-App, Stripe, Supabase & Biometria]
-```
 
----
+Não compartilhar entidades Prisma com o mobile. O contrato público da API define o que o aplicativo recebe.
 
-#### 🟢 ETAPA 1: Ambiente Local (Docker Compose) & Estrutura Monorepo
-* **Foco:** Subir a infraestrutura base na máquina local e estruturar o projeto para desenvolvimento acelerado.
-* **Tarefas Técnicas:**
-  1. Configurar o `docker-compose.yml` contendo:
-     - Container **PostgreSQL** com volume persistente.
-     - Container **NestJS** configurado com suporte ao binário do `ffmpeg`.
-     - Volume local montado para armazenamento dos arquivos de áudio `.mp3`.
-  2. Estruturar o **Monorepo** organizando as pastas `/apps/backend` (NestJS) e `/apps/mobile` (React Native Expo).
-  3. Criar a modelagem relacional via **Prisma ORM**: tabelas `historias`, `categorias`, `faixas_audio`, `perfis_usuario`.
-  4. Configurar autenticação simples dos pais (login/senha básico) no NestJS.
-* **Entregável:** Ambiente Docker rodando localmente com banco de dados conectado ao backend e monorepo pronto.
+## 4. Modelo de dados e contratos mínimos
 
----
+| Entidade | Campos/relações essenciais |
+| --- | --- |
+| `user_profiles` | ID, e-mail único, hash de senha, papel `PARENT/ADMIN`, timestamps. Representa o adulto no MVP. |
+| `stories` | ID, título, sinopse, autor, idioma, texto ou referência à edição, fonte, registro de direitos, proprietário, estado `DRAFT/PUBLISHED/ARCHIVED`, faixa publicada e data de publicação. |
+| `categories` | ID, nome, slug e dimensão `EMOTION/TIME_OF_DAY/CLASSIC_CHARACTER` (Emoções, Momentos do Dia e Personagens Clássicos); associação N:N com histórias. |
+| `audio_tracks` | ID, história, tipo `RAW/VOICE/BACKGROUND/FINAL`, chave no storage, MIME, tamanho, checksum, duração, codec, amostragem e resultado da validação. |
+| `audio_jobs` | ID, proprietário, história, entradas, etapa, tentativas, timestamps, erro sanitizado, checkpoints e referência à saída. Complemento necessário ao processamento assíncrono. |
 
-#### 🟢 ETAPA 2: Acervo Clássico, Catálogo & Player Mobile com Modo Noturno
-* **Foco:** Permitir a navegação e reprodução de histórias de domínio público com foco em higiene do sono.
-* **Tarefas Técnicas:**
-  1. Popular o banco local com um acervo inicial de histórias em **Domínio Público** (Monteiro Lobato, Irmãos Grimm, Hans Christian Andersen) e seus respectivos áudios.
-  2. Desenvolver a API REST no NestJS para listagem e paginação do catálogo de histórias.
-  3. Criar o **Player de Áudio** no React Native Expo com suporte a execução em segundo plano (*background audio* com a tela bloqueada).
-  4. Desenvolver o **Modo Noturno / Sleep Hygiene**: interface escura que reduz a emissão de luz azul para o quarto da criança.
-  5. Categorizar as histórias no app por Emoções, Momentos do Dia e Personagens Clássicos.
-* **Entregável:** App mobile conectando ao backend local, navegando no catálogo e tocando áudios com a tela bloqueada.
+Histórico de escuta aparece na descrição arquitetural, mas não nas entregas funcionais do MVP. A proposta é adiar a persistência de histórico; se ela for necessária à validação com famílias, acrescentar uma entrega própria, com retenção e contrato definidos.
 
----
+Contratos propostos:
 
-#### 🟢 ETAPA 3: Serviço de Tratamento e Mixagem de Áudio no NestJS
-* **Foco:** Ingerir um áudio bruto (gravado externamente) e transformar em uma narração profissional sonorizada via NestJS.
-* **Tarefas Técnicas:**
-  1. Criar um módulo/endpoint no NestJS para receber o upload de um arquivo de áudio bruto gravado externamente.
-  2. Integrar a **API da ElevenLabs (Voice Isolator / Clean)** no NestJS para envio do áudio bruto e recuperação da voz isolada de ruídos de fundo.
-  3. Integrar a **API da ElevenLabs (Sound Effects / Audio)** para obter a trilha ou efeito sonoro de fundo adequado à história.
-  4. Criar um serviço no NestJS utilizando `fluent-ffmpeg` para fazer a **mixagem local**:
-     - Sobrepor a voz tratada com a trilha de fundo.
-     - Aplicar atenuação automática de volume no fundo (entre **-15dB e -20dB**) para garantir que a voz principal fique em destaque.
-     - Salvar o arquivo `.mp3` final no volume local montado pelo Docker.
-* **Entregável:** Envio de um áudio bruto para o NestJS e retorno automatizado de uma história sonorizada e em alta qualidade.
+- `POST /api/v1/auth/login` e `GET /api/v1/auth/me`.
+- `GET /api/v1/categories`, `GET /api/v1/stories` e `GET /api/v1/stories/:id`, com paginação, filtros e ordenação estável. Rotas públicas retornam somente itens publicados.
+- `POST /api/v1/stories` para rascunho e `PATCH /api/v1/stories/:id` para edição autorizada.
+- `POST /api/v1/stories/:id/audio-jobs`, multipart, com áudio bruto e descrição do ambiente sonoro; resposta `202 { jobId, status }`.
+- `GET /api/v1/audio-jobs/:id` e `POST /api/v1/audio-jobs/:id/retry`, restritos ao proprietário/administrador.
+- `GET/HEAD /api/v1/audio/:id/content`, com suporte a Range e autorização conforme a visibilidade da faixa. Identificadores nunca são tratados como caminhos de arquivo.
+- `POST /api/v1/stories/:id/publish`, restrito ao administrador, condicionado à revisão e a uma faixa final válida.
+- `GET /api/v1/rss.xml`, contendo somente histórias públicas publicadas, e `GET /api/v1/health`.
 
----
+## 5. Ordem de implementação e critérios de aceite
 
-#### 🟢 ETAPA 4: Validação Mínima de Segurança & Ecossistema Multicanal Inicial
-* **Foco:** Garantir verificações básicas no backend e testar a distribuição externa de conteúdo.
-* **Tarefas Técnicas:**
-  1. **Validação Mínima de Segurança:** Criar um middleware/interceptor no NestJS para validar a integridade dos áudios e checar metadados do arquivo antes de disponibilizá-lo no catálogo.
-  2. **Ecossistema Multicanal Básico:** Implementar um endpoint no NestJS que gere automaticamente um **Feed RSS (Podcasts)** com as histórias públicas do acervo, permitindo simular a distribuição para o Spotify ou agregadores de podcast.
-* **Entregável:** MVP local completo rodando em Docker Compose, validando a experiência de ponta a ponta.
+O fluxo principal segue preparação → etapa 1 (infraestrutura) → etapa 2 (catálogo e player) → etapa 3 (pipeline de áudio) → etapa 4 (validação e RSS). Após validar o MVP, avançar para as etapas 5–9. A seção 6 detalha quais entregas podem avançar de forma independente.
 
----
+Todas as etapas seguem os requisitos de testes e idioma definidos no `AGENTS.md` e na seção 7 deste documento.
 
-### 🟡 ETAPAS FUTURAS (Pós-Validação do MVP Local)
+### Preparação — provas técnicas e critérios do acervo
 
-* **ETAPA 5: Story Engine com Gemini API & Criador de Personagens**
-  * Integração da API do Gemini no NestJS para geração automática de roteiros e prompt em JSON.
-  * Tela no app para a mãe cadastrar o contexto da criança e gerar artes de personagens via IA.
-* **ETAPA 6: Estúdio de Gravação In-App para a Mãe**
-  * Tela de gravação nativa no aplicativo móvel com guia de microfone e captura de áudio direto do smartphone.
-* **ETAPA 7: Monetização Recorrente (Stripe) & Autenticação Parental com Biometria**
-  * Integração com Stripe Billing na Web para planos de assinatura.
-  * Trava de segurança parental com biometria/PIN no app (COPPA/LGPD).
-* **ETAPA 8: Migração de Infraestrutura para Nuvem**
-  * Migração do banco local para **Supabase (PostgreSQL Cloud)**.
-  * Migração dos arquivos do volume local para **Cloudflare R2** ou **AWS S3**.
-* **ETAPA 9: Esteira Completa de Governança e Testes Automatizados (`Spec.md`)**
-  * Pipeline automatizado de testes pedagógicos, filtros de segurança avançados e checagem de direitos autorais.
+**Dependência:** nenhuma. **Prioridade:** P0, antes de consolidar as versões.
 
----
+1. Definir e fixar uma combinação compatível de Node, NestJS, Prisma, Expo, pnpm e FFmpeg.
+2. Provar que o container executa `ffprobe`, codifica MP3 e mistura duas amostras usando o adaptador `fluent-ffmpeg`.
+3. Montar uma prova mínima do player em development build, reutilizável na etapa 2.
+4. Definir o manifesto de origem do acervo e selecionar amostras de áudio autorizadas para desenvolvimento.
 
-### 📋 3. Regras de Negócio e Diretrizes
+**Aceite:** registrar as versões e a decisão sobre o adaptador; obter mixagem reproduzível e reprodução com tela bloqueada. A validação iOS depende de acesso a aparelho/build apropriado e deve ficar explicitamente pendente se esse recurso não estiver disponível.
 
-Ao utilizar qualquer LLM para gerar código deste projeto, exija o cumprimento destas **3 diretrizes técnicas obrigatórias**:
+### Etapa 1 — fundação, persistência e autenticação
 
-1. **Atenuação da Sonoplastia no NestJS (`fluent-ffmpeg`):** Na etapa de mixagem do backend, o código deve obrigatoriamente aplicar o filtro de áudio atenuando a trilha de fundo entre **-15dB e -20dB** (ex: `volume=-18dB`) em relação à faixa de voz, evitando que efeitos sonoros cubram a narração no quarto da criança.
-2. **Arquitetura Modular em NestJS:** O backend deve seguir a estrutura padrão de módulos do NestJS (`AudioModule`, `CatalogModule`, `RssModule`), mantendo as integrações com APIs externas (ElevenLabs) isoladas em *Services* dedicados.
-3. **Persistência Local via Volume Docker:** Todo salvamento e leitura de áudios no MVP deve utilizar caminhos de arquivo configurados via variáveis de ambiente (`STORAGE_LOCAL_PATH`), facilitando a futura troca do serviço de arquivos locais pelo SDK do Cloudflare R2 / AWS S3 sem refatorar as regras de negócio.
+**Dependência:** provas de compatibilidade. **Prioridade:** P0.
 
+1. Criar os dois apps, workspace, scripts e configurações comuns de TypeScript/lint/formatação.
+2. Criar Compose com healthcheck do PostgreSQL, backend com FFmpeg/ffprobe, volume do banco e volume de áudio. Documentar a ordem de migrations e inicialização.
+3. Adicionar configuração validada por ambiente e `.env.example`: `DATABASE_URL`, `STORAGE_LOCAL_PATH`, `JWT_SECRET`, `ELEVENLABS_API_KEY`, `API_BASE_URL`, `RSS_BASE_URL`, `EXPO_PUBLIC_API_URL`, limites de upload e timeouts.
+4. Criar schema Prisma, migrations e seed idempotente das categorias.
+5. Implementar login, hash de senha, guards e autorização por proprietário/papel. Criar comando para provisionar a conta parental e o administrador local.
+6. Implementar `AudioStorage` local com diretórios privados, nomes gerados e proteção contra escape do diretório configurado.
+7. Documentar acesso por LAN, regras locais necessárias e armazenamento de segredos exclusivamente no backend. Variáveis `EXPO_PUBLIC_*` não recebem segredos.
+
+**Aceite:** instalação documentada em checkout limpo; migrations e seed executam; healthcheck responde; login válido funciona e senha incorreta falha; reiniciar o Compose preserva banco e arquivo de teste; usuário não acessa recursos de outro proprietário.
+
+### Etapa 2 — catálogo e primeira experiência de escuta
+
+**Dependência:** etapa 1 e amostras do acervo. **Prioridade:** P0.
+
+1. Importar o acervo inicial por manifesto com categorias, créditos, origem, texto/referência e áudio. A importação deve ser repetível sem duplicar registros.
+2. Implementar listagem paginada, filtros por dimensão, detalhe e respostas vazias/de erro.
+3. Servir áudio por streaming, incluindo `Content-Type`, tamanho, `HEAD`, `Accept-Ranges`, `206` e resposta adequada para intervalo inválido.
+4. Criar telas de login, catálogo, detalhe e player; manter uma única instância ativa do player na navegação.
+5. Implementar play/pause, avanço/retrocesso, progresso, seek, carregamento e falha de conexão.
+6. Aplicar tema escuro de baixa luminosidade e controles legíveis; o produto não promete alteração física da emissão de luz azul da tela.
+7. Configurar sessão de áudio, metadados e controles da tela bloqueada. Desativar permissões de gravação desnecessárias nesta fase.
+
+**Aceite:** catálogo exibe somente itens publicados e filtra pelas três dimensões; áudio toca por pelo menos 15 minutos ou por toda uma história mais longa com a tela bloqueada; pausa/retomada e seek funcionam. Registrar teste em Android e iOS, incluindo interrupção por outro áudio e desconexão de fone. Uma plataforma não testada fica pendente, sem ser declarada validada.
+
+**Marco de produto:** primeira sessão completa de escuta, ainda usando áudio pré-processado do acervo.
+
+### Etapa 3 — ingestão, ElevenLabs e mixagem
+
+**Dependência:** etapa 1, adaptador validado e credencial ElevenLabs para o teste real. A integração final depende também da etapa 2. **Prioridade:** P0.
+
+1. Implementar upload autenticado com streaming para arquivo temporário, limites configuráveis e validação pelo conteúdo, `ffprobe` e tentativa de decodificação; não confiar apenas na extensão ou MIME enviado.
+2. Persistir o job antes do processamento, com estados `QUEUED → VALIDATING → ISOLATING → GENERATING_BACKGROUND → MIXING → VERIFYING → READY`, além de `FAILED`.
+3. Implementar executor com aquisição atômica do job, concorrência 1, timeout por etapa e identificação de jobs interrompidos na reinicialização. Retomar etapas locais a partir de checkpoints; chamadas externas de resultado incerto exigem reexecução explícita para evitar cobranças duplicadas.
+4. Criar `ElevenLabsService` com isolamento de voz e geração de efeitos/ambiência. Persistir os resultados antes de avançar. Registrar metadados técnicos sem incluir chaves ou conteúdo sensível em logs.
+5. Tratar timeout, erro de credencial, limite do provedor, resposta inválida e indisponibilidade. Falhas de rede em operações cobradas não devem disparar repetição cega. Disponibilizar modo simulado com amostras locais para desenvolvimento.
+6. Gerar uma ambiência curta apropriada à história; adaptar duração por loop/corte e fades antes da mixagem. Evitar depender de uma geração externa da duração integral da narração.
+7. Preparar níveis consistentes das entradas e aplicar obrigatoriamente `volume=-18dB` no fundo, com configuração limitada entre `-20dB` e `-15dB`. Usar a voz como referência de duração, definir explicitamente o comportamento de normalização de `amix` e controlar picos na saída.
+8. Validar o MP3 final e gravá-lo atomicamente no storage; só então marcar a faixa como pronta. `READY` significa disponível para revisão, não publicação automática.
+9. Permitir consulta do progresso, reprodução privada do resultado e publicação administrativa após revisão auditiva e conferência dos créditos.
+
+Aplicar `-18dB` a uma entrada não garante sozinho a diferença percebida em relação a qualquer voz: por isso a preparação dos níveis, a medição e a escuta fazem parte do aceite. A normalização automática de `amix` também precisa ser explícita para evitar mudança inesperada de ganho. [Referência: filtros FFmpeg](https://ffmpeg.org/ffmpeg-filters.html#amix).
+
+**Aceite:** gravação real percorre os dois serviços ElevenLabs, produz MP3 íntegro com a duração da narração e fundo atenuado; o job reporta falhas úteis; reiniciar o backend não deixa processamento preso; repetir uma solicitação com a mesma chave de idempotência não cria outro job. Testes determinísticos usam provedor simulado e FFmpeg real; uma execução real comprova a integração externa e registra tempo e consumo observado.
+
+As integrações previstas usam os endpoints documentados de [isolamento de áudio](https://elevenlabs.io/docs/api-reference/audio-isolation/convert) e [geração de efeitos sonoros](https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert). Limites, formatos e disponibilidade na conta serão conferidos ao implementar o cliente.
+
+### Etapa 4 — validação final, RSS e demonstração
+
+**Dependência:** etapas 2 e 3. **Prioridade:** P0.
+
+1. Consolidar `AudioValidationService`, reutilizado no upload, na importação e antes de publicar. O interceptor cuida dos limites da requisição; as verificações de mídia também precisam funcionar fora de HTTP.
+2. Impedir publicação de arquivos ausentes, corrompidos, sem áudio, sem metadados obrigatórios ou com origem editorial pendente.
+3. Gerar RSS com dados do canal, GUID estável, título, descrição escapada, data e `enclosure` com URL absoluta, MIME e tamanho em bytes; manter a identidade do episódio ao atualizar o áudio. [Referência: especificação RSS 2.0](https://www.rssboard.org/rss-specification).
+4. Usar `RSS_BASE_URL` para compor URLs do feed e das mídias. Validar localmente com leitor acessível na mesma rede; testar cada enclosure e sua correspondência com o arquivo publicado.
+5. Documentar que uma URL LAN/localhost atende à simulação local. Ingestão real por agregador externo depende de uma URL alcançável por esse serviço e dos requisitos do destino; disponibilização pública é uma entrega adicional de infraestrutura.
+6. Executar roteiro completo: login → upload → processamento → revisão/publicação → catálogo → escuta com tela bloqueada → RSS.
+7. Registrar limitações, procedimento de backup/restauração do banco e volume e instruções de limpeza de arquivos temporários/órfãos.
+
+**Aceite:** somente histórias públicas com faixa final válida aparecem no catálogo/RSS; XML é válido; enclosures funcionam; os três requisitos obrigatórios do roadmap estão demonstrados: módulos NestJS, storage por variável de ambiente e atenuação do fundo entre -15 e -20 dB.
+
+## 6. Sequência de entregas revisáveis
+
+| Entrega | Conteúdo | Depende de |
+| --- | --- | --- |
+| 01 | Workspace, apps mínimos, Compose e versões/provas técnicas | — |
+| 02 | Prisma, migrations, storage, configuração e healthcheck | 01 |
+| 03 | Autenticação, autorização e provisionamento local | 02 |
+| 04 | Importação do acervo, catálogo REST e streaming com Range | 03 |
+| 05 | App: catálogo, player, tema escuro e reprodução com tela bloqueada | 04 |
+| 06 | Upload validado, jobs persistentes e provedor simulado | 03 |
+| 07 | ElevenLabs, mixagem, recuperação de falhas e validação final | 06 + prova FFmpeg |
+| 08 | Revisão e publicação ligando o pipeline ao catálogo | 04, 07 |
+| 09 | RSS e validações de publicação | 08 |
+| 10 | Teste integrado em aparelhos, documentação e demonstração do MVP | 05, 09 |
+
+As entregas 05 e 06–07 têm dependências independentes depois dos contratos definidos. Isso permite reorganizar o trabalho sem atrasar a primeira experiência de escuta. Cada entrega inclui seus testes relevantes; a entrega 10 consolida a validação.
+
+## 7. Estratégia de verificação
+
+- **Unitários obrigatórios no backend:** cada funcionalidade criada ou alterada deve ter testes de unidade, cobrindo sucesso, erros, limites e autorização quando aplicável. Incluir regras de publicação, atenuação, transições de job e geração/escape do RSS. Testes de integração não substituem testes unitários.
+- **Integração:** migrations e seed em PostgreSQL de teste; persistência no storage temporário; FFmpeg real com amostras pequenas; cliente ElevenLabs simulado com respostas de sucesso e falha.
+- **API ponta a ponta:** login, acesso entre proprietários, filtros/paginação, Range válido/inválido, upload malformado ou acima do limite, consulta/reexecução de job e bloqueio de publicação inválida.
+- **Falhas de processamento:** queda do backend, arquivo intermediário ausente, falha de gravação, timeout externo e repetição com chave de idempotência.
+- **Frontend obrigatório com Playwright MCP:** executar toda interface criada ou alterada na aplicação em funcionamento, validando navegação, controles, formulários, estados e integração com a API. Usar Expo web para fluxos compatíveis com navegador e registrar evidências; scripts isolados, screenshots e build não substituem a sessão MCP. Se a ferramenta estiver indisponível, registrar a verificação como pendente.
+- **Mobile nativo complementar:** Android/iOS em development build, tela bloqueada, controles externos, interrupções, perda de rede e navegação sem duplicar reprodução.
+- **Áudio:** medir ganho em amostras controladas, confirmar filtro do fundo, duração e decodificação; conferir picos e realizar escuta do resultado real. Uma asserção sobre a string do comando não substitui a verificação do áudio.
+- **Checks por entrega:** lint, typecheck, build e testes afetados; executar a suíte unitária do backend antes da entrega final de alterações nele. A suíte automatizada não deve depender de chamadas pagas à ElevenLabs; o teste real será executado separadamente.
+
+## 8. Dependências externas e riscos de execução
+
+| Dependência/risco | Como encaminhar | Entrega afetada |
+| --- | --- | --- |
+| `fluent-ffmpeg` sem manutenção | Prova inicial, versões fixadas, adaptador isolado e decisão registrada se for preciso revisar a biblioteca exigida | 01, 07 |
+| Credencial e disponibilidade ElevenLabs | Desenvolver com amostras simuladas; obter credencial antes de validar o pipeline real | 07 |
+| Origem do texto, tradução, voz e trilha | Manifesto por item e revisão antes da publicação; amostras sintéticas exercitam código, mas não substituem o acervo | 04, 08 |
+| Acesso a aparelhos/builds | Validar Android/iOS cedo e manter evidência separada por plataforma | 01, 05, 10 |
+| Conectividade celular → host | Endereço LAN configurável e roteiro de diagnóstico; não depender de `localhost` no dispositivo | 05, 10 |
+| Arquivos grandes/consumo de CPU e disco | Limites de tamanho/duração, processamento serial, streaming, timeout e limpeza documentada | 06, 07 |
+| Distribuição externa versus MVP local | Feed local como aceite; acesso público e requisitos específicos do agregador em entrega posterior | 09 |
+
+## 9. Evolução após a validação do MVP
+
+| Etapa do roadmap | Implementação proposta | Dependência e critério de conclusão |
+| --- | --- | --- |
+| 5 — Gemini e personagens | Módulo de geração com saída JSON validada, versionamento de prompts, limites de consumo, cadastro de contexto mínimo e armazenamento de artes. Roteiros gerados começam como rascunho e passam por revisão. | MVP validado e regras de tratamento do contexto definidas; gerar roteiro/arte reproduzível a partir de entrada de teste e tratar respostas inválidas. |
+| 6 — Gravação no app | Captura com permissão de microfone, guia, pausa/finalização, pré-escuta, descarte e envio para o contrato de jobs já existente. | Pipeline estável; gravar em aparelho e recuperar interrupção/erro de upload sem perder a gravação local. |
+| 7 — Stripe e controle parental | Stripe Billing com checkout web, webhooks idempotentes, permissões por assinatura e barreira local com biometria/PIN. Definir recuperação do PIN, política de acesso e requisitos aplicáveis de privacidade e proteção infantil (LGPD/COPPA). | Backend alcançável para webhooks de teste; validar assinatura, cancelamento, eventos repetidos e expiração. Biometria/PIN não serão tratados como comprovação automática de conformidade legal. |
+| 8 — Nuvem | Migrar PostgreSQL para Supabase; implementar `AudioStorage` em R2/S3; migrar arquivos, verificar checksums, configurar URLs, backup e rollback. Definir também a hospedagem da API e do executor. | Escolher provedor e preparar migração ensaiada; catálogo/player funcionam com dados e arquivos migrados. Parte da infraestrutura pode ser antecipada para testes externos da etapa 7. |
+| 9 — Governança ampliada | Criar `Spec.md` com critérios editoriais/pedagógicos, rastreabilidade do acervo, checagem de direitos autorais, filtros de segurança avançados, conjuntos de avaliação e pipeline automatizado de regressão. | Critérios definidos antes de avaliar resultados; bloqueio de publicação para casos reprovados e trilha de revisão. |
+
+Antes de ampliar geração automática ou distribuição pública, antecipar os controles editoriais e de dados necessários da etapa 9. A ordem numérica não deve adiar controles que a nova funcionalidade já exige.
+
+## 10. Definição de conclusão do MVP
+
+- Uma pessoa consegue preparar o ambiente seguindo o README e manter os dados após reiniciar o Compose.
+- O acervo inicial tem origem documentada, categorias e áudio válido.
+- O aplicativo reproduz histórias com tela bloqueada, com evidência por plataforma suportada.
+- Uma gravação externa passa pelo isolamento de voz, geração de ambiência e mixagem real, e pode ser revisada/publicada.
+- Arquivos privados e jobs respeitam autorização; arquivos inválidos não entram no catálogo.
+- O RSS local contém apenas episódios publicados com enclosures válidos.
+- Cada funcionalidade do backend tem testes unitários aprovados; todo frontend criado ou alterado tem navegação e funcionamento verificados com Playwright MCP, além das verificações nativas aplicáveis.
+- O código e os contratos usam terminologia exclusivamente em inglês e respeitam as fronteiras dos domínios.
+- Os checks relevantes passam e as limitações/pendências externas estão registradas. Funcionalidade dependente de credencial ou aparelho ainda não testado não é marcada como concluída.
+
+O próximo trabalho executável é a entrega 01: criar a fundação do workspace e resolver as provas de compatibilidade que condicionam áudio e mobile.

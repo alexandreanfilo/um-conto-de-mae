@@ -1,0 +1,117 @@
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  PARENT
+  ADMIN
+
+  @@map("user_role")
+}
+
+enum StoryStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+
+  @@map("story_status")
+}
+
+enum CategoryDimension {
+  EMOTION
+  TIME_OF_DAY
+  CLASSIC_CHARACTER
+
+  @@map("category_dimension")
+}
+
+enum AudioTrackKind {
+  RAW
+  VOICE
+  BACKGROUND
+  FINAL
+
+  @@map("audio_track_kind")
+}
+
+enum AudioValidationStatus {
+  PENDING
+  VALID
+  INVALID
+
+  @@map("audio_validation_status")
+}
+
+model UserProfile {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique @db.VarChar(254)
+  passwordHash String   @map("password_hash")
+  role         UserRole
+  stories      Story[]
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("user_profiles")
+}
+
+model Story {
+  id          String          @id @default(uuid()) @db.Uuid
+  ownerId     String          @map("owner_id") @db.Uuid
+  owner       UserProfile     @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  title       String
+  synopsis    String
+  author      String
+  language    String          @db.VarChar(35)
+  textContent String?         @map("text_content")
+  sourceUrl   String          @map("source_url")
+  rightsNote  String          @map("rights_note")
+  status      StoryStatus     @default(DRAFT)
+  categories  StoryCategory[]
+  audioTracks AudioTrack[]
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([ownerId])
+  @@map("stories")
+}
+
+model Category {
+  id        String            @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String
+  dimension CategoryDimension
+  stories   StoryCategory[]
+
+  @@unique([dimension, slug])
+  @@map("categories")
+}
+
+model StoryCategory {
+  storyId    String   @map("story_id") @db.Uuid
+  categoryId String   @map("category_id") @db.Uuid
+  story      Story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@id([storyId, categoryId])
+  @@map("story_categories")
+}
+
+model AudioTrack {
+  id               String                @id @default(uuid()) @db.Uuid
+  storyId          String                @map("story_id") @db.Uuid
+  story            Story                 @relation(fields: [storyId], references: [id], onDelete: Restrict)
+  kind             AudioTrackKind
+  storageKey       String                @unique @map("storage_key")
+  mimeType         String                @map("mime_type")
+  sizeBytes        BigInt                @map("size_bytes")
+  checksum         String
+  durationMs       Int?                  @map("duration_ms")
+  codec            String
+  sampleRate       Int                   @map("sample_rate")
+  validationStatus AudioValidationStatus @default(PENDING) @map("validation_status")
+  createdAt        DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime              @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([storyId])
+  @@map("audio_tracks")
+}

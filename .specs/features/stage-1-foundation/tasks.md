@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 implementation in progress; 4 of 21 tasks complete.
+**Status:** Phase 1 implementation complete; 5 of 21 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -201,6 +201,8 @@ T20 -> T21
 
 #### T5: Create the initial relational schema
 
+**Status**: Complete
+
 **What**: Define the four domain entities and category association, generate the first versioned migration, and create version-correct database scripts.
 **Where**: `apps/backend/prisma`
 **Depends on**: T3
@@ -209,12 +211,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Migration succeeds on an empty disposable database; unique keys, foreign keys, defaults, and deletion behavior match the design.
-- [ ] Required checks pass and their commands/counts are recorded. At least 6 database assertions covering tables, unique email, category key, foreign keys, defaults, and repeat deployment.
+- [x] Migration succeeds on an empty disposable database; unique keys, foreign keys, defaults, and deletion behavior match the design.
+- [x] Required checks pass and their commands/counts are recorded. At least 6 database assertions covering tables, unique email, category key, foreign keys, defaults, and repeat deployment.
 
 **Tests**: Migration integration
 **Gate**: Schema, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(database): add foundation schema`
+
+**Verification**: `pnpm --filter @story/backend prisma:validate` passed with Prisma 7.10.0; `pnpm --filter @story/backend test:schema` applied the versioned migration twice to a disposable PostgreSQL 17 container and passed 6 database tests covering tables, migration idempotence, both unique keys, defaults, and all foreign-key deletion rules. Root lint, typecheck, and build passed.
 
 ### Phase 2
 

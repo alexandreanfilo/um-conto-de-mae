@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 implementation complete; 5 of 21 tasks complete.
+**Status:** Phase 1 implementation complete; 6 of 22 tasks complete. Independent revalidation pending.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -52,12 +52,12 @@ Phases run sequentially. Tasks run in listed order; the diagram represents techn
 
 | Phase | Scope | Tasks |
 | --- | --- | --- |
-| 1 | Workspace and schema | T1–T5 |
+| 1 | Workspace and schema | T1–T5, T22 |
 | 2 | Persistence and containers | T6–T10 |
 | 3 | Account and token foundations | T11–T15 |
 | 4 | API, scaffold, and runbook | T16–T21 |
 
-At execution time, 21 tasks exceed one worker budget. Offer delegation before dispatching workers; no worker delegation is authorized by this planning task. Whole-phase batches are 5, 5, 5, and 6 tasks, with sequential handoffs. If the user chooses inline execution, retain the same gates and final independent verification.
+At execution time, 22 tasks exceed one worker budget. Offer delegation before dispatching workers; no worker delegation is authorized by this planning task. Whole-phase batches are 6, 5, 5, and 6 tasks, with sequential handoffs. If the user chooses inline execution, retain the same gates and final independent verification.
 
 ## Dependency Diagram
 
@@ -66,6 +66,7 @@ T1 -> T2
 T2 -> T3
 T1 -> T4
 T3 -> T5
+T5 -> T22
 T5 -> T6
 T6 -> T7
 T3 -> T8
@@ -219,6 +220,27 @@ T20 -> T21
 **Commit**: `feat(database): add foundation schema`
 
 **Verification**: `pnpm --filter @story/backend prisma:validate` passed with Prisma 7.10.0; `pnpm --filter @story/backend test:schema` applied the versioned migration twice to a disposable PostgreSQL 17 container and passed 6 database tests covering tables, migration idempotence, both unique keys, defaults, and all foreign-key deletion rules. Root lint, typecheck, and build passed.
+
+#### T22: Complete foundation constraint coverage
+
+**Status**: Complete
+**What**: Close the verifier gap by proving every database key, enum, required index, and special column invariant promised by the Phase 1 design.
+**Where**: `apps/backend/test/database/schema.spec.ts`
+**Depends on**: T5
+**Requirement**: FND-05, FND-36
+**Reuses**: The disposable PostgreSQL schema harness delivered by T5.
+**Tools**: Local shell, Docker, and tlc-spec-driven.
+**Done when**:
+
+- [x] Duplicate audio storage keys fail and metadata distinguishes the composite story-category primary key from a unique constraint.
+- [x] Exact enum members, primary keys, required indexes, field presence, nullability, and special database types match the design.
+- [x] The schema gate and full Phase 1 gate pass, ready for the mandatory fresh independent sensor.
+
+**Tests**: PostgreSQL migration integration
+**Gate**: Schema followed by Build and independent Phase 1 validation.
+**Commit**: `test(database): cover foundation constraints`
+
+**Verification**: The schema suite increased from 6 to 12 PostgreSQL tests and passed against the versioned migration. It now asserts all unique keys, all primary keys, exact enum members, required lookup indexes, every designed field, the only nullable fields, and special database types/length bounds. The full Phase 1 gate passed; fresh independent mutation evidence follows this commit.
 
 ### Phase 2
 
@@ -507,6 +529,7 @@ T20 -> T21
 | T3 | Validate backend configuration | One cohesive component/endpoint/artifact, including its tests and minimal wiring |
 | T4 | Define transport contracts | One cohesive component/endpoint/artifact, including its tests and minimal wiring |
 | T5 | Create the initial relational schema | One cohesive component/endpoint/artifact, including its tests and minimal wiring |
+| T22 | Complete foundation constraint coverage | One cohesive regression-test artifact closing the independent verifier gap |
 | T6 | Implement database lifecycle | One cohesive component/endpoint/artifact, including its tests and minimal wiring |
 | T7 | Implement category seeding | One cohesive component/endpoint/artifact, including its tests and minimal wiring |
 | T8 | Implement local audio storage | One cohesive component/endpoint/artifact, including its tests and minimal wiring |
@@ -533,6 +556,7 @@ T20 -> T21
 | T3 | T2 | T2 | Match |
 | T4 | T1 | T1 | Match |
 | T5 | T3 | T3 | Match |
+| T22 | T5 | T5 | Match |
 | T6 | T5 | T5 | Match |
 | T7 | T6 | T6 | Match |
 | T8 | T3 | T3 | Match |
@@ -559,6 +583,7 @@ T20 -> T21
 | T3 | Backend behavior | Unit + process integration | Unit + process integration | Included in task |
 | T4 | Contracts | Type/build boundary checks | Type/build boundary checks | Included in task |
 | T5 | Schema | Migration integration | Migration integration | Included in task |
+| T22 | Schema | Migration integration | PostgreSQL migration integration | Included in task |
 | T6 | Backend behavior | Unit + database integration | Unit + database integration | Included in task |
 | T7 | Backend behavior | Unit + database integration | Unit + database integration | Included in task |
 | T8 | Backend behavior | Unit + filesystem integration | Unit + filesystem integration | Included in task |

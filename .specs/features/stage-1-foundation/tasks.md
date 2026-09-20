@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 implementation in progress; 3 of 21 tasks complete.
+**Status:** Phase 1 implementation in progress; 4 of 21 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -180,6 +180,8 @@ T20 -> T21
 
 #### T4: Define transport contracts
 
+**Status**: Complete
+
 **What**: Define public profile, login, health, and error transport shapes without server dependencies.
 **Where**: `packages/contracts`
 **Depends on**: T1
@@ -188,12 +190,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Contracts build independently and reject server-only imports; endpoint tasks later verify correspondence with OpenAPI.
-- [ ] Required checks pass and their commands/counts are recorded. At least 2 checks: contract build and prohibited-import inspection.
+- [x] Contracts build independently and reject server-only imports; endpoint tasks later verify correspondence with OpenAPI.
+- [x] Required checks pass and their commands/counts are recorded. At least 2 checks: contract build and prohibited-import inspection.
 
 **Tests**: Type/build boundary checks
 **Gate**: Build, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(contracts): define foundation API shapes`
+
+**Verification**: `pnpm --filter @story/contracts typecheck` compiled positive and negative type fixtures and passed the server-import policy test plus source inspection; `pnpm --filter @story/contracts build` emitted `dist/index.d.ts` independently. Root lint, typecheck, build, and formatting checks passed.
 
 #### T5: Create the initial relational schema
 

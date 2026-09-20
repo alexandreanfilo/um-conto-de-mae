@@ -220,7 +220,7 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-35 | P1: Mobile | T20 | Planning | Pending |
 | FND-36 | P1: Quality | T2, T3, T6, T7, T8, T11, T12, T13, T14, T15, T16, T17, T18, T19 | Phase 1 | Implementing |
 | FND-37 | P1: Quality | T20 | Planning | Pending |
-| FND-38 | P1: Quality | T4, T16, T17, T19 | Planning | Pending |
+| FND-38 | P1: Quality | T4, T16, T17, T19 | Phase 1 | Implementing |
 | FND-39 | P1: Authentication | T2, T16 | Phase 1 | Implementing |
 | FND-40 | P1: Authentication | T16, T17 | Planning | Pending |
 | FND-41 | P1: Persistence | T8 | Planning | Pending |

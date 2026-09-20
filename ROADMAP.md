@@ -126,6 +126,8 @@ Todas as etapas seguem os requisitos de testes e idioma definidos no `AGENTS.md`
 
 **Dependência:** provas de compatibilidade. **Prioridade:** P0.
 
+**Planejamento detalhado:** [requisitos](.specs/features/stage-1-foundation/spec.md), [desenho técnico](.specs/features/stage-1-foundation/design.md) e [tarefas e testes](.specs/features/stage-1-foundation/tasks.md). O pacote está preparado para revisão; a implementação ainda não começou.
+
 1. Criar os dois apps, workspace, scripts e configurações comuns de TypeScript/lint/formatação.
 2. Criar Compose com healthcheck do PostgreSQL, backend com FFmpeg/ffprobe, volume do banco e volume de áudio. Documentar a ordem de migrations e inicialização.
 3. Adicionar configuração validada por ambiente e `.env.example`: `DATABASE_URL`, `STORAGE_LOCAL_PATH`, `JWT_SECRET`, `ELEVENLABS_API_KEY`, `API_BASE_URL`, `RSS_BASE_URL`, `EXPO_PUBLIC_API_URL`, limites de upload e timeouts.
@@ -140,6 +142,19 @@ Todas as etapas seguem os requisitos de testes e idioma definidos no `AGENTS.md`
 
 **Dependência:** etapa 1 e amostras do acervo. **Prioridade:** P0.
 
+**Planejamento inicial de UX/UI:** definir a experiência para crianças e pais antes de implementar as telas desta etapa.
+
+1. Definir a faixa etária prioritária, o nível esperado de leitura e o uso acompanhado ou autônomo. Registrar quem escolhe a história, inicia a reprodução e controla a escuta.
+2. Mapear os fluxos de cada público: descoberta e escuta para crianças; escolha orientada por informações da história, organização do catálogo e acesso às funções adultas para os pais. Delimitar quais ações pertencem a cada público, respeitando as funcionalidades previstas para o MVP.
+3. Planejar a interface infantil com histórias reconhecíveis por ilustrações, controles grandes, pouca dependência de leitura e navegação simples. Considerar acessibilidade, contraste e identificação dos controles sem depender apenas de cores.
+4. Planejar a experiência dos pais com informações claras para escolher histórias e acesso compreensível às funções adultas. O desenho deve distinguir essas funções da experiência infantil; biometria/PIN continuam previstos para a etapa 7.
+5. Desenhar o momento de escuta com interface escura, baixa luminosidade, poucos estímulos e controles essenciais, permitindo que a reprodução continue com a tela bloqueada e preservando a proposta *screen-free*.
+6. Produzir os fluxos de navegação, wireframes de login, catálogo, detalhe e player, e o padrão visual de cores, tipografia, ilustrações, ícones e componentes. Incluir estados de carregamento, vazio e erro, além dos cenários de navegação e funcionamento que serão verificados com Playwright MCP após a implementação.
+
+**Entregável de UX/UI:** faixa etária e responsabilidades de uso definidas, fluxos dos dois públicos, wireframes e padrão visual documentados. Esses artefatos devem orientar a implementação das telas e seus critérios de aceite.
+
+**Implementação:**
+
 1. Importar o acervo inicial por manifesto com categorias, créditos, origem, texto/referência e áudio. A importação deve ser repetível sem duplicar registros.
 2. Implementar listagem paginada, filtros por dimensão, detalhe e respostas vazias/de erro.
 3. Servir áudio por streaming, incluindo `Content-Type`, tamanho, `HEAD`, `Accept-Ranges`, `206` e resposta adequada para intervalo inválido.
@@ -148,7 +163,7 @@ Todas as etapas seguem os requisitos de testes e idioma definidos no `AGENTS.md`
 6. Aplicar tema escuro de baixa luminosidade e controles legíveis; o produto não promete alteração física da emissão de luz azul da tela.
 7. Configurar sessão de áudio, metadados e controles da tela bloqueada. Desativar permissões de gravação desnecessárias nesta fase.
 
-**Aceite:** catálogo exibe somente itens publicados e filtra pelas três dimensões; áudio toca por pelo menos 15 minutos ou por toda uma história mais longa com a tela bloqueada; pausa/retomada e seek funcionam. Registrar teste em Android e iOS, incluindo interrupção por outro áudio e desconexão de fone. Uma plataforma não testada fica pendente, sem ser declarada validada.
+**Aceite:** telas seguem os fluxos e o padrão visual definidos para crianças e pais, com navegação e funcionamento verificados por Playwright MCP; catálogo exibe somente itens publicados e filtra pelas três dimensões; áudio toca por pelo menos 15 minutos ou por toda uma história mais longa com a tela bloqueada; pausa/retomada e seek funcionam. Registrar teste em Android e iOS, incluindo interrupção por outro áudio e desconexão de fone. Uma plataforma não testada fica pendente, sem ser declarada validada.
 
 **Marco de produto:** primeira sessão completa de escuta, ainda usando áudio pré-processado do acervo.
 
@@ -193,8 +208,9 @@ As integrações previstas usam os endpoints documentados de [isolamento de áud
 | 01 | Workspace, apps mínimos, Compose e versões/provas técnicas | — |
 | 02 | Prisma, migrations, storage, configuração e healthcheck | 01 |
 | 03 | Autenticação, autorização e provisionamento local | 02 |
+| UX/UI | Planejamento inicial da etapa 2: faixa etária, fluxos para crianças e pais, wireframes e padrão visual | 03 |
 | 04 | Importação do acervo, catálogo REST e streaming com Range | 03 |
-| 05 | App: catálogo, player, tema escuro e reprodução com tela bloqueada | 04 |
+| 05 | App: catálogo, player, tema escuro e reprodução com tela bloqueada | 04, UX/UI |
 | 06 | Upload validado, jobs persistentes e provedor simulado | 03 |
 | 07 | ElevenLabs, mixagem, recuperação de falhas e validação final | 06 + prova FFmpeg |
 | 08 | Revisão e publicação ligando o pipeline ao catálogo | 04, 07 |

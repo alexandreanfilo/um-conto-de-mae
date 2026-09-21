@@ -193,7 +193,7 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-08 | P1: Persistence | T8 | Phase 2 | Verified |
 | FND-09 | P1: Persistence | T8, T24 | Phase 2 | Verified |
 | FND-10 | P1: Persistence | T8 | Phase 2 | Verified |
-| FND-11 | P1: Runtime | T9, T25 | Phase 2 | Implementing |
+| FND-11 | P1: Runtime | T9, T25 | Phase 2 | Verified |
 | FND-12 | P1: Runtime | T10 | Phase 2 | Verified |
 | FND-13 | P1: Runtime | T10 | Phase 2 | Verified |
 | FND-14 | P1: Accounts | T11 | Planning | Pending |

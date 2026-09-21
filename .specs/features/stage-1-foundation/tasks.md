@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; Phase 2 verifier fixes in progress after a FAIL verdict; 13 of 27 tasks complete.
+**Status:** Phase 1 independently verified; Phase 2 verifier fixes in progress after a FAIL verdict; 14 of 27 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -398,7 +398,7 @@ T20 -> T21
 
 #### T25: Measure attenuation in the final mix
 
-**Status**: Pending
+**Status**: Complete
 
 **What**: Measure the controlled background component in the delivered mixed MP3 instead of an auxiliary attenuated file.
 **Where**: `Container media compatibility fixture`
@@ -408,12 +408,14 @@ T20 -> T21
 **Tools**: Local shell, Docker, FFmpeg, and tlc-spec-driven.
 **Done when**:
 
-- [ ] The image test proves the background component in the final decoded MP3 is attenuated by approximately 18 dB.
-- [ ] Changing only the final mix attenuation to 0 dB makes the image test fail.
+- [x] The image test proves the background component in the final decoded MP3 is attenuated by approximately 18 dB.
+- [x] Changing only the final mix attenuation to 0 dB makes the image test fail.
 
 **Tests**: Image/media integration
 **Gate**: Image followed by the relevant mutation sensor.
 **Commit**: `test(audio): verify final mix attenuation`
+
+**Verification**: The 4 image/media tests passed with a measured 17.9 dB reduction of the 200 Hz background component in the final decoded MP3. An isolated fixture mutation changing only the final mix filter from `-18dB` to `0dB` measured 0 dB and failed the exact `>= 17.5` assertion while the other three image tests remained green.
 
 #### T26: Prove Nest-owned database shutdown
 

@@ -57,7 +57,9 @@ describe('backend container image', () => {
   });
 
   it('creates and decodes an MP3 with measured background attenuation', () => {
-    const fixture = resolve(__dirname, 'container-media-check.cjs');
+    const fixture =
+      process.env.MEDIA_CHECK_FIXTURE ??
+      resolve(__dirname, 'container-media-check.cjs');
     const result = JSON.parse(
       docker([
         'run',

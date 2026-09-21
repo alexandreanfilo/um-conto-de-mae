@@ -12,11 +12,11 @@ function save(command, output) {
   });
 }
 
-function meanVolume(input) {
+function meanVolume(input, filters = []) {
   return new Promise((resolve, reject) => {
     let diagnostics = '';
     ffmpeg(input)
-      .audioFilters('volumedetect')
+      .audioFilters([...filters, 'volumedetect'])
       .format('null')
       .on('stderr', (line) => {
         diagnostics += `${line}\n`;
@@ -50,7 +50,6 @@ async function main() {
   await mkdir(outputDirectory, { recursive: true });
   const narration = join(outputDirectory, 'narration.wav');
   const background = join(outputDirectory, 'background.wav');
-  const attenuated = join(outputDirectory, 'background-attenuated.wav');
   const mixed = join(outputDirectory, 'mixed.mp3');
 
   await save(
@@ -68,10 +67,6 @@ async function main() {
     background,
   );
   await save(
-    ffmpeg(background).audioFilters('volume=-18dB').audioCodec('pcm_s16le'),
-    attenuated,
-  );
-  await save(
     ffmpeg()
       .input(narration)
       .input(background)
@@ -86,8 +81,9 @@ async function main() {
     mixed,
   );
 
-  const originalVolume = await meanVolume(background);
-  const attenuatedVolume = await meanVolume(attenuated);
+  const backgroundBand = 'bandpass=f=200:width_type=h:w=20';
+  const originalVolume = await meanVolume(background, [backgroundBand]);
+  const mixedBackgroundVolume = await meanVolume(mixed, [backgroundBand]);
   const metadata = await probe(mixed);
   await save(ffmpeg(mixed).format('null'), '/dev/null');
   const audioStream = metadata.streams.find(
@@ -96,7 +92,7 @@ async function main() {
 
   process.stdout.write(
     `${JSON.stringify({
-      attenuationDb: originalVolume - attenuatedVolume,
+      attenuationDb: originalVolume - mixedBackgroundVolume,
       codec: audioStream?.codec_name,
       decoded: true,
       duration: Number(metadata.format.duration),

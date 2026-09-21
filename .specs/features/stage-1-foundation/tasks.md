@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; Phase 2 implementation complete and awaiting independent verification; 12 of 23 tasks complete.
+**Status:** Phase 1 independently verified; Phase 2 verifier fixes in progress after a FAIL verdict; 12 of 27 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -53,7 +53,7 @@ Phases run sequentially. Tasks run in listed order; the diagram represents techn
 | Phase | Scope | Tasks |
 | --- | --- | --- |
 | 1 | Workspace and schema | T1–T5, T22 |
-| 2 | Persistence and containers | T6–T10, T23 |
+| 2 | Persistence and containers | T6–T10, T23–T27 |
 | 3 | Account and token foundations | T11–T15 |
 | 4 | API, scaffold, and runbook | T16–T21 |
 
@@ -79,6 +79,10 @@ T7 -> T10
 T8 -> T10
 T9 -> T10
 T10 -> T23
+T23 -> T24
+T23 -> T25
+T23 -> T26
+T23 -> T27
 T2 -> T11
 T6 -> T12
 T11 -> T13
@@ -370,6 +374,82 @@ T20 -> T21
 **Commit**: `style(database): normalize generated source formatting`
 
 **Verification**: `pnpm format:check` passed while generated Prisma, workflow-owned, and planning sources remained excluded. Root lint, typecheck, and build passed for all three packages. The complete backend gate passed 46 unit tests, 19 integration tests, 12 schema tests, 4 image/media tests, and 4 isolated Compose tests, with no failures or skips.
+
+#### T24: Close local storage verification gaps
+
+**Status**: Pending
+
+**What**: Reject configured-root symlink escapes, prove successful deletion, and add isolated unit coverage for the filesystem adapter.
+**Where**: `Local storage filesystem adapter`
+**Depends on**: T23
+**Requirement**: FND-08, FND-09, FND-10, FND-36, FND-41, FND-42
+**Reuses**: AudioStorage and NodeStorageFileSystem delivered by T8.
+**Tools**: Local shell and file tools; tlc-spec-driven.
+**Done when**:
+
+- [ ] Read, stat, delete, and write preparation reject a configured root symlink and leave every outside fixture unchanged.
+- [ ] Deleting an existing object makes only that object unreadable, repeated deletion succeeds, and isolated adapter tests cover safety, publication, metadata, deletion, and error mapping.
+
+**Tests**: Unit + filesystem integration
+**Gate**: Full followed by the relevant mutation sensor.
+**Commit**: `fix(storage): enforce root confinement`
+
+#### T25: Measure attenuation in the final mix
+
+**Status**: Pending
+
+**What**: Measure the controlled background component in the delivered mixed MP3 instead of an auxiliary attenuated file.
+**Where**: `Container media compatibility fixture`
+**Depends on**: T23
+**Requirement**: FND-11, FND-36
+**Reuses**: Synthetic fluent-ffmpeg compatibility check delivered by T9.
+**Tools**: Local shell, Docker, FFmpeg, and tlc-spec-driven.
+**Done when**:
+
+- [ ] The image test proves the background component in the final decoded MP3 is attenuated by approximately 18 dB.
+- [ ] Changing only the final mix attenuation to 0 dB makes the image test fail.
+
+**Tests**: Image/media integration
+**Gate**: Image followed by the relevant mutation sensor.
+**Commit**: `test(audio): verify final mix attenuation`
+
+#### T26: Prove Nest-owned database shutdown
+
+**Status**: Pending
+
+**What**: Exercise DatabaseModule through a real Nest application close and make cold container setup bounded and safely cleanable.
+**Where**: `Database lifecycle integration harness`
+**Depends on**: T23
+**Requirement**: FND-07, FND-36
+**Reuses**: DatabaseModule and PostgreSQL lifecycle suite delivered by T6.
+**Tools**: Local shell, Docker, Nest testing, and tlc-spec-driven.
+**Done when**:
+
+- [ ] Closing a Nest application that imports DatabaseModule releases its real PostgreSQL pool.
+- [ ] Container startup has an explicit bounded timeout and partial setup can be torn down without an open handle.
+
+**Tests**: Unit + database integration
+**Gate**: Full followed by the relevant mutation sensor.
+**Commit**: `test(database): exercise module shutdown`
+
+#### T27: Isolate category repository behavior
+
+**Status**: Pending
+
+**What**: Add deterministic unit coverage for the Prisma category seed repository transaction and upsert payloads.
+**Where**: `Catalog category seed repository`
+**Depends on**: T23
+**Requirement**: FND-06, FND-36
+**Reuses**: PrismaCategorySeedRepository delivered by T7.
+**Tools**: Local shell and file tools; tlc-spec-driven.
+**Done when**:
+
+- [ ] Unit tests assert one transactional upsert per configured category, exact unique keys/create/update values, and persistence failure propagation.
+- [ ] Existing real-database repeat and concurrency tests remain green.
+
+**Tests**: Unit + database integration
+**Gate**: Full followed by the complete Phase 2 gate and independent re-verification.
+**Commit**: `test(catalog): isolate category seed repository`
 
 ### Phase 3
 

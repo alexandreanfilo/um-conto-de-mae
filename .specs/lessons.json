@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 3,
+  "next_id": 9,
   "lessons": [
     {
       "id": "L-001",
@@ -40,6 +40,114 @@
       ],
       "created": "2026-09-20T23:52:17Z",
       "last_seen": "2026-09-20T23:52:17Z"
+    },
+    {
+      "id": "L-003",
+      "key": "ac_gap::validate storage root and ancestor symlinks for reads writes metadata and deletion and assert outside fixtures remain unchanged",
+      "text": "Validate storage root and ancestor symlinks for reads, writes, metadata, and deletion, and assert outside fixtures remain unchanged.",
+      "signal": "ac_gap",
+      "scope": "storage",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "FND-09 node-storage-file-system.ts:124 (storage)"
+      ],
+      "created": "2026-09-21T14:02:56Z",
+      "last_seen": "2026-09-21T14:02:56Z"
+    },
+    {
+      "id": "L-004",
+      "key": "surviving_mutant::test deletion of an existing object by asserting it becomes unreadable while another stored object remains unchanged",
+      "text": "Test deletion of an existing object by asserting it becomes unreadable while another stored object remains unchanged.",
+      "signal": "surviving_mutant",
+      "scope": "storage",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M5 node-storage-file-system.ts:66 (storage)"
+      ],
+      "created": "2026-09-21T14:02:56Z",
+      "last_seen": "2026-09-21T14:02:56Z"
+    },
+    {
+      "id": "L-005",
+      "key": "surviving_mutant::measure audio attenuation on the delivered mixed output rather than an independently filtered auxiliary fixture",
+      "text": "Measure audio attenuation on the delivered mixed output rather than an independently filtered auxiliary fixture.",
+      "signal": "surviving_mutant",
+      "scope": "audio",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M6 container-media-check.cjs:80 (audio)"
+      ],
+      "created": "2026-09-21T14:02:57Z",
+      "last_seen": "2026-09-21T14:02:57Z"
+    },
+    {
+      "id": "L-006",
+      "key": "ac_gap::verify resource cleanup by closing a nest application that imports the real module not only by calling service lifecycle hooks directly",
+      "text": "Verify resource cleanup by closing a Nest application that imports the real module, not only by calling service lifecycle hooks directly.",
+      "signal": "ac_gap",
+      "scope": "database",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "FND-07 database-lifecycle.integration-spec.ts:38 (database)"
+      ],
+      "created": "2026-09-21T14:02:57Z",
+      "last_seen": "2026-09-21T14:02:57Z"
+    },
+    {
+      "id": "L-007",
+      "key": "ac_gap::cover custom filesystem and repository adapter behavior with isolated unit tests in addition to real boundary integration checks",
+      "text": "Cover custom filesystem and repository adapter behavior with isolated unit tests in addition to real-boundary integration checks.",
+      "signal": "ac_gap",
+      "scope": "backend",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "FND-36 node-storage-file-system.ts:21 prisma-category-seed.repository.ts:11 (backend)"
+      ],
+      "created": "2026-09-21T14:02:57Z",
+      "last_seen": "2026-09-21T14:02:57Z"
+    },
+    {
+      "id": "L-008",
+      "key": "gate_fail::give container backed setup an explicit bounded timeout and clean up partially initialized resources when startup fails",
+      "text": "Give container-backed setup an explicit bounded timeout and clean up partially initialized resources when startup fails.",
+      "signal": "gate_fail",
+      "scope": "integration",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "database-lifecycle.integration-spec.ts:14 (integration)"
+      ],
+      "created": "2026-09-21T14:02:57Z",
+      "last_seen": "2026-09-21T14:02:57Z"
     }
   ]
 }

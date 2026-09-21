@@ -26,6 +26,42 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: validation.md M9 (schema)
 - last seen: 2026-09-20T23:52:17Z
 
+### L-003 - Validate storage root and ancestor symlinks for reads, writes, metadata, and deletion, and assert outside fixtures remain unchanged.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `storage` · harmful: 0
+- features: stage-1-foundation
+- evidence: FND-09 node-storage-file-system.ts:124 (storage)
+- last seen: 2026-09-21T14:02:56Z
+
+### L-004 - Test deletion of an existing object by asserting it becomes unreadable while another stored object remains unchanged.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `storage` · harmful: 0
+- features: stage-1-foundation
+- evidence: M5 node-storage-file-system.ts:66 (storage)
+- last seen: 2026-09-21T14:02:56Z
+
+### L-005 - Measure audio attenuation on the delivered mixed output rather than an independently filtered auxiliary fixture.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `audio` · harmful: 0
+- features: stage-1-foundation
+- evidence: M6 container-media-check.cjs:80 (audio)
+- last seen: 2026-09-21T14:02:57Z
+
+### L-006 - Verify resource cleanup by closing a Nest application that imports the real module, not only by calling service lifecycle hooks directly.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `database` · harmful: 0
+- features: stage-1-foundation
+- evidence: FND-07 database-lifecycle.integration-spec.ts:38 (database)
+- last seen: 2026-09-21T14:02:57Z
+
+### L-007 - Cover custom filesystem and repository adapter behavior with isolated unit tests in addition to real-boundary integration checks.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `backend` · harmful: 0
+- features: stage-1-foundation
+- evidence: FND-36 node-storage-file-system.ts:21 prisma-category-seed.repository.ts:11 (backend)
+- last seen: 2026-09-21T14:02:57Z
+
+### L-008 - Give container-backed setup an explicit bounded timeout and clean up partially initialized resources when startup fails.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `integration` · harmful: 0
+- features: stage-1-foundation
+- evidence: database-lifecycle.integration-spec.ts:14 (integration)
+- last seen: 2026-09-21T14:02:57Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

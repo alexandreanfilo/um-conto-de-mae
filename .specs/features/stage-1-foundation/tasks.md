@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; Phase 2 in progress; 8 of 22 tasks complete.
+**Status:** Phase 1 independently verified; Phase 2 in progress; 9 of 22 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -288,6 +288,8 @@ T20 -> T21
 
 #### T8: Implement local audio storage
 
+**Status**: Complete
+
 **What**: Implement the AudioStorage port and local adapter as one storage component with private generated keys and atomic stream writes.
 **Where**: `apps/backend/src/storage`
 **Depends on**: T3
@@ -296,12 +298,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Round trip preserves bytes; traversal/symlinks are rejected; failed writes do not expose partial final files; missing-object and deletion behavior match design.
-- [ ] Required checks pass and their commands/counts are recorded. At least 8 unit cases and 6 filesystem cases including failure injection and symlinks.
+- [x] Round trip preserves bytes; traversal/symlinks are rejected; failed writes do not expose partial final files; missing-object and deletion behavior match design.
+- [x] Required checks pass and their commands/counts are recorded. At least 8 unit cases and 6 filesystem cases including failure injection and symlinks.
 
 **Tests**: Unit + filesystem integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(storage): add private local audio storage`
+
+**Verification**: The backend unit suite passed 46 tests, including eight adapter cases and nine key-policy cases. The integration suite passed 19 tests, including eight real-filesystem scenarios covering byte equality, generated keys, metadata, absolute and traversal keys, symlinks, partial-write cleanup, missing objects, and idempotent deletion. Root lint and type checking passed for all three packages.
 
 #### T9: Build the media-capable backend image
 

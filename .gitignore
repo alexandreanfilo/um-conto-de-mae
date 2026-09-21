@@ -9,5 +9,5 @@ node_modules/
 web-build/
 
 # Local runtime data must stay outside version control.
-storage/
-tmp/
+/storage/
+/tmp/

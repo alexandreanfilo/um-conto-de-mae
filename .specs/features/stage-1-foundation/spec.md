@@ -190,9 +190,9 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-05 | P1: Persistence | T5 | Phase 1 | Verified |
 | FND-06 | P1: Persistence | T7 | Phase 2 | Verified |
 | FND-07 | P1: Persistence | T6 | Phase 2 | Verified |
-| FND-08 | P1: Persistence | T8 | Planning | Pending |
-| FND-09 | P1: Persistence | T8 | Planning | Pending |
-| FND-10 | P1: Persistence | T8 | Planning | Pending |
+| FND-08 | P1: Persistence | T8 | Phase 2 | Verified |
+| FND-09 | P1: Persistence | T8 | Phase 2 | Verified |
+| FND-10 | P1: Persistence | T8 | Phase 2 | Verified |
 | FND-11 | P1: Runtime | T9 | Planning | Pending |
 | FND-12 | P1: Runtime | T10 | Planning | Pending |
 | FND-13 | P1: Runtime | T10 | Planning | Pending |
@@ -223,8 +223,8 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-38 | P1: Quality | T4, T16, T17, T19 | Phase 1 | Implementing |
 | FND-39 | P1: Authentication | T2, T16 | Phase 1 | Implementing |
 | FND-40 | P1: Authentication | T16, T17 | Planning | Pending |
-| FND-41 | P1: Persistence | T8 | Planning | Pending |
-| FND-42 | P1: Persistence | T8 | Planning | Pending |
+| FND-41 | P1: Persistence | T8 | Phase 2 | Verified |
+| FND-42 | P1: Persistence | T8 | Phase 2 | Verified |
 
 **Coverage:** 42 requirements, 42 mapped to tasks, 0 unmapped. FND-03, FND-04, and FND-05 are verified; requirements that also depend on later phases remain Implementing or Pending.
 

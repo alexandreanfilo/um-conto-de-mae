@@ -1,12 +1,7 @@
 import { DatabaseUnavailableError } from './database.error';
-import {
-  DatabaseClient,
-  DatabaseService,
-} from './database.service';
+import { DatabaseClient, DatabaseService } from './database.service';
 
-function createClient(
-  overrides: Partial<DatabaseClient> = {},
-): DatabaseClient {
+function createClient(overrides: Partial<DatabaseClient> = {}): DatabaseClient {
   return {
     $connect: jest.fn().mockResolvedValue(undefined),
     $disconnect: jest.fn().mockResolvedValue(undefined),

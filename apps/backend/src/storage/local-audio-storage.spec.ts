@@ -46,7 +46,9 @@ describe('LocalAudioStorage', () => {
     });
     const storage = new LocalAudioStorage(fileSystem, () => 'cd1234');
 
-    await storage.write(Readable.from([Buffer.from('one'), Buffer.from('two')]));
+    await storage.write(
+      Readable.from([Buffer.from('one'), Buffer.from('two')]),
+    );
 
     expect(Buffer.concat(written)).toEqual(Buffer.from('onetwo'));
     expect(fileSystem.publish).toHaveBeenCalledTimes(1);

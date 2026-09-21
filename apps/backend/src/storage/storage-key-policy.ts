@@ -8,7 +8,9 @@ export function assertSafeStorageKey(key: string): void {
     key.length === 0 ||
     isAbsolute(key) ||
     win32.isAbsolute(key) ||
-    segments.some((segment) => segment === '' || segment === '.' || segment === '..')
+    segments.some(
+      (segment) => segment === '' || segment === '.' || segment === '..',
+    )
   ) {
     throw new InvalidStorageKeyError();
   }

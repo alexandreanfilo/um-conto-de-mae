@@ -37,6 +37,8 @@ describe('database lifecycle', () => {
     await service.onModuleInit();
     await service.onModuleDestroy();
 
-    await expect(pool.query('SELECT 1')).rejects.toThrow('Cannot use a pool after calling end');
+    await expect(pool.query('SELECT 1')).rejects.toThrow(
+      'Cannot use a pool after calling end',
+    );
   });
 });

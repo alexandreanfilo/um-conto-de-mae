@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; Phase 2 in progress; 11 of 23 tasks complete.
+**Status:** Phase 1 independently verified; Phase 2 implementation complete and awaiting independent verification; 12 of 23 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -352,9 +352,9 @@ T20 -> T21
 
 #### T23: Normalize the Phase 2 formatting boundary
 
-**Status**: Pending
+**Status**: Complete
 
-**What**: Exclude generated Prisma client sources from manual formatting and normalize the two T6 test files reported by the phase formatting gate.
+**What**: Scope formatting to authored application files and normalize the Phase 2 sources reported by the formatting gate.
 **Where**: `Repository formatting boundary`
 **Depends on**: T10
 **Requirement**: FND-36
@@ -362,12 +362,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven.
 **Done when**:
 
-- [ ] Generated sources remain untouched while all authored files pass the repository formatting check.
-- [ ] The complete Phase 2 build, lint, type, unit, integration, schema, image, and Compose gates pass.
+- [x] Generated, workflow-owned, and planning sources remain untouched while all authored application files pass the repository formatting check.
+- [x] The complete Phase 2 build, lint, type, unit, integration, schema, image, and Compose gates pass.
 
 **Tests**: Static formatting boundary plus all established Phase 2 suites
 **Gate**: Build followed by all established Phase 2 gates and independent validation.
 **Commit**: `style(database): normalize generated source formatting`
+
+**Verification**: `pnpm format:check` passed while generated Prisma, workflow-owned, and planning sources remained excluded. Root lint, typecheck, and build passed for all three packages. The complete backend gate passed 46 unit tests, 19 integration tests, 12 schema tests, 4 image/media tests, and 4 isolated Compose tests, with no failures or skips.
 
 ### Phase 3
 

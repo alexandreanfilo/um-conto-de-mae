@@ -11,6 +11,7 @@
     "prisma:validate": "prisma validate --config prisma.config.ts",
     "start": "node dist/main.js",
     "test:integration": "pnpm build && jest --config jest.integration.config.cjs --runInBand",
+    "test:image": "jest --config jest.image.config.cjs --runInBand",
     "test:schema": "jest --config jest.schema.config.cjs --runInBand",
     "test:unit": "jest --config jest.unit.config.cjs --runInBand",
     "typecheck": "tsc --noEmit"
@@ -22,6 +23,7 @@
     "@prisma/adapter-pg": "7.10.0",
     "@prisma/client": "7.10.0",
     "express": "5.2.1",
+    "fluent-ffmpeg": "2.1.3",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
@@ -29,6 +31,7 @@
     "@nestjs/testing": "11.2.5",
     "@testcontainers/postgresql": "12.1.0",
     "@types/express": "5.0.6",
+    "@types/fluent-ffmpeg": "2.1.28",
     "@types/jest": "30.0.0",
     "@types/node": "26.6.2",
     "@types/pg": "8.23.1",

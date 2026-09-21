@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; Phase 2 in progress; 9 of 22 tasks complete.
+**Status:** Phase 1 independently verified; Phase 2 in progress; 10 of 22 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -309,6 +309,8 @@ T20 -> T21
 
 #### T9: Build the media-capable backend image
 
+**Status**: Complete
+
 **What**: Build a pinned non-root image and a synthetic fluent-ffmpeg compatibility fixture run inside that image.
 **Where**: `apps/backend/Dockerfile`
 **Depends on**: T2, T3, T5, T8
@@ -317,12 +319,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] The image starts as non-root, can write its volume, exposes both media binaries, and produces a decodable attenuated-background MP3.
-- [ ] Required checks pass and their commands/counts are recorded. At least 4 image/media assertions; compare a controlled background signal before/after attenuation, not only command text.
+- [x] The image starts as non-root, can write its volume, exposes both media binaries, and produces a decodable attenuated-background MP3.
+- [x] Required checks pass and their commands/counts are recorded. At least 4 image/media assertions; compare a controlled background signal before/after attenuation, not only command text.
 
 **Tests**: Image smoke + media integration
 **Gate**: Image, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `build(backend): add media-capable container`
+
+**Verification**: `pnpm --filter @story/backend test:image` built the pinned Node 24.20.0 image and passed 4 tests. The image runs as the `story` user, writes `/data/audio`, exposes FFmpeg and ffprobe, and uses fluent-ffmpeg to create and decode a 2.037551-second MP3. The controlled background signal measured exactly 18 dB of attenuation. Root lint and type checking passed for all three packages.
 
 #### T10: Compose persistent local services
 

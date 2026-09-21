@@ -1,0 +1,11 @@
+.git
+.specs
+.turbo
+**/.turbo
+**/dist
+**/node_modules
+**/*.spec.ts
+apps/backend/test
+coverage
+storage
+tmp

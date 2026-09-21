@@ -126,7 +126,7 @@ Todas as etapas seguem os requisitos de testes e idioma definidos no `AGENTS.md`
 
 **Dependência:** provas de compatibilidade. **Prioridade:** P0.
 
-**Planejamento detalhado:** [requisitos](.specs/features/stage-1-foundation/spec.md), [desenho técnico](.specs/features/stage-1-foundation/design.md) e [tarefas e testes](.specs/features/stage-1-foundation/tasks.md). A Fase 1 (workspace, bootstrap, configuração, contratos e schema inicial) está [implementada e verificada](.specs/features/stage-1-foundation/validation.md); as Fases 2–4 permanecem pendentes.
+**Planejamento detalhado:** [requisitos](.specs/features/stage-1-foundation/spec.md), [desenho técnico](.specs/features/stage-1-foundation/design.md) e [tarefas e testes](.specs/features/stage-1-foundation/tasks.md). As Fases 1 e 2 (workspace, schema, persistência, storage e containers locais) estão [implementadas e verificadas](.specs/features/stage-1-foundation/validation.md); as Fases 3 e 4 permanecem pendentes.
 
 1. Criar os dois apps, workspace, scripts e configurações comuns de TypeScript/lint/formatação.
 2. Criar Compose com healthcheck do PostgreSQL, backend com FFmpeg/ffprobe, volume do banco e volume de áudio. Documentar a ordem de migrations e inicialização.

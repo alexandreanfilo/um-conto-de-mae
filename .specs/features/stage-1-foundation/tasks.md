@@ -1,11 +1,11 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; Phase 2 verifier fixes complete and awaiting independent re-verification; 16 of 27 tasks complete.
+**Status:** Phases 1 and 2 independently verified; 16 of 27 tasks complete. Phases 3 and 4 remain pending.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
 
-Implement these tasks with the `tlc-spec-driven` skill: activate it by name and follow its Execute flow and Critical Rules. If the skill cannot be activated, stop and tell the user. The current request authorizes local implementation and commits for Phase 1 only.
+Implement these tasks with the `tlc-spec-driven` skill: activate it by name and follow its Execute flow and Critical Rules. If the skill cannot be activated, stop and tell the user. The completed requests authorized local implementation and commits for Phases 1 and 2 only.
 
 For each task, write tests from acceptance criteria, implement the deliverable, pass its gate, update task/requirement status, and make one atomic Conventional Commit including those updates. Do not batch task commits or weaken failing tests. Include only files belonging to the task; preserve unrelated workspace changes.
 

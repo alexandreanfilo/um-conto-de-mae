@@ -1,6 +1,6 @@
 # Stage 1 Foundation Specification
 
-**Status:** Phase 1 independently verified. Later phases remain pending.
+**Status:** Phases 1 and 2 independently verified. Phases 3 and 4 remain pending.
 **Scope source:** [ROADMAP.md](../../../ROADMAP.md), stage 1 and deliveries 01–03.
 **Engineering rules:** [AGENTS.md](../../../AGENTS.md).
 
@@ -31,7 +31,7 @@ The repository has planning documents but no runnable application. Developers ne
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Implementation authorization | Implement and commit Phase 1 tasks T1 through T5 locally | The user requested Phase 1 implementation | Yes, user request |
+| Implementation authorization | Implement and commit Phase 1 and Phase 2 tasks locally | The user requested both phases in sequence | Yes, user request |
 | Architecture and test types | NestJS modules, Prisma, local storage, isolated backend unit tests, integration tests, Playwright MCP | Already required by the roadmap and AGENTS.md | Yes, existing documents |
 | Session policy | One-hour access JWT; no refresh token | Bounds the local MVP session without adding session persistence | No, proposed default |
 | Account provisioning | Local creation command; duplicate email fails without resetting password or role | Prevents rerunning setup from changing existing accounts | No, proposed default |

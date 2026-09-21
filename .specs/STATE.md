@@ -7,10 +7,10 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 ## Handoff
 
 - **Feature**: `stage-1-foundation`
-- **Phase / Task**: Phase 1 independently verified; T1-T5 and verifier fix T22 complete.
-- **Completed**: Workspace tooling, NestJS HTTP bootstrap, validated environment configuration, shared transport contracts, initial Prisma/PostgreSQL migration, and complete schema constraint coverage. Validation passed 39 tests and killed 5 of 5 mutations.
-- **In-progress**: None. Six of 22 implementation tasks are complete.
-- **Next step**: Start Phase 2 with T6, DatabaseModule lifecycle and bounded connectivity probing.
-- **Blockers**: None for T6. Playwright MCP remains unavailable and will be required before completing frontend task T20.
-- **Uncommitted files**: None expected after the Phase 1 validation artifact commit.
+- **Phase / Task**: Phases 1 and 2 independently verified; T1-T10 and verifier fixes T22-T27 complete.
+- **Completed**: Workspace/schema foundation plus DatabaseModule lifecycle, idempotent Catalog seed, confined atomic AudioStorage, non-root FFmpeg image, and persistent ordered Compose services. Phase 2 validation passed 100 tests and killed 6 of 6 mutations.
+- **In-progress**: None. Sixteen of 27 implementation tasks are complete.
+- **Next step**: Start Phase 3 with T11, the Argon2id password adapter.
+- **Blockers**: None for T11. Playwright MCP remains unavailable and will be required before completing frontend task T20.
+- **Uncommitted files**: None expected after the Phase 2 validation artifact commit.
 - **Branch**: `main`

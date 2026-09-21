@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; 6 of 22 tasks complete. Later phases remain pending.
+**Status:** Phase 1 independently verified; Phase 2 in progress; 7 of 22 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -246,6 +246,8 @@ T20 -> T21
 
 #### T6: Implement database lifecycle
 
+**Status**: Complete
+
 **What**: Implement DatabaseModule connection lifecycle, shutdown, and a bounded connectivity probe.
 **Where**: `apps/backend/src/database`
 **Depends on**: T5
@@ -254,12 +256,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Connection failures are propagated without secrets and application shutdown releases connections.
-- [ ] Required checks pass and their commands/counts are recorded. At least 4 unit cases and 2 real-database connection/shutdown cases.
+- [x] Connection failures are propagated without secrets and application shutdown releases connections.
+- [x] Required checks pass and their commands/counts are recorded. At least 4 unit cases and 2 real-database connection/shutdown cases.
 
 **Tests**: Unit + database integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(database): manage connection lifecycle`
+
+**Verification**: The backend unit suite passed 26 tests, including six database lifecycle cases for connection, sanitized failures, probing, timeout, and shutdown. The integration suite passed 8 tests, including two PostgreSQL 17 cases that prove a real query succeeds and shutdown closes the underlying pool. Root lint and type checking passed for all three packages.
 
 #### T7: Implement category seeding
 

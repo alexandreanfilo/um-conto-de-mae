@@ -189,7 +189,7 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-04 | P1: Workspace | T3 | Phase 1 | Verified |
 | FND-05 | P1: Persistence | T5 | Phase 1 | Verified |
 | FND-06 | P1: Persistence | T7 | Planning | Pending |
-| FND-07 | P1: Persistence | T6 | Planning | Pending |
+| FND-07 | P1: Persistence | T6 | Phase 2 | Verified |
 | FND-08 | P1: Persistence | T8 | Planning | Pending |
 | FND-09 | P1: Persistence | T8 | Planning | Pending |
 | FND-10 | P1: Persistence | T8 | Planning | Pending |

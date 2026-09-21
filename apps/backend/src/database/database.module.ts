@@ -7,15 +7,17 @@ import { DatabaseService } from './database.service';
 @Module({})
 export class DatabaseModule {
   public static forRoot(databaseUrl: string): DynamicModule {
+    const adapter = new PrismaPg({ connectionString: databaseUrl });
+    return DatabaseModule.forClient(new PrismaClient({ adapter }));
+  }
+
+  public static forClient(client: PrismaClient): DynamicModule {
     return {
       module: DatabaseModule,
       providers: [
         {
           provide: DatabaseService,
-          useFactory: () => {
-            const adapter = new PrismaPg({ connectionString: databaseUrl });
-            return new DatabaseService(new PrismaClient({ adapter }));
-          },
+          useFactory: () => new DatabaseService(client),
         },
       ],
       exports: [DatabaseService],

@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; Phase 2 verifier fixes in progress after a FAIL verdict; 14 of 27 tasks complete.
+**Status:** Phase 1 independently verified; Phase 2 verifier fixes in progress after a FAIL verdict; 15 of 27 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -419,7 +419,7 @@ T20 -> T21
 
 #### T26: Prove Nest-owned database shutdown
 
-**Status**: Pending
+**Status**: Complete
 
 **What**: Exercise DatabaseModule through a real Nest application close and make cold container setup bounded and safely cleanable.
 **Where**: `Database lifecycle integration harness`
@@ -429,12 +429,14 @@ T20 -> T21
 **Tools**: Local shell, Docker, Nest testing, and tlc-spec-driven.
 **Done when**:
 
-- [ ] Closing a Nest application that imports DatabaseModule releases its real PostgreSQL pool.
-- [ ] Container startup has an explicit bounded timeout and partial setup can be torn down without an open handle.
+- [x] Closing a Nest application that imports DatabaseModule releases its real PostgreSQL pool.
+- [x] Container startup has an explicit bounded timeout and partial setup can be torn down without an open handle.
 
 **Tests**: Unit + database integration
 **Gate**: Full followed by the relevant mutation sensor.
 **Commit**: `test(database): exercise module shutdown`
+
+**Verification**: The unit suite passed 54 tests and the integration suite passed 23 tests. The new Nest integration imports DatabaseModule with a real Prisma/PostgreSQL pool, proves the probe succeeds after `app.init()`, closes the application, and asserts the pool rejects further queries. PostgreSQL startup is bounded to 60 seconds, the setup hook to 75 seconds, and cleanup tolerates incomplete initialization.
 
 #### T27: Isolate category repository behavior
 

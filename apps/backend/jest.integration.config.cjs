@@ -4,4 +4,5 @@ module.exports = {
   rootDir: '.',
   testEnvironment: 'node',
   testMatch: ['<rootDir>/test/**/*.integration-spec.ts'],
+  testTimeout: 120000,
 };

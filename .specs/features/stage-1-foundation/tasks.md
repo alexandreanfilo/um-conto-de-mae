@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 and 2 independently verified; Phase 3 in progress; 18 of 27 tasks complete.
+**Status:** Phases 1 and 2 independently verified; Phase 3 in progress; 19 of 27 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -505,6 +505,8 @@ T20 -> T21
 
 #### T13: Implement local account provisioning
 
+**Status**: Complete
+
 **What**: Implement the provisioning use case with a thin local CLI and masked/stdin password input.
 **Where**: `apps/backend/src/auth/provisioning`
 **Depends on**: T11, T12
@@ -513,12 +515,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Valid PARENT/ADMIN creation succeeds; invalid/duplicate inputs exit 1; existing password/role remain unchanged; credentials never appear in output.
-- [ ] Required checks pass and their commands/counts are recorded. At least 8 unit cases and 4 CLI cases including duplicate/race handling.
+- [x] Valid PARENT/ADMIN creation succeeds; invalid/duplicate inputs exit 1; existing password/role remain unchanged; credentials never appear in output.
+- [x] Required checks pass and their commands/counts are recorded. At least 8 unit cases and 4 CLI cases including duplicate/race handling.
 
 **Tests**: Unit + CLI/database integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(auth): provision local adult accounts`
+
+**Verification**: The backend unit suite passed 77 tests, including ten provisioning/password-input cases for both roles, normalization, validation bounds, duplicate propagation, piped input, and terminal masking. The integration suite passed 33 tests, including four CLI/PostgreSQL cases for successful creation, invalid input, unchanged duplicates, concurrent races, exit codes, and credential-free output.
 
 #### T14: Implement access token adapter
 

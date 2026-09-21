@@ -1,0 +1,25 @@
+export interface AuthenticatedToken {
+  accountId: string;
+}
+
+export interface AccessTokenIssuer {
+  issue(accountId: string): string;
+}
+
+export interface AccessTokenVerifier {
+  verify(token: string): AuthenticatedToken;
+}
+
+export class AccessTokenIssuingError extends Error {
+  public constructor() {
+    super('Access token issuing failed.');
+    this.name = 'AccessTokenIssuingError';
+  }
+}
+
+export class InvalidAccessTokenError extends Error {
+  public constructor() {
+    super('Access token is invalid.');
+    this.name = 'InvalidAccessTokenError';
+  }
+}

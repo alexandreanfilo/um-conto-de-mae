@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 and 2 independently verified; Phase 3 in progress; 19 of 27 tasks complete.
+**Status:** Phases 1 and 2 independently verified; Phase 3 in progress; 20 of 27 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -526,6 +526,8 @@ T20 -> T21
 
 #### T14: Implement access token adapter
 
+**Status**: Complete
+
 **What**: Implement token issuing/verifying with explicit algorithm, issuer, audience, expiry, and clock boundary.
 **Where**: `apps/backend/src/auth/infrastructure/tokens`
 **Depends on**: T2, T3
@@ -534,12 +536,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Issued token lifetime is 3600 seconds; malformed, expired, wrong-key, wrong-algorithm, wrong-issuer, and wrong-audience tokens are rejected.
-- [ ] Required checks pass and their commands/counts are recorded. At least 7 unit cases and 4 signed-token cases, including expiry boundary.
+- [x] Issued token lifetime is 3600 seconds; malformed, expired, wrong-key, wrong-algorithm, wrong-issuer, and wrong-audience tokens are rejected.
+- [x] Required checks pass and their commands/counts are recorded. At least 7 unit cases and 4 signed-token cases, including expiry boundary.
 
 **Tests**: Unit + crypto integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(auth): issue and verify access tokens`
+
+**Verification**: The backend unit suite passed 84 tests, including seven token-adapter cases for exact signing/verifying options, stable failure mapping, and invalid payloads. The integration suite passed 37 tests, including four signed-token cases that prove exact claims, 3600-second expiry boundary behavior, and rejection of malformed, wrong-key, wrong-algorithm, wrong-issuer, and wrong-audience tokens.
 
 #### T15: Implement authenticated actor resolution
 

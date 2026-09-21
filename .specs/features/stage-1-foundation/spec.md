@@ -202,10 +202,10 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-17 | P1: Accounts | T13 | Phase 3 | Implemented |
 | FND-18 | P1: Accounts | T13 | Phase 3 | Implemented |
 | FND-19 | P1: Accounts | T12, T13 | Phase 3 | Implemented |
-| FND-20 | P1: Authentication | T14, T16 | Planning | Pending |
+| FND-20 | P1: Authentication | T14, T16 | Phase 3 | Implementing |
 | FND-21 | P1: Authentication | T16 | Planning | Pending |
 | FND-22 | P1: Authentication | T16 | Planning | Pending |
-| FND-23 | P1: Authentication | T14, T15 | Planning | Pending |
+| FND-23 | P1: Authentication | T14, T15 | Phase 3 | Implementing |
 | FND-24 | P1: Authentication | T17 | Planning | Pending |
 | FND-25 | P1: Authentication | T17 | Planning | Pending |
 | FND-26 | P1: Authentication | T16 | Planning | Pending |

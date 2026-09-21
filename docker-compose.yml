@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: story
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_USER: story_app
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          '${POSTGRES_HEALTHCHECK_TEST:-pg_isready -U story_app -d story}',
+        ]
+      interval: 1s
+      timeout: 1s
+      retries: 5
+      start_period: 2s
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+      target: build
+    command:
+      [
+        'sh',
+        '-c',
+        '${MIGRATION_COMMAND:-pnpm --filter @story/backend db:migrate}',
+      ]
+    environment:
+      DATABASE_URL: postgresql://story_app:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/story
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: 'no'
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+      target: runtime
+    environment:
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8081}
+      DATABASE_URL: postgresql://story_app:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/story
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      PORT: 3000
+      STORAGE_LOCAL_PATH: /data/audio
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "const socket=require('node:net').connect(3000,'127.0.0.1');socket.setTimeout(1500);socket.on('connect',()=>{socket.end();process.exit(0)});socket.on('error',()=>process.exit(1));socket.on('timeout',()=>process.exit(1))",
+        ]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+      start_period: 2s
+    ports:
+      - '${API_PORT:-3000}:3000'
+    volumes:
+      - audio-data:/data/audio
+
+volumes:
+  audio-data:
+  postgres-data:

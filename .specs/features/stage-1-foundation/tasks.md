@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; Phase 2 in progress; 10 of 22 tasks complete.
+**Status:** Phase 1 independently verified; Phase 2 in progress; 11 of 23 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -53,11 +53,11 @@ Phases run sequentially. Tasks run in listed order; the diagram represents techn
 | Phase | Scope | Tasks |
 | --- | --- | --- |
 | 1 | Workspace and schema | T1–T5, T22 |
-| 2 | Persistence and containers | T6–T10 |
+| 2 | Persistence and containers | T6–T10, T23 |
 | 3 | Account and token foundations | T11–T15 |
 | 4 | API, scaffold, and runbook | T16–T21 |
 
-At execution time, 22 tasks exceed one worker budget. Offer delegation before dispatching workers; no worker delegation is authorized by this planning task. Whole-phase batches are 6, 5, 5, and 6 tasks, with sequential handoffs. If the user chooses inline execution, retain the same gates and final independent verification.
+At execution time, the original 22 tasks exceeded one worker budget. T23 was added during Phase 2 to close a formatting-gate gap found after generated Prisma sources were introduced. If later phases are delegated, retain whole-phase batches, the same gates, and final independent verification.
 
 ## Dependency Diagram
 
@@ -78,6 +78,7 @@ T6 -> T10
 T7 -> T10
 T8 -> T10
 T9 -> T10
+T10 -> T23
 T2 -> T11
 T6 -> T12
 T11 -> T13
@@ -330,6 +331,8 @@ T20 -> T21
 
 #### T10: Compose persistent local services
 
+**Status**: Complete
+
 **What**: Define PostgreSQL, one-shot migrations, API, health ordering, and persistent volumes.
 **Where**: `docker-compose.yml`
 **Depends on**: T6, T7, T8, T9
@@ -338,12 +341,33 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Unhealthy database or failed migration prevents API startup; recreation retains a schema-valid account fixture and stored bytes.
-- [ ] Required checks pass and their commands/counts are recorded. At least 4 isolated Compose scenarios: success, unhealthy database, failed migration, and volume recreation.
+- [x] Unhealthy database or failed migration prevents API startup; recreation retains a schema-valid account fixture and stored bytes.
+- [x] Required checks pass and their commands/counts are recorded. At least 4 isolated Compose scenarios: success, unhealthy database, failed migration, and volume recreation.
 
 **Tests**: Compose integration
 **Gate**: Compose, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `build(local): orchestrate persistent development services`
+
+**Verification**: `docker compose config --quiet` passed with isolated test configuration. `pnpm --filter @story/backend test:compose` passed 4 scenarios in an isolated Compose project: successful ordered startup, unhealthy PostgreSQL blocking API creation, migration exit 17 blocking API creation, and `down`/`up` recreation preserving both a schema-valid account and the exact stored-audio SHA-256 checksum.
+
+#### T23: Normalize the Phase 2 formatting boundary
+
+**Status**: Pending
+
+**What**: Exclude generated Prisma client sources from manual formatting and normalize the two T6 test files reported by the phase formatting gate.
+**Where**: `Repository formatting boundary`
+**Depends on**: T10
+**Requirement**: FND-36
+**Reuses**: Existing Prettier configuration and generated-client output from T6.
+**Tools**: Local shell and file tools; tlc-spec-driven.
+**Done when**:
+
+- [ ] Generated sources remain untouched while all authored files pass the repository formatting check.
+- [ ] The complete Phase 2 build, lint, type, unit, integration, schema, image, and Compose gates pass.
+
+**Tests**: Static formatting boundary plus all established Phase 2 suites
+**Gate**: Build followed by all established Phase 2 gates and independent validation.
+**Commit**: `style(database): normalize generated source formatting`
 
 ### Phase 3
 

@@ -11,6 +11,7 @@
     "prisma:validate": "prisma validate --config prisma.config.ts",
     "start": "node dist/main.js",
     "test:integration": "pnpm build && jest --config jest.integration.config.cjs --runInBand",
+    "test:compose": "jest --config jest.compose.config.cjs --runInBand",
     "test:image": "jest --config jest.image.config.cjs --runInBand",
     "test:schema": "jest --config jest.schema.config.cjs --runInBand",
     "test:unit": "jest --config jest.unit.config.cjs --runInBand",

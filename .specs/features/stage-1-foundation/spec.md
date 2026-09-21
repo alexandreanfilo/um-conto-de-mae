@@ -1,6 +1,6 @@
 # Stage 1 Foundation Specification
 
-**Status:** Phases 1 and 2 independently verified. Phases 3 and 4 remain pending.
+**Status:** Phases 1 and 2 independently verified. Phase 3 implementation is in progress; Phase 4 remains pending.
 **Scope source:** [ROADMAP.md](../../../ROADMAP.md), stage 1 and deliveries 01–03.
 **Engineering rules:** [AGENTS.md](../../../AGENTS.md).
 
@@ -31,7 +31,7 @@ The repository has planning documents but no runnable application. Developers ne
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| Implementation authorization | Implement and commit Phase 1 and Phase 2 tasks locally | The user requested both phases in sequence | Yes, user request |
+| Implementation authorization | Implement and commit Phase 1 through Phase 3 tasks locally | The user requested the three phases in sequence | Yes, user request |
 | Architecture and test types | NestJS modules, Prisma, local storage, isolated backend unit tests, integration tests, Playwright MCP | Already required by the roadmap and AGENTS.md | Yes, existing documents |
 | Session policy | One-hour access JWT; no refresh token | Bounds the local MVP session without adding session persistence | No, proposed default |
 | Account provisioning | Local creation command; duplicate email fails without resetting password or role | Prevents rerunning setup from changing existing accounts | No, proposed default |
@@ -196,7 +196,7 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-11 | P1: Runtime | T9, T25 | Phase 2 | Verified |
 | FND-12 | P1: Runtime | T10 | Phase 2 | Verified |
 | FND-13 | P1: Runtime | T10 | Phase 2 | Verified |
-| FND-14 | P1: Accounts | T11 | Planning | Pending |
+| FND-14 | P1: Accounts | T11 | Phase 3 | Implemented |
 | FND-15 | P1: Accounts | T12 | Planning | Pending |
 | FND-16 | P1: Accounts | T13 | Planning | Pending |
 | FND-17 | P1: Accounts | T13 | Planning | Pending |

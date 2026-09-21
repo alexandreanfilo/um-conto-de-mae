@@ -1,11 +1,11 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 and 2 independently verified; 16 of 27 tasks complete. Phases 3 and 4 remain pending.
+**Status:** Phases 1 and 2 independently verified; Phase 3 in progress; 17 of 27 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
 
-Implement these tasks with the `tlc-spec-driven` skill: activate it by name and follow its Execute flow and Critical Rules. If the skill cannot be activated, stop and tell the user. The completed requests authorized local implementation and commits for Phases 1 and 2 only.
+Implement these tasks with the `tlc-spec-driven` skill: activate it by name and follow its Execute flow and Critical Rules. If the skill cannot be activated, stop and tell the user. The completed requests authorized local implementation and commits for Phases 1 through 3 only.
 
 For each task, write tests from acceptance criteria, implement the deliverable, pass its gate, update task/requirement status, and make one atomic Conventional Commit including those updates. Do not batch task commits or weaken failing tests. Include only files belonging to the task; preserve unrelated workspace changes.
 
@@ -463,6 +463,8 @@ T20 -> T21
 
 #### T11: Implement password hashing adapter
 
+**Status**: Complete
+
 **What**: Implement the password port and Argon2id adapter, including failure handling.
 **Where**: `apps/backend/src/auth/infrastructure/password`
 **Depends on**: T2
@@ -471,12 +473,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Repeated hashing uses different salts; correct passwords verify; wrong or malformed hashes fail safely.
-- [ ] Required checks pass and their commands/counts are recorded. At least 4 unit cases and 3 real-crypto cases.
+- [x] Repeated hashing uses different salts; correct passwords verify; wrong or malformed hashes fail safely.
+- [x] Required checks pass and their commands/counts are recorded. At least 4 unit cases and 3 real-crypto cases.
 
 **Tests**: Unit + crypto integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(auth): add password hashing adapter`
+
+**Verification**: The backend unit suite passed 61 tests, including four adapter cases for the Argon2id option, stable hashing failures, verification arguments, and malformed-hash handling. The integration suite passed 26 tests, including three real-crypto cases that prove independent salts, correct and incorrect password verification, and safe malformed-hash rejection.
 
 #### T12: Implement the account repository
 

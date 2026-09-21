@@ -6,6 +6,7 @@ export default defineConfig({
   },
   migrations: {
     path: 'prisma/migrations',
+    seed: 'pnpm db:seed',
   },
   schema: 'prisma/schema.prisma',
 });

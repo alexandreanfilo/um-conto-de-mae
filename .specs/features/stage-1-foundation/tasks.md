@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; Phase 2 in progress; 7 of 22 tasks complete.
+**Status:** Phase 1 independently verified; Phase 2 in progress; 8 of 22 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -267,6 +267,8 @@ T20 -> T21
 
 #### T7: Implement category seeding
 
+**Status**: Complete
+
 **What**: Implement the Catalog-owned category seed capability with a thin Prisma seed entrypoint.
 **Where**: `apps/backend/src/catalog/seeding`
 **Depends on**: T6
@@ -275,12 +277,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Repeated and concurrent invocations produce one row per configured dimension/slug and do not create accounts or stories.
-- [ ] Required checks pass and their commands/counts are recorded. At least 3 unit cases and 3 database cases: first run, repeat, and concurrency.
+- [x] Repeated and concurrent invocations produce one row per configured dimension/slug and do not create accounts or stories.
+- [x] Required checks pass and their commands/counts are recorded. At least 3 unit cases and 3 database cases: first run, repeat, and concurrency.
 
 **Tests**: Unit + database integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(catalog): seed foundation categories`
+
+**Verification**: The backend unit suite passed 29 tests, including three category seed cases. The integration suite passed 11 tests, including three PostgreSQL 17 seed cases proving the exact configured rows, no account or story creation, repeat idempotency, and concurrent idempotency. Root lint and type checking passed for all three packages.
 
 #### T8: Implement local audio storage
 

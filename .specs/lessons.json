@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 3,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "surviving_mutant::assert every schema uniqueness contract with a duplicate write against the migrated database",
+      "text": "Assert every schema uniqueness contract with a duplicate write against the migrated database.",
+      "signal": "surviving_mutant",
+      "scope": "schema",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md M8 (schema)"
+      ],
+      "created": "2026-09-20T23:52:17Z",
+      "last_seen": "2026-09-20T23:52:17Z"
+    },
+    {
+      "id": "L-002",
+      "key": "surviving_mutant::query migrated database metadata to distinguish primary key contracts from equivalent looking unique constraints",
+      "text": "Query migrated database metadata to distinguish primary-key contracts from equivalent-looking unique constraints.",
+      "signal": "surviving_mutant",
+      "scope": "schema",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md M9 (schema)"
+      ],
+      "created": "2026-09-20T23:52:17Z",
+      "last_seen": "2026-09-20T23:52:17Z"
+    }
+  ]
+}

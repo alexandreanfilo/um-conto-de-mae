@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 implementation complete; 6 of 22 tasks complete. Independent revalidation pending.
+**Status:** Phase 1 independently verified; 6 of 22 tasks complete. Later phases remain pending.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -240,7 +240,7 @@ T20 -> T21
 **Gate**: Schema followed by Build and independent Phase 1 validation.
 **Commit**: `test(database): cover foundation constraints`
 
-**Verification**: The schema suite increased from 6 to 12 PostgreSQL tests and passed against the versioned migration. It now asserts all unique keys, all primary keys, exact enum members, required lookup indexes, every designed field, the only nullable fields, and special database types/length bounds. The full Phase 1 gate passed; fresh independent mutation evidence follows this commit.
+**Verification**: The schema suite increased from 6 to 12 PostgreSQL tests and passed against the versioned migration. It now asserts all unique keys, all primary keys, exact enum members, required lookup indexes, every designed field, the only nullable fields, and special database types/length bounds. The full Phase 1 gate passed, and the fresh independent verifier killed all 5 P0 mutations; evidence is recorded in `validation.md`.
 
 ### Phase 2
 

@@ -1,6 +1,6 @@
 import { createReadStream, createWriteStream } from 'node:fs';
 import { lstat, mkdir, rename, rm } from 'node:fs/promises';
-import { dirname, resolve, sep } from 'node:path';
+import { dirname, parse, relative, resolve, sep } from 'node:path';
 import { Readable, Writable } from 'node:stream';
 
 import {
@@ -11,10 +11,38 @@ import {
 import { assertSafeStorageKey } from './storage-key-policy';
 import { StorageFileSystem } from './storage-file-system';
 
+interface FileMetadata {
+  isDirectory(): boolean;
+  isFile(): boolean;
+  isSymbolicLink(): boolean;
+  size: number;
+}
+
+export interface NodeStorageOperations {
+  createReadStream(path: string): Readable;
+  createWriteStream(path: string, options: { flags: string }): Writable;
+  lstat(path: string): Promise<FileMetadata>;
+  mkdir(path: string, options: { recursive: true }): Promise<unknown>;
+  rename(source: string, destination: string): Promise<void>;
+  rm(path: string, options?: { force: boolean }): Promise<void>;
+}
+
+const nodeStorageOperations: NodeStorageOperations = {
+  createReadStream,
+  createWriteStream,
+  lstat,
+  mkdir,
+  rename,
+  rm,
+};
+
 export class NodeStorageFileSystem implements StorageFileSystem {
   private readonly root: string;
 
-  public constructor(root: string) {
+  public constructor(
+    root: string,
+    private readonly operations: NodeStorageOperations = nodeStorageOperations,
+  ) {
     this.root = resolve(root);
   }
 
@@ -26,7 +54,7 @@ export class NodeStorageFileSystem implements StorageFileSystem {
     const temporaryPath = this.resolveKey(temporaryKey);
     await this.ensureRoot();
     await this.assertNoSymlinks(dirname(finalPath), true);
-    await mkdir(dirname(finalPath), { recursive: true });
+    await this.operations.mkdir(dirname(finalPath), { recursive: true });
     await this.assertNoSymlinks(dirname(finalPath), false);
     await this.assertAbsentOrRegular(finalPath);
     await this.assertAbsentOrRegular(temporaryPath);
@@ -34,36 +62,45 @@ export class NodeStorageFileSystem implements StorageFileSystem {
 
   public async createWriteStream(key: string): Promise<Writable> {
     const path = this.resolveKey(key);
+    await this.assertRootIsSafe();
     await this.assertNoSymlinks(path, true);
-    return createWriteStream(path, { flags: 'wx' });
+    return this.operations.createWriteStream(path, { flags: 'wx' });
   }
 
   public async publish(temporaryKey: string, finalKey: string): Promise<void> {
-    await rename(this.resolveKey(temporaryKey), this.resolveKey(finalKey));
+    await this.assertRootIsSafe();
+    await this.operations.rename(
+      this.resolveKey(temporaryKey),
+      this.resolveKey(finalKey),
+    );
   }
 
   public async removeTemporary(key: string): Promise<void> {
-    await rm(this.resolveKey(key), { force: true });
+    await this.assertRootIsSafe();
+    await this.operations.rm(this.resolveKey(key), { force: true });
   }
 
   public async createReadStream(key: string): Promise<Readable> {
     const path = this.resolveKey(key);
+    await this.assertRootIsSafe();
     await this.assertExistingSafePath(path);
-    return createReadStream(path);
+    return this.operations.createReadStream(path);
   }
 
   public async stat(key: string): Promise<AudioObjectStat> {
     const path = this.resolveKey(key);
+    await this.assertRootIsSafe();
     await this.assertExistingSafePath(path);
-    const metadata = await lstat(path);
+    const metadata = await this.operations.lstat(path);
     return { sizeBytes: metadata.size };
   }
 
   public async delete(key: string): Promise<void> {
     const path = this.resolveKey(key);
     try {
+      await this.assertRootIsSafe();
       await this.assertExistingSafePath(path);
-      await rm(path);
+      await this.operations.rm(path);
     } catch (error) {
       if (error instanceof StorageNotFoundError) {
         return;
@@ -82,17 +119,44 @@ export class NodeStorageFileSystem implements StorageFileSystem {
   }
 
   private async ensureRoot(): Promise<void> {
-    await mkdir(this.root, { recursive: true });
-    const metadata = await lstat(this.root);
-    if (metadata.isSymbolicLink()) {
-      throw new InvalidStorageKeyError();
+    await this.assertRootIsSafe(true);
+    await this.operations.mkdir(this.root, { recursive: true });
+    await this.assertRootIsSafe();
+  }
+
+  private async assertRootIsSafe(allowMissing = false): Promise<void> {
+    const fileSystemRoot = parse(this.root).root;
+    const segments = relative(fileSystemRoot, this.root)
+      .split(sep)
+      .filter(Boolean);
+    let current = fileSystemRoot;
+
+    try {
+      for (const [index, segment] of segments.entries()) {
+        current = resolve(current, segment);
+        const metadata = await this.operations.lstat(current);
+        if (metadata.isSymbolicLink()) {
+          throw new InvalidStorageKeyError();
+        }
+        if (index === segments.length - 1 && !metadata.isDirectory()) {
+          throw new InvalidStorageKeyError();
+        }
+      }
+    } catch (error) {
+      if (isMissingFileError(error)) {
+        if (allowMissing) {
+          return;
+        }
+        throw new StorageNotFoundError();
+      }
+      throw error;
     }
   }
 
   private async assertExistingSafePath(path: string): Promise<void> {
     try {
       await this.assertNoSymlinks(path, false);
-      const metadata = await lstat(path);
+      const metadata = await this.operations.lstat(path);
       if (!metadata.isFile()) {
         throw new StorageNotFoundError();
       }
@@ -106,7 +170,7 @@ export class NodeStorageFileSystem implements StorageFileSystem {
 
   private async assertAbsentOrRegular(path: string): Promise<void> {
     try {
-      const metadata = await lstat(path);
+      const metadata = await this.operations.lstat(path);
       if (metadata.isSymbolicLink() || !metadata.isFile()) {
         throw new InvalidStorageKeyError();
       }
@@ -127,7 +191,7 @@ export class NodeStorageFileSystem implements StorageFileSystem {
     for (const segment of relative) {
       current = resolve(current, segment);
       try {
-        const metadata = await lstat(current);
+        const metadata = await this.operations.lstat(current);
         if (metadata.isSymbolicLink()) {
           throw new InvalidStorageKeyError();
         }

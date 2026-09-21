@@ -67,6 +67,51 @@ describe('local audio storage', () => {
     ).resolves.toBe('outside');
   });
 
+  it('rejects every operation when the configured root is a symbolic link', async () => {
+    const outsideDirectory = join(temporaryDirectory, 'outside-root');
+    const linkedRoot = join(temporaryDirectory, 'linked-root');
+    const outsideObject = join(outsideDirectory, 'objects', 'aa', 'audio');
+    await mkdir(join(outsideDirectory, 'objects', 'aa'), { recursive: true });
+    await writeFile(outsideObject, 'outside');
+    await symlink(outsideDirectory, linkedRoot);
+    const linkedStorage = new LocalAudioStorage(
+      new NodeStorageFileSystem(linkedRoot),
+      () => 'aa-fixed-key',
+    );
+
+    await expect(linkedStorage.read('objects/aa/audio')).rejects.toBeInstanceOf(
+      InvalidStorageKeyError,
+    );
+    await expect(linkedStorage.stat('objects/aa/audio')).rejects.toBeInstanceOf(
+      InvalidStorageKeyError,
+    );
+    await expect(
+      linkedStorage.delete('objects/aa/audio'),
+    ).rejects.toBeInstanceOf(InvalidStorageKeyError);
+    await expect(
+      linkedStorage.write(Readable.from('replacement')),
+    ).rejects.toBeInstanceOf(InvalidStorageKeyError);
+    await expect(readFile(outsideObject, 'utf8')).resolves.toBe('outside');
+  });
+
+  it('rejects a symbolic-link ancestor of the configured root', async () => {
+    const outsideDirectory = join(temporaryDirectory, 'outside-parent');
+    const linkedParent = join(temporaryDirectory, 'linked-parent');
+    await mkdir(join(outsideDirectory, 'private'), { recursive: true });
+    await symlink(outsideDirectory, linkedParent);
+    const linkedStorage = new LocalAudioStorage(
+      new NodeStorageFileSystem(join(linkedParent, 'private')),
+      () => 'bb-fixed-key',
+    );
+
+    await expect(
+      linkedStorage.write(Readable.from('outside')),
+    ).rejects.toBeInstanceOf(InvalidStorageKeyError);
+    await expect(readdir(join(outsideDirectory, 'private'))).resolves.toEqual(
+      [],
+    );
+  });
+
   it('leaves no readable final or temporary object after a failed write', async () => {
     const source = new Readable({
       read() {
@@ -96,6 +141,21 @@ describe('local audio storage', () => {
     await expect(
       streamToBuffer(await storage.read(retainedKey)),
     ).resolves.toEqual(Buffer.from('retained'));
+  });
+
+  it('deletes an existing object while preserving another object', async () => {
+    const deletedKey = await storage.write(Readable.from('deleted'));
+    const retainedKey = await storage.write(Readable.from('retained'));
+
+    await storage.delete(deletedKey);
+
+    await expect(storage.read(deletedKey)).rejects.toEqual(
+      new StorageNotFoundError(),
+    );
+    await expect(
+      streamToBuffer(await storage.read(retainedKey)),
+    ).resolves.toEqual(Buffer.from('retained'));
+    await expect(storage.delete(deletedKey)).resolves.toBeUndefined();
   });
 });
 

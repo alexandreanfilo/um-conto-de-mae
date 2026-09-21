@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; Phase 2 verifier fixes in progress after a FAIL verdict; 12 of 27 tasks complete.
+**Status:** Phase 1 independently verified; Phase 2 verifier fixes in progress after a FAIL verdict; 13 of 27 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -377,7 +377,7 @@ T20 -> T21
 
 #### T24: Close local storage verification gaps
 
-**Status**: Pending
+**Status**: Complete
 
 **What**: Reject configured-root symlink escapes, prove successful deletion, and add isolated unit coverage for the filesystem adapter.
 **Where**: `Local storage filesystem adapter`
@@ -387,12 +387,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven.
 **Done when**:
 
-- [ ] Read, stat, delete, and write preparation reject a configured root symlink and leave every outside fixture unchanged.
-- [ ] Deleting an existing object makes only that object unreadable, repeated deletion succeeds, and isolated adapter tests cover safety, publication, metadata, deletion, and error mapping.
+- [x] Read, stat, delete, and write preparation reject a configured root symlink and leave every outside fixture unchanged.
+- [x] Deleting an existing object makes only that object unreadable, repeated deletion succeeds, and isolated adapter tests cover safety, publication, metadata, deletion, and error mapping.
 
 **Tests**: Unit + filesystem integration
 **Gate**: Full followed by the relevant mutation sensor.
 **Commit**: `fix(storage): enforce root confinement`
+
+**Verification**: The backend unit suite passed 54 tests, including eight isolated NodeStorageFileSystem cases for root/ancestor safety, reads, metadata, missing-object mapping, deletion, and publication. The integration suite passed 22 tests, including real regressions for configured-root and ancestor symlinks plus successful deletion that leaves a second object byte-identical. The no-op deletion mutation is killed by the exact `rm` assertion and the unreadable-after-delete outcome.
 
 #### T25: Measure attenuation in the final mix
 

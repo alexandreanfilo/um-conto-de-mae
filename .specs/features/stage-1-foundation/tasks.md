@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phase 1 independently verified; Phase 2 verifier fixes in progress after a FAIL verdict; 15 of 27 tasks complete.
+**Status:** Phase 1 independently verified; Phase 2 verifier fixes complete and awaiting independent re-verification; 16 of 27 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -440,7 +440,7 @@ T20 -> T21
 
 #### T27: Isolate category repository behavior
 
-**Status**: Pending
+**Status**: Complete
 
 **What**: Add deterministic unit coverage for the Prisma category seed repository transaction and upsert payloads.
 **Where**: `Catalog category seed repository`
@@ -450,12 +450,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven.
 **Done when**:
 
-- [ ] Unit tests assert one transactional upsert per configured category, exact unique keys/create/update values, and persistence failure propagation.
-- [ ] Existing real-database repeat and concurrency tests remain green.
+- [x] Unit tests assert one transactional upsert per configured category, exact unique keys/create/update values, and persistence failure propagation.
+- [x] Existing real-database repeat and concurrency tests remain green.
 
 **Tests**: Unit + database integration
 **Gate**: Full followed by the complete Phase 2 gate and independent re-verification.
 **Commit**: `test(catalog): isolate category seed repository`
+
+**Verification**: The unit suite passed 57 tests, including three isolated repository cases with exact composite keys, create/update payloads, one three-operation transaction, and failure propagation. The integration suite passed 23 tests, preserving real PostgreSQL repeat and concurrency coverage. Root lint, typecheck, build, formatting, 12 schema tests, 4 image/media tests, and 4 isolated Compose tests all passed in the complete Phase 2 gate.
 
 ### Phase 3
 

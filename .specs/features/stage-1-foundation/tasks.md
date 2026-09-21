@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 and 2 independently verified; Phase 3 in progress; 17 of 27 tasks complete.
+**Status:** Phases 1 and 2 independently verified; Phase 3 in progress; 18 of 27 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -484,6 +484,8 @@ T20 -> T21
 
 #### T12: Implement the account repository
 
+**Status**: Complete
+
 **What**: Implement Auth-owned normalized email creation/lookups and deterministic unique-conflict mapping.
 **Where**: `apps/backend/src/auth/infrastructure/accounts`
 **Depends on**: T6
@@ -492,12 +494,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Email normalization is consistent; duplicate concurrent creates yield one row; missing profiles return a defined absence result.
-- [ ] Required checks pass and their commands/counts are recorded. At least 5 unit cases and 3 database cases including concurrent duplicate creation.
+- [x] Email normalization is consistent; duplicate concurrent creates yield one row; missing profiles return a defined absence result.
+- [x] Required checks pass and their commands/counts are recorded. At least 5 unit cases and 3 database cases including concurrent duplicate creation.
 
 **Tests**: Unit + database integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(auth): persist adult accounts`
+
+**Verification**: The backend unit suite passed 67 tests, including six isolated repository cases for normalized writes/lookups, defined absence, identifier lookup, unique-conflict mapping, and dependency failure propagation. The integration suite passed 29 tests, including three real PostgreSQL cases that prove normalized persistence, missing lookup results, and exactly one row after concurrent duplicate creation.
 
 #### T13: Implement local account provisioning
 

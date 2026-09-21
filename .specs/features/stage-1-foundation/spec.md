@@ -197,11 +197,11 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-12 | P1: Runtime | T10 | Phase 2 | Verified |
 | FND-13 | P1: Runtime | T10 | Phase 2 | Verified |
 | FND-14 | P1: Accounts | T11 | Phase 3 | Implemented |
-| FND-15 | P1: Accounts | T12 | Planning | Pending |
+| FND-15 | P1: Accounts | T12 | Phase 3 | Implemented |
 | FND-16 | P1: Accounts | T13 | Planning | Pending |
 | FND-17 | P1: Accounts | T13 | Planning | Pending |
 | FND-18 | P1: Accounts | T13 | Planning | Pending |
-| FND-19 | P1: Accounts | T12, T13 | Planning | Pending |
+| FND-19 | P1: Accounts | T12, T13 | Phase 3 | Implementing |
 | FND-20 | P1: Authentication | T14, T16 | Planning | Pending |
 | FND-21 | P1: Authentication | T16 | Planning | Pending |
 | FND-22 | P1: Authentication | T16 | Planning | Pending |

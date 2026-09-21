@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 and 2 independently verified; Phase 3 in progress; 20 of 27 tasks complete.
+**Status:** Phases 1 and 2 independently verified; Phase 3 implementation complete and awaiting independent verification; 21 of 27 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -547,6 +547,8 @@ T20 -> T21
 
 #### T15: Implement authenticated actor resolution
 
+**Status**: Complete
+
 **What**: Implement bearer authentication and current-account actor resolution behind an exported Auth capability.
 **Where**: `apps/backend/src/auth/guards`
 **Depends on**: T12, T14
@@ -555,12 +557,14 @@ T20 -> T21
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Protected test-harness routes reject invalid/missing tokens and absent accounts; authenticated actors use current database roles.
-- [ ] Required checks pass and their commands/counts are recorded. At least 5 unit and 4 HTTP cases; test-only harness routes are not shipped as product endpoints.
+- [x] Protected test-harness routes reject invalid/missing tokens and absent accounts; authenticated actors use current database roles.
+- [x] Required checks pass and their commands/counts are recorded. At least 5 unit and 4 HTTP cases; test-only harness routes are not shipped as product endpoints.
 
 **Tests**: Unit + HTTP integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(auth): resolve authenticated actors`
+
+**Verification**: The backend unit suite passed 94 tests, including ten actor-service/guard cases for malformed headers, invalid tokens, absent accounts, current roles, dependency failures, and request attachment. The integration suite passed 41 tests, including four test-only HTTP harness cases with exact 401 payloads and a public actor allowlist. Root lint, typecheck, build, and formatting passed for all packages; 12 schema, 4 image/media, and 4 Compose tests also passed, for 155 backend tests with no failures or skips.
 
 ### Phase 4
 

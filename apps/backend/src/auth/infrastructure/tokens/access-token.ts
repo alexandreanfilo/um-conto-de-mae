@@ -10,6 +10,8 @@ export interface AccessTokenVerifier {
   verify(token: string): AuthenticatedToken;
 }
 
+export const ACCESS_TOKEN_VERIFIER = Symbol('ACCESS_TOKEN_VERIFIER');
+
 export class AccessTokenIssuingError extends Error {
   public constructor() {
     super('Access token issuing failed.');

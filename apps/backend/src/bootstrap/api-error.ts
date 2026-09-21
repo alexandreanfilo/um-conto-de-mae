@@ -1,5 +1,5 @@
 export type ApiErrorCode =
-  'INTERNAL_ERROR' | 'PAYLOAD_TOO_LARGE' | 'VALIDATION_ERROR';
+  'INTERNAL_ERROR' | 'PAYLOAD_TOO_LARGE' | 'UNAUTHORIZED' | 'VALIDATION_ERROR';
 
 export interface ApiErrorBody {
   code: ApiErrorCode;

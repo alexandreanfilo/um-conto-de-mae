@@ -19,6 +19,8 @@ export interface AccountRepository {
   findById(id: string): Promise<AdultAccount | null>;
 }
 
+export const ACCOUNT_REPOSITORY = Symbol('ACCOUNT_REPOSITORY');
+
 export class AccountAlreadyExistsError extends Error {
   public constructor() {
     super('An account with this email already exists.');

@@ -1,6 +1,6 @@
 # Stage 1 Foundation Specification
 
-**Status:** Phases 1 and 2 independently verified. Phase 3 implementation is in progress; Phase 4 remains pending.
+**Status:** Phases 1 and 2 independently verified. Phase 3 implementation awaits independent verification; Phase 4 remains pending.
 **Scope source:** [ROADMAP.md](../../../ROADMAP.md), stage 1 and deliveries 01–03.
 **Engineering rules:** [AGENTS.md](../../../AGENTS.md).
 
@@ -205,7 +205,7 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-20 | P1: Authentication | T14, T16 | Phase 3 | Implementing |
 | FND-21 | P1: Authentication | T16 | Planning | Pending |
 | FND-22 | P1: Authentication | T16 | Planning | Pending |
-| FND-23 | P1: Authentication | T14, T15 | Phase 3 | Implementing |
+| FND-23 | P1: Authentication | T14, T15 | Phase 3 | Implemented |
 | FND-24 | P1: Authentication | T17 | Planning | Pending |
 | FND-25 | P1: Authentication | T17 | Planning | Pending |
 | FND-26 | P1: Authentication | T16 | Planning | Pending |

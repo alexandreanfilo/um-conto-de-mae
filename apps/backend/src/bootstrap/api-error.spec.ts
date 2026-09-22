@@ -31,6 +31,21 @@ describe('mapException', () => {
     });
   });
 
+  it('maps malformed JSON without exposing parser details', () => {
+    const result = mapException({
+      getStatus: () => 400,
+      message: 'Unexpected token: jwt-secret',
+    });
+
+    expect(result).toEqual({
+      body: {
+        code: 'VALIDATION_ERROR',
+        message: 'Request body is invalid.',
+      },
+      status: 400,
+    });
+  });
+
   it('maps unexpected failures without exposing the native message', () => {
     const result = mapException(
       new Error('postgresql://admin:password@database/story'),

@@ -1,5 +1,11 @@
 export type ApiErrorCode =
-  'INTERNAL_ERROR' | 'PAYLOAD_TOO_LARGE' | 'UNAUTHORIZED' | 'VALIDATION_ERROR';
+  | 'INTERNAL_ERROR'
+  | 'INVALID_CREDENTIALS'
+  | 'PAYLOAD_TOO_LARGE'
+  | 'RATE_LIMITED'
+  | 'SERVICE_UNAVAILABLE'
+  | 'UNAUTHORIZED'
+  | 'VALIDATION_ERROR';
 
 export interface ApiErrorBody {
   code: ApiErrorCode;
@@ -18,6 +24,7 @@ export class ApiError extends Error {
 }
 
 interface StatusError {
+  getStatus?: () => unknown;
   status?: unknown;
   statusCode?: unknown;
   type?: unknown;
@@ -44,6 +51,16 @@ export function mapException(exception: unknown): {
     };
   }
 
+  if (isInvalidJson(exception)) {
+    return {
+      body: {
+        code: 'VALIDATION_ERROR',
+        message: 'Request body is invalid.',
+      },
+      status: 400,
+    };
+  }
+
   return {
     body: {
       code: 'INTERNAL_ERROR',
@@ -51,6 +68,17 @@ export function mapException(exception: unknown): {
     },
     status: 500,
   };
+}
+
+function isInvalidJson(exception: unknown): boolean {
+  if (typeof exception !== 'object' || exception === null) {
+    return false;
+  }
+  const error = exception as StatusError;
+  return (
+    error.type === 'entity.parse.failed' ||
+    (typeof error.getStatus === 'function' && error.getStatus() === 400)
+  );
 }
 
 function isPayloadTooLarge(exception: unknown): boolean {

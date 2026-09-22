@@ -13,7 +13,7 @@ import {
 async function bootstrap(): Promise<void> {
   const logger = new RedactingLogger();
   const config = loadConfiguration(process.env);
-  const app = await NestFactory.create(AppModule, { logger });
+  const app = await NestFactory.create(AppModule.forConfig(config), { logger });
 
   configureApplication(app, logger);
   app.enableCors({ origin: config.corsOrigins });

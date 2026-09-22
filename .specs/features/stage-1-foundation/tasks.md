@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 through 3 independently verified; 24 of 30 tasks complete.
+**Status:** Phases 1 through 3 independently verified; Phase 4 implementation is in progress; 25 of 30 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -610,6 +610,8 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 
 #### T16: Implement the login endpoint
 
+**Status**: Complete
+
 **What**: Deliver the login use case and its thin controller, DTO validation, generic credential errors, and local rate limit.
 **Where**: `apps/backend/src/auth/login`
 **Depends on**: T4, T11, T12, T14, T15
@@ -618,12 +620,14 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] The endpoint satisfies status/payload/error contracts, 16 KiB body bounds, and the 10-attempt window; OpenAPI describes it.
-- [ ] Required checks pass and their commands/counts are recorded. At least 8 unit and 7 HTTP cases, including a clock-controlled rate-limit reset and database unavailability.
+- [x] The endpoint satisfies status/payload/error contracts, 16 KiB body bounds, and the 10-attempt window; OpenAPI describes it.
+- [x] Required checks pass and their commands/counts are recorded. At least 8 unit and 7 HTTP cases, including a clock-controlled rate-limit reset and database unavailability.
 
 **Tests**: Unit + HTTP integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(auth): expose adult login`
+
+**Verification**: The backend unit suite passed 120 tests, including 19 new login-service, DTO-boundary, parser-error, exact password-boundary, client-isolation, attempt-limit, and clock-controlled reset cases. The integration suite passed 51 tests, including nine new HTTP cases for the exact 200 token response, indistinguishable invalid credentials, service unavailability, DTO and malformed-JSON rejection, the 10-attempt window/reset, the exact 16 KiB boundary, and the OpenAPI path.
 
 #### T17: Implement the current-profile endpoint
 

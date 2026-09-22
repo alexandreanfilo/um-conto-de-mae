@@ -202,13 +202,13 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-17 | P1: Accounts | T13 | Phase 3 | Verified |
 | FND-18 | P1: Accounts | T13 | Phase 3 | Verified |
 | FND-19 | P1: Accounts | T12, T13 | Phase 3 | Verified |
-| FND-20 | P1: Authentication | T14, T16 | Phase 3 | Implementing |
-| FND-21 | P1: Authentication | T16 | Planning | Pending |
-| FND-22 | P1: Authentication | T16 | Planning | Pending |
+| FND-20 | P1: Authentication | T14, T16 | Phase 4 | Implemented |
+| FND-21 | P1: Authentication | T16 | Phase 4 | Implemented |
+| FND-22 | P1: Authentication | T16 | Phase 4 | Implemented |
 | FND-23 | P1: Authentication | T14, T15 | Phase 3 | Verified |
 | FND-24 | P1: Authentication | T17 | Planning | Pending |
 | FND-25 | P1: Authentication | T17 | Planning | Pending |
-| FND-26 | P1: Authentication | T16 | Planning | Pending |
+| FND-26 | P1: Authentication | T16 | Phase 4 | Implemented |
 | FND-27 | P1: Authorization | T18 | Planning | Pending |
 | FND-28 | P1: Authorization | T18 | Planning | Pending |
 | FND-29 | P1: Authorization | T18 | Planning | Pending |
@@ -221,7 +221,7 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-36 | P1: Quality | T2, T3, T6, T7, T8, T11, T12, T13, T14, T15, T16, T17, T18, T19, T23, T24, T25, T26, T27 | Phase 1 | Implementing |
 | FND-37 | P1: Quality | T20 | Planning | Pending |
 | FND-38 | P1: Quality | T4, T16, T17, T19 | Phase 1 | Implementing |
-| FND-39 | P1: Authentication | T2, T16 | Phase 1 | Implementing |
+| FND-39 | P1: Authentication | T2, T16 | Phase 4 | Implemented |
 | FND-40 | P1: Authentication | T16, T17 | Planning | Pending |
 | FND-41 | P1: Persistence | T8 | Phase 2 | Verified |
 | FND-42 | P1: Persistence | T8 | Phase 2 | Verified |

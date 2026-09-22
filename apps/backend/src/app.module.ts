@@ -4,14 +4,22 @@ import { AuthModule } from './auth/auth.module';
 import { OpenApiController } from './auth/login/openapi.controller';
 import { AppConfig } from './config/app-config';
 import { DatabaseModule } from './database/database.module';
+import { HealthModule } from './health/health.module';
+import { StorageModule } from './storage/storage.module';
 
 @Module({})
 export class AppModule {
   public static forConfig(config: AppConfig): DynamicModule {
     const database = DatabaseModule.forRoot(config.databaseUrl);
+    const storage = StorageModule.forRoot(config.storageLocalPath);
     return {
       module: AppModule,
-      imports: [database, AuthModule.forRoot(database, config.jwtSecret)],
+      imports: [
+        database,
+        storage,
+        AuthModule.forRoot(database, config.jwtSecret),
+        HealthModule.forRoot(database, storage),
+      ],
       controllers: [OpenApiController],
     };
   }

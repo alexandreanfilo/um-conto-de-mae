@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 through 3 independently verified; Phase 4 implementation is in progress; 27 of 30 tasks complete.
+**Status:** Phases 1 through 3 independently verified; Phase 4 implementation is in progress; 28 of 30 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -673,6 +673,8 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 
 #### T19: Implement readiness endpoint
 
+**Status**: Complete
+
 **What**: Deliver concurrent database/storage readiness probes and the health route, then connect Compose healthcheck to it.
 **Where**: `apps/backend/src/health`
 **Depends on**: T4, T6, T8, T10
@@ -681,12 +683,14 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Healthy dependencies return 200/ok; either failure/2-second timeout returns 503; temporary probe files are cleaned and errors are redacted.
-- [ ] Required checks pass and their commands/counts are recorded. At least 6 unit and 5 HTTP/integration cases including timeout and cleanup.
+- [x] Healthy dependencies return 200/ok; either failure/2-second timeout returns 503; temporary probe files are cleaned and errors are redacted.
+- [x] Required checks pass and their commands/counts are recorded. At least 6 unit and 5 HTTP/integration cases including timeout and cleanup.
 
 **Tests**: Unit + HTTP integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(health): expose dependency readiness`
+
+**Verification**: The backend unit suite passed 135 tests, including seven readiness cases for concurrent probes, database/storage failures, byte mismatch, cleanup after failure, cleanup failure, and the exact two-second timeout. The integration suite passed 62 tests, including five readiness HTTP/OpenAPI cases. Compose configuration and all four isolated Compose tests passed with the API healthcheck calling `/api/v1/health`; the backend image builds shared contracts before the API and starts successfully.
 
 #### T20: Create and verify the Expo scaffold
 

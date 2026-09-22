@@ -11,6 +11,8 @@ export interface AudioStorage {
   write(source: Readable): Promise<string>;
 }
 
+export const AUDIO_STORAGE = Symbol('AUDIO_STORAGE');
+
 export class StorageNotFoundError extends Error {
   public readonly code = 'STORAGE_NOT_FOUND';
 

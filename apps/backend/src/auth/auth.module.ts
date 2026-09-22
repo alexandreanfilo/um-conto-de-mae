@@ -7,7 +7,11 @@ import { JwtAccessTokenAdapter } from './infrastructure/tokens/jwt-access-token'
 import { ACCESS_TOKEN_ISSUER } from './infrastructure/tokens/access-token';
 import { PrismaAccountRepository } from './infrastructure/accounts/prisma-account-repository';
 import { LoginController } from './login/login.controller';
-import { LoginRateLimiter } from './login/login-rate-limiter';
+import {
+  LOGIN_RATE_LIMIT_CLOCK,
+  LoginRateLimiter,
+  SYSTEM_RATE_LIMIT_CLOCK,
+} from './login/login-rate-limiter';
 import { LoginService } from './login/login.service';
 import { ProfileController } from './profile/profile.controller';
 
@@ -43,6 +47,7 @@ export class AuthModule {
         { provide: PASSWORD_HASHER, useClass: Argon2PasswordHasher },
         { provide: ACCESS_TOKEN_ISSUER, useValue: tokens },
         { provide: ACCESS_TOKEN_VERIFIER, useValue: tokens },
+        { provide: LOGIN_RATE_LIMIT_CLOCK, useValue: SYSTEM_RATE_LIMIT_CLOCK },
         AuthenticatedActorService,
         BearerAuthGuard,
         LoginRateLimiter,

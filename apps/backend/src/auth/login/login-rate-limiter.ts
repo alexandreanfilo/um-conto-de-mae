@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 
 import { ApiError } from '../../bootstrap/api-error';
 
@@ -13,13 +13,17 @@ interface AttemptWindow {
 
 export const LOGIN_ATTEMPT_LIMIT = 10;
 export const LOGIN_WINDOW_MS = 60_000;
+export const LOGIN_RATE_LIMIT_CLOCK = Symbol('LOGIN_RATE_LIMIT_CLOCK');
+export const SYSTEM_RATE_LIMIT_CLOCK: RateLimitClock = {
+  now: () => Date.now(),
+};
 
 @Injectable()
 export class LoginRateLimiter {
   private readonly attempts = new Map<string, AttemptWindow>();
 
   public constructor(
-    private readonly clock: RateLimitClock = { now: () => Date.now() },
+    @Inject(LOGIN_RATE_LIMIT_CLOCK) private readonly clock: RateLimitClock,
   ) {}
 
   public consume(clientIp: string): void {

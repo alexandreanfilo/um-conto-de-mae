@@ -29,6 +29,14 @@ export class OpenApiController {
             },
           },
         },
+        '/api/v1/health': {
+          get: {
+            responses: {
+              '200': { description: 'Dependencies are ready' },
+              '503': { description: 'Dependency unavailable' },
+            },
+          },
+        },
       },
     };
   }

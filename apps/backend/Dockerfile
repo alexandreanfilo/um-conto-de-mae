@@ -6,6 +6,7 @@ WORKDIR /workspace
 COPY . .
 RUN corepack enable \
     && pnpm install --frozen-lockfile \
+    && pnpm --filter @story/contracts build \
     && pnpm --filter @story/backend build \
     && pnpm deploy --legacy --filter @story/backend --prod /app
 

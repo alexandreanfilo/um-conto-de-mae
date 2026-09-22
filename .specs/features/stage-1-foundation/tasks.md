@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 and 2 independently verified; Phase 3 implementation complete and awaiting independent verification; 21 of 27 tasks complete.
+**Status:** Phases 1 and 2 independently verified; Phase 3 verifier fixes in progress; 22 of 30 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -123,7 +123,7 @@ T20 -> T21
 
 #### T1: Create workspace tooling
 
-**Status**: Complete
+**Status**: Pending
 
 **What**: Pin the toolchain, pnpm workspaces, Turborepo, shared TypeScript/lint settings, lockfile, ignore rules, and package script conventions.
 **Where**: `Repository-root workspace tooling component`
@@ -565,6 +565,46 @@ T20 -> T21
 **Commit**: `feat(auth): resolve authenticated actors`
 
 **Verification**: The backend unit suite passed 94 tests, including ten actor-service/guard cases for malformed headers, invalid tokens, absent accounts, current roles, dependency failures, and request attachment. The integration suite passed 41 tests, including four test-only HTTP harness cases with exact 401 payloads and a public actor allowlist. Root lint, typecheck, build, and formatting passed for all packages; 12 schema, 4 image/media, and 4 Compose tests also passed, for 155 backend tests with no failures or skips.
+
+## Phase 3 Verification Fix Tasks
+
+The independent Phase 3 verification found the following gaps. These tasks are not implemented by the verifier.
+
+### V3-1: Bound provisioning cleanup failures
+
+**Status**: Complete
+
+**What**: Keep `runProvisionAccount` cleanup failures inside the generic CLI error boundary so a rejected `onModuleDestroy()` cannot escape with a connection string or other dependency detail.
+**Where**: `apps/backend/src/auth/provisioning/provision-account.ts`
+**Requirement**: FND-32, FND-36
+**Verify**: Add an isolated unit test with a fixture cleanup rejection containing a connection-string secret; assert a stable exit code/message and no secret in stdout, stderr, or rejection output.
+**Done when**: Cleanup failure is mapped to the generic provisioning failure contract and the isolated regression test kills a mutation that rethrows the cleanup error.
+
+**Verification**: The backend unit suite passed 95 tests. The isolated command regression injects a teardown error containing a fixture connection string and asserts resolved exit code 1, the exact generic failure output, no success output, and no leaked secret.
+
+### V3-2: Prove exact accepted password boundaries
+
+**Status**: Pending
+
+**What**: Add provisioning tests for passwords of exactly 12 and exactly 128 characters, alongside the existing invalid-range cases.
+**Where**: `apps/backend/src/auth/provisioning/provision-account.service.spec.ts`, `apps/backend/test/account-provisioning.integration-spec.ts`
+**Requirement**: FND-16, FND-18, FND-36
+**Verify**: Assert both boundary values create valid PARENT/ADMIN accounts and that out-of-range values remain rejected without hashing or persistence.
+**Done when**: The accepted 12/128 boundaries and rejected neighboring values are asserted with exact outcomes.
+
+**Verification**: Pending.
+
+### V3-3: Isolate the provisioning command boundary
+
+**Status**: Pending
+
+**What**: Add unit coverage around `runProvisionAccount` argument parsing, generic exit handling, and cleanup behavior without spawning a real process or database.
+**Where**: `apps/backend/src/auth/provisioning/provision-account.spec.ts`
+**Requirement**: FND-32, FND-36
+**Verify**: Inject password/database doubles and assert invalid arguments, dependency failures, duplicate failures, and cleanup failures never expose credentials or dependency details.
+**Done when**: Custom CLI behavior has isolated unit evidence for success and failure paths, including the cleanup-secret regression.
+
+**Verification**: Pending.
 
 ### Phase 4
 

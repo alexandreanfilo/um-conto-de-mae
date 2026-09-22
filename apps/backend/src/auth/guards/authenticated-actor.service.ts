@@ -45,7 +45,16 @@ export class AuthenticatedActorService {
       throw unauthorized();
     }
 
-    const account = await this.accounts.findById(accountId);
+    let account;
+    try {
+      account = await this.accounts.findById(accountId);
+    } catch {
+      throw new ApiError(
+        503,
+        'SERVICE_UNAVAILABLE',
+        'Service is temporarily unavailable.',
+      );
+    }
     if (account === null) {
       throw unauthorized();
     }

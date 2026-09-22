@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 through 3 independently verified; Phase 4 implementation is in progress; 25 of 30 tasks complete.
+**Status:** Phases 1 through 3 independently verified; Phase 4 implementation is in progress; 26 of 30 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -631,6 +631,8 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 
 #### T17: Implement the current-profile endpoint
 
+**Status**: Complete
+
 **What**: Deliver current-profile retrieval with a public field allowlist and documented HTTP contract.
 **Where**: `apps/backend/src/auth/profile`
 **Depends on**: T4, T15, T16
@@ -639,12 +641,14 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Valid token returns only id/email/role; missing/deleted account and dependency errors map correctly.
-- [ ] Required checks pass and their commands/counts are recorded. At least 4 unit and 4 HTTP cases; assert absence of passwordHash and secret fields.
+- [x] Valid token returns only id/email/role; missing/deleted account and dependency errors map correctly.
+- [x] Required checks pass and their commands/counts are recorded. At least 4 unit and 4 HTTP cases; assert absence of passwordHash and secret fields.
 
 **Tests**: Unit + HTTP integration
 **Gate**: Full, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(auth): expose current adult profile`
+
+**Verification**: The backend unit suite passed 123 tests. Profile allowlisting and actor resolution cover both roles, absent actors/accounts, repository failure redaction, and exact 401/503 outcomes. The integration suite passed 57 tests, including six profile HTTP cases for PARENT/ADMIN allowlisting, missing tokens, deleted accounts, database unavailability, secret exclusion, and OpenAPI documentation.
 
 #### T18: Implement Catalog ownership policy
 

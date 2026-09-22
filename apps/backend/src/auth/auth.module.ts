@@ -9,6 +9,7 @@ import { PrismaAccountRepository } from './infrastructure/accounts/prisma-accoun
 import { LoginController } from './login/login.controller';
 import { LoginRateLimiter } from './login/login-rate-limiter';
 import { LoginService } from './login/login.service';
+import { ProfileController } from './profile/profile.controller';
 
 import {
   ACCOUNT_REPOSITORY,
@@ -31,7 +32,7 @@ export class AuthModule {
     return {
       module: AuthModule,
       imports: [databaseModule],
-      controllers: [LoginController],
+      controllers: [LoginController, ProfileController],
       providers: [
         {
           provide: ACCOUNT_REPOSITORY,
@@ -57,6 +58,7 @@ export class AuthModule {
   ): DynamicModule {
     return {
       module: AuthModule,
+      controllers: [ProfileController],
       providers: [
         { provide: ACCOUNT_REPOSITORY, useValue: accounts },
         { provide: ACCESS_TOKEN_VERIFIER, useValue: tokens },

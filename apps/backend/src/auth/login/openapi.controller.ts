@@ -20,6 +20,15 @@ export class OpenApiController {
             },
           },
         },
+        '/api/v1/auth/me': {
+          get: {
+            responses: {
+              '200': { description: 'Current adult profile' },
+              '401': { description: 'Unauthorized' },
+              '503': { description: 'Service unavailable' },
+            },
+          },
+        },
       },
     };
   }

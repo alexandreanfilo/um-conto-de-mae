@@ -77,11 +77,18 @@ describe('AuthenticatedActorService', () => {
     expect(accounts.findById).toHaveBeenCalledWith(account.id);
   });
 
-  it('propagates account repository failures for boundary mapping', async () => {
-    const failure = new Error('database unavailable');
+  it('maps account repository failures without exposing details', async () => {
     const { accounts, service } = createDependencies();
-    accounts.findById.mockRejectedValue(failure);
+    accounts.findById.mockRejectedValue(
+      new Error('postgresql://admin:secret@database/story'),
+    );
 
-    await expect(service.resolve('Bearer valid')).rejects.toBe(failure);
+    await expect(service.resolve('Bearer valid')).rejects.toEqual(
+      new ApiError(
+        503,
+        'SERVICE_UNAVAILABLE',
+        'Service is temporarily unavailable.',
+      ),
+    );
   });
 });

@@ -7,10 +7,10 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 ## Handoff
 
 - **Feature**: `stage-1-foundation`
-- **Phase / Task**: Phases 1 through 3 are independently verified. T1-T15 and verifier fixes T22-T27/V3-1-V3-3 are complete; 24 of 30 tasks are complete.
-- **Completed**: Phase 3 provides Argon2id password hashing, Auth-owned account persistence, local adult-account provisioning, HS256 access tokens, and authenticated actor resolution. The independent verifier matched 10 of 10 Phase 3 criterion slices, passed 163 backend tests with no failures or skips, and killed 5 of 5 P0 mutations. `validate_spec`, `validate_tasks`, and `validate_state` pass.
-- **In-progress**: None.
-- **Next step**: Start Phase 4 with T16, the login endpoint.
-- **Blockers**: None for T16. Playwright MCP remains unavailable and is required before completing frontend task T20.
-- **Uncommitted files**: External tool artifacts appeared during verification and remain intentionally excluded: `.agents/.skill-lock.json`, `.agents/.skill-lock.json.backup`, `.claude/`, `.cursor/`, and `.windsurf/`.
+- **Phase / Task**: Phases 1 through 3 are independently verified. Phase 4 tasks T16-T19 are complete; T20 is implemented but its mandatory browser verification is blocked; 28 of 30 tasks are complete.
+- **Completed**: Phase 4 now exposes login, current-profile, ownership-policy, and readiness behavior with unit and integration evidence. The Expo SDK 57 scaffold builds and exports successfully, and its exported assets are servable over HTTP.
+- **In-progress**: T20 retains unchecked browser-verification criteria. Its implementation is preserved locally with explicit partial evidence.
+- **Next step**: Make Playwright MCP available, execute and record all T20 browser scenarios, then complete T20 and proceed to dependent runbook task T21.
+- **Blockers**: No Playwright MCP tool is available in this session. Repository rules prohibit treating build, HTTP, or non-MCP browser checks as a substitute. T21 depends on completed T20.
+- **Uncommitted files**: None expected after the partial T20 implementation commit.
 - **Branch**: `main`

@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 through 3 independently verified; Phase 4 implementation is in progress; 28 of 30 tasks complete.
+**Status:** Phases 1 through 3 independently verified; Phase 4 implementation is blocked at T20 verification; 28 of 30 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -694,6 +694,8 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 
 #### T20: Create and verify the Expo scaffold
 
+**Status**: Blocked — implementation and static gates pass, but the required Playwright MCP capability is unavailable in this session.
+
 **What**: Create the minimal accessible root screen, host development configuration, and native/web targets.
 **Where**: `apps/mobile`
 **Depends on**: T1, T4, T19
@@ -709,7 +711,11 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 **Gate**: Frontend, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(mobile): establish the Expo scaffold`
 
+**Verification**: The Expo SDK 57 scaffold, localized accessible root title, web/native entrypoint, and web export are implemented. Mobile lint and type checks pass, `build:web` exports a 331 KB bundle, and the exported root and bundle both return HTTP 200 from a local server. The mandatory Playwright MCP scenarios (direct entry, reload, back/forward, 390px, 1280px, console, and request inspection) remain unexecuted because no Playwright MCP tool is available; therefore this task is not complete. No native target was built, so no native startup or background-playback result is claimed. Evidence is recorded in `docs/validation/stage-1-frontend.md`.
+
 #### T21: Publish the local setup runbook
+
+**Status**: Blocked — dependency T20 is incomplete.
 
 **What**: Document install, migrations, seed, provisioning, login, readiness, storage persistence, test commands, and LAN diagnostics.
 **Where**: `README.md`

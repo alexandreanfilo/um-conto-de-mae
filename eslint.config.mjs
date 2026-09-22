@@ -9,6 +9,7 @@ export default tseslint.config(
       '.specs/**',
       '**/coverage/**',
       '**/dist/**',
+      '**/dist-web/**',
       '**/node_modules/**',
       '**/web-build/**',
     ],

@@ -67,6 +67,33 @@ describe('ProvisionAccountService', () => {
   });
 
   it.each([
+    ['the 12-character lower boundary', 'a'.repeat(12), 'PARENT' as const],
+    ['the 128-character upper boundary', 'a'.repeat(128), 'ADMIN' as const],
+  ])('accepts %s', async (_case, password, role) => {
+    const { accounts, passwords, service } = createDependencies();
+    accounts.create.mockImplementation(async (input) => ({
+      ...createdAccount,
+      email: input.email,
+      passwordHash: input.passwordHash,
+      role: input.role,
+    }));
+
+    await expect(
+      service.execute({ email: 'boundary@example.com', password, role }),
+    ).resolves.toMatchObject({
+      email: 'boundary@example.com',
+      passwordHash: '$argon2id$created',
+      role,
+    });
+    expect(passwords.hash).toHaveBeenCalledWith(password);
+    expect(accounts.create).toHaveBeenCalledWith({
+      email: 'boundary@example.com',
+      passwordHash: '$argon2id$created',
+      role,
+    });
+  });
+
+  it.each([
     ['an invalid email', 'not-an-email', 'valid-password', 'PARENT'],
     [
       'an email over 254 characters',
@@ -77,7 +104,7 @@ describe('ProvisionAccountService', () => {
     [
       'a password shorter than 12 characters',
       'parent@example.com',
-      'short',
+      'a'.repeat(11),
       'PARENT',
     ],
     [

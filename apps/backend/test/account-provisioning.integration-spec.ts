@@ -99,6 +99,47 @@ describe('local account provisioning command', () => {
     expect(stored.passwordHash).not.toContain(password);
   });
 
+  it('accepts the exact 12 and 128 character password boundaries', async () => {
+    const lowerPassword = 'a'.repeat(12);
+    const upperPassword = 'b'.repeat(128);
+
+    const [lower, upper] = await Promise.all([
+      provision(
+        databaseUrl,
+        'lower-boundary@example.com',
+        'PARENT',
+        lowerPassword,
+      ),
+      provision(
+        databaseUrl,
+        'upper-boundary@example.com',
+        'ADMIN',
+        upperPassword,
+      ),
+    ]);
+
+    expect(lower.exitCode).toBe(0);
+    expect(upper.exitCode).toBe(0);
+    const stored = await database.client.userProfile.findMany({
+      orderBy: { email: 'asc' },
+      select: { email: true, passwordHash: true, role: true },
+    });
+    expect(stored).toEqual([
+      {
+        email: 'lower-boundary@example.com',
+        passwordHash: expect.stringMatching(/^\$argon2id\$/),
+        role: 'PARENT',
+      },
+      {
+        email: 'upper-boundary@example.com',
+        passwordHash: expect.stringMatching(/^\$argon2id\$/),
+        role: 'ADMIN',
+      },
+    ]);
+    expect(JSON.stringify({ lower, upper })).not.toContain(lowerPassword);
+    expect(JSON.stringify({ lower, upper })).not.toContain(upperPassword);
+  });
+
   it('rejects invalid input with exit code 1 and creates no account', async () => {
     const password = 'short';
     const result = await provision(

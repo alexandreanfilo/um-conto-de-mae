@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 and 2 independently verified; Phase 3 verifier fixes in progress; 22 of 30 tasks complete.
+**Status:** Phases 1 and 2 independently verified; Phase 3 verifier fixes in progress; 23 of 30 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -584,7 +584,7 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 
 ### V3-2: Prove exact accepted password boundaries
 
-**Status**: Pending
+**Status**: Complete
 
 **What**: Add provisioning tests for passwords of exactly 12 and exactly 128 characters, alongside the existing invalid-range cases.
 **Where**: `apps/backend/src/auth/provisioning/provision-account.service.spec.ts`, `apps/backend/test/account-provisioning.integration-spec.ts`
@@ -592,7 +592,7 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 **Verify**: Assert both boundary values create valid PARENT/ADMIN accounts and that out-of-range values remain rejected without hashing or persistence.
 **Done when**: The accepted 12/128 boundaries and rejected neighboring values are asserted with exact outcomes.
 
-**Verification**: Pending.
+**Verification**: The focused provisioning service suite passed ten tests, including exact acceptance of 12 and 128 characters with role/hash assertions and exact rejection of 11 and 129 before hashing or persistence. The real CLI/PostgreSQL suite passed five tests, including persistence of exact 12- and 128-character boundary passwords as Argon2id hashes with the requested PARENT and ADMIN roles.
 
 ### V3-3: Isolate the provisioning command boundary
 

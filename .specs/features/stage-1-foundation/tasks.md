@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 and 2 independently verified; Phase 3 verifier fixes in progress; 23 of 30 tasks complete.
+**Status:** Phases 1 and 2 independently verified; Phase 3 verifier fixes complete and awaiting independent re-verification; 24 of 30 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -596,7 +596,7 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 
 ### V3-3: Isolate the provisioning command boundary
 
-**Status**: Pending
+**Status**: Complete
 
 **What**: Add unit coverage around `runProvisionAccount` argument parsing, generic exit handling, and cleanup behavior without spawning a real process or database.
 **Where**: `apps/backend/src/auth/provisioning/provision-account.spec.ts`
@@ -604,7 +604,7 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 **Verify**: Inject password/database doubles and assert invalid arguments, dependency failures, duplicate failures, and cleanup failures never expose credentials or dependency details.
 **Done when**: Custom CLI behavior has isolated unit evidence for success and failure paths, including the cleanup-secret regression.
 
-**Verification**: Pending.
+**Verification**: The backend unit suite passed 101 tests. Five isolated command cases assert successful argument/payload mapping, invalid-argument short-circuiting, generic dependency and duplicate failures, mandatory cleanup, cleanup-failure containment, exact exit codes/output, and secret absence.
 
 ### Phase 4
 

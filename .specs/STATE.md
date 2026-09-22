@@ -7,10 +7,10 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 ## Handoff
 
 - **Feature**: `stage-1-foundation`
-- **Phase / Task**: Phases 1 and 2 independently verified; T1-T10 and verifier fixes T22-T27 complete.
-- **Completed**: Workspace/schema foundation plus DatabaseModule lifecycle, idempotent Catalog seed, confined atomic AudioStorage, non-root FFmpeg image, and persistent ordered Compose services. Phase 2 validation passed 100 tests and killed 6 of 6 mutations.
-- **In-progress**: None. Sixteen of 27 implementation tasks are complete.
-- **Next step**: Start Phase 3 with T11, the Argon2id password adapter.
-- **Blockers**: None for T11. Playwright MCP remains unavailable and will be required before completing frontend task T20.
-- **Uncommitted files**: None expected after the Phase 2 validation artifact commit.
+- **Phase / Task**: Phases 1 through 3 are independently verified. T1-T15 and verifier fixes T22-T27/V3-1-V3-3 are complete; 24 of 30 tasks are complete.
+- **Completed**: Phase 3 provides Argon2id password hashing, Auth-owned account persistence, local adult-account provisioning, HS256 access tokens, and authenticated actor resolution. The independent verifier matched 10 of 10 Phase 3 criterion slices, passed 163 backend tests with no failures or skips, and killed 5 of 5 P0 mutations. `validate_spec`, `validate_tasks`, and `validate_state` pass.
+- **In-progress**: None.
+- **Next step**: Start Phase 4 with T16, the login endpoint.
+- **Blockers**: None for T16. Playwright MCP remains unavailable and is required before completing frontend task T20.
+- **Uncommitted files**: External tool artifacts appeared during verification and remain intentionally excluded: `.agents/.skill-lock.json`, `.agents/.skill-lock.json.backup`, `.claude/`, `.cursor/`, and `.windsurf/`.
 - **Branch**: `main`

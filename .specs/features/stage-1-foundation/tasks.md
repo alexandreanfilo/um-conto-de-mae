@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 and 2 independently verified; Phase 3 verifier fixes complete and awaiting independent re-verification; 24 of 30 tasks complete.
+**Status:** Phases 1 through 3 independently verified; 24 of 30 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)

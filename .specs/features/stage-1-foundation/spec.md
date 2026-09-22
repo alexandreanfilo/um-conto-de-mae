@@ -1,6 +1,6 @@
 # Stage 1 Foundation Specification
 
-**Status:** Phases 1 and 2 independently verified. Phase 3 implementation awaits independent verification; Phase 4 remains pending.
+**Status:** Phases 1 through 3 independently verified. Phase 4 remains pending.
 **Scope source:** [ROADMAP.md](../../../ROADMAP.md), stage 1 and deliveries 01–03.
 **Engineering rules:** [AGENTS.md](../../../AGENTS.md).
 
@@ -196,16 +196,16 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-11 | P1: Runtime | T9, T25 | Phase 2 | Verified |
 | FND-12 | P1: Runtime | T10 | Phase 2 | Verified |
 | FND-13 | P1: Runtime | T10 | Phase 2 | Verified |
-| FND-14 | P1: Accounts | T11 | Phase 3 | Implemented |
-| FND-15 | P1: Accounts | T12 | Phase 3 | Implemented |
-| FND-16 | P1: Accounts | T13 | Phase 3 | Implemented |
-| FND-17 | P1: Accounts | T13 | Phase 3 | Implemented |
-| FND-18 | P1: Accounts | T13 | Phase 3 | Implemented |
-| FND-19 | P1: Accounts | T12, T13 | Phase 3 | Implemented |
+| FND-14 | P1: Accounts | T11 | Phase 3 | Verified |
+| FND-15 | P1: Accounts | T12 | Phase 3 | Verified |
+| FND-16 | P1: Accounts | T13 | Phase 3 | Verified |
+| FND-17 | P1: Accounts | T13 | Phase 3 | Verified |
+| FND-18 | P1: Accounts | T13 | Phase 3 | Verified |
+| FND-19 | P1: Accounts | T12, T13 | Phase 3 | Verified |
 | FND-20 | P1: Authentication | T14, T16 | Phase 3 | Implementing |
 | FND-21 | P1: Authentication | T16 | Planning | Pending |
 | FND-22 | P1: Authentication | T16 | Planning | Pending |
-| FND-23 | P1: Authentication | T14, T15 | Phase 3 | Implemented |
+| FND-23 | P1: Authentication | T14, T15 | Phase 3 | Verified |
 | FND-24 | P1: Authentication | T17 | Planning | Pending |
 | FND-25 | P1: Authentication | T17 | Planning | Pending |
 | FND-26 | P1: Authentication | T16 | Planning | Pending |
@@ -226,7 +226,7 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-41 | P1: Persistence | T8 | Phase 2 | Verified |
 | FND-42 | P1: Persistence | T8 | Phase 2 | Verified |
 
-**Coverage:** 42 requirements, 42 mapped to tasks, 0 unmapped. FND-03, FND-04, and FND-05 are verified; requirements that also depend on later phases remain Implementing or Pending.
+**Coverage:** 42 requirements, 42 mapped to tasks, 0 unmapped. Requirements completed wholly by Phases 1 through 3 are verified; requirements that also depend on Phase 4 remain Implementing or Pending.
 
 ## Success Criteria
 

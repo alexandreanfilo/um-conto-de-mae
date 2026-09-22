@@ -1,21 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import { ApiError } from '../../bootstrap/api-error';
+import { AuthenticatedActor } from '../authenticated-actor';
 import {
   ACCOUNT_REPOSITORY,
   AccountRepository,
-  AdultRole,
 } from '../infrastructure/accounts/account-repository';
 import {
   ACCESS_TOKEN_VERIFIER,
   AccessTokenVerifier,
 } from '../infrastructure/tokens/access-token';
-
-export interface AuthenticatedActor {
-  id: string;
-  email: string;
-  role: AdultRole;
-}
 
 function unauthorized(): ApiError {
   return new ApiError(401, 'UNAUTHORIZED', 'Authentication is required.');

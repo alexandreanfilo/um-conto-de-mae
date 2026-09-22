@@ -1,10 +1,8 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import type { Request } from 'express';
 
-import {
-  AuthenticatedActor,
-  AuthenticatedActorService,
-} from './authenticated-actor.service';
+import { AuthenticatedActor } from '../authenticated-actor';
+import { AuthenticatedActorService } from './authenticated-actor.service';
 
 export interface AuthenticatedRequest extends Request {
   actor?: AuthenticatedActor;

@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 through 3 independently verified; Phase 4 implementation is in progress; 26 of 30 tasks complete.
+**Status:** Phases 1 through 3 independently verified; Phase 4 implementation is in progress; 27 of 30 tasks complete.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -652,6 +652,8 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 
 #### T18: Implement Catalog ownership policy
 
+**Status**: Complete
+
 **What**: Implement Catalog-owned owner-or-admin and admin-only policy functions using the authenticated actor contract.
 **Where**: `apps/backend/src/catalog/domain/access`
 **Depends on**: T4, T15
@@ -660,12 +662,14 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] Own-resource access succeeds; cross-owner PARENT access and PARENT admin-only actions fail; ADMIN passes allowed operations.
-- [ ] Required checks pass and their commands/counts are recorded. At least 5 unit cases; assert exact allow/deny outcomes, without adding fake public story endpoints.
+- [x] Own-resource access succeeds; cross-owner PARENT access and PARENT admin-only actions fail; ADMIN passes allowed operations.
+- [x] Required checks pass and their commands/counts are recorded. At least 5 unit cases; assert exact allow/deny outcomes, without adding fake public story endpoints.
 
 **Tests**: Unit
 **Gate**: Quick, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `feat(catalog): enforce resource ownership policy`
+
+**Verification**: The backend unit suite passed 128 tests, including five Catalog policy cases. They prove own-resource PARENT access, exact FORBIDDEN failures for cross-owner and admin-only PARENT operations, and ADMIN access for both policy functions. Catalog consumes the public authenticated-actor contract without querying Auth persistence or adding a fake HTTP endpoint.
 
 #### T19: Implement readiness endpoint
 

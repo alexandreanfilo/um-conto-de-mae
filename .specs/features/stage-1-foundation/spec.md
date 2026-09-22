@@ -184,7 +184,7 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | Requirement ID | Story | Tasks | Phase | Status |
 | --- | --- | --- | --- | --- |
 | FND-01 | P1: Workspace | T1, T2, T4, T20 | Phase 1 | Implementing |
-| FND-02 | P1: Workspace | T1, T4, T18 | Phase 1 | Implementing |
+| FND-02 | P1: Workspace | T1, T4, T18 | Phase 4 | Implemented |
 | FND-03 | P1: Workspace | T3 | Phase 1 | Verified |
 | FND-04 | P1: Workspace | T3 | Phase 1 | Verified |
 | FND-05 | P1: Persistence | T5 | Phase 1 | Verified |
@@ -209,9 +209,9 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-24 | P1: Authentication | T17 | Phase 4 | Implemented |
 | FND-25 | P1: Authentication | T17 | Phase 4 | Implemented |
 | FND-26 | P1: Authentication | T16 | Phase 4 | Implemented |
-| FND-27 | P1: Authorization | T18 | Planning | Pending |
-| FND-28 | P1: Authorization | T18 | Planning | Pending |
-| FND-29 | P1: Authorization | T18 | Planning | Pending |
+| FND-27 | P1: Authorization | T18 | Phase 4 | Implemented |
+| FND-28 | P1: Authorization | T18 | Phase 4 | Implemented |
+| FND-29 | P1: Authorization | T18 | Phase 4 | Implemented |
 | FND-30 | P1: Operations | T19 | Planning | Pending |
 | FND-31 | P1: Operations | T19 | Planning | Pending |
 | FND-32 | P1: Operations | T2, T3, T13, T16, T17, T19 | Phase 1 | Implementing |

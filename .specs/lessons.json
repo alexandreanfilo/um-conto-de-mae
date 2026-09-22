@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 9,
+  "next_id": 13,
   "lessons": [
     {
       "id": "L-001",
@@ -148,6 +148,78 @@
       ],
       "created": "2026-09-21T14:02:57Z",
       "last_seen": "2026-09-21T14:02:57Z"
+    },
+    {
+      "id": "L-009",
+      "key": "surviving_mutant::assert exact accepted boundary values as well as neighboring rejected values for every input limit",
+      "text": "Assert exact accepted boundary values as well as neighboring rejected values for every input limit",
+      "signal": "surviving_mutant",
+      "scope": "auth/provisioning",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M7: apps/backend/src/auth/provisioning/provision-account.service.ts:40 (auth/provisioning)"
+      ],
+      "created": "2026-09-22T12:55:32Z",
+      "last_seen": "2026-09-22T12:55:32Z"
+    },
+    {
+      "id": "L-010",
+      "key": "spec_precision_gap::assert exact accepted boundary values as well as neighboring rejected values for every input limit",
+      "text": "Assert exact accepted boundary values as well as neighboring rejected values for every input limit",
+      "signal": "spec_precision_gap",
+      "scope": "auth/provisioning",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "FND-16: apps/backend/src/auth/provisioning/provision-account.service.spec.ts:69-101 (auth/provisioning)"
+      ],
+      "created": "2026-09-22T12:55:32Z",
+      "last_seen": "2026-09-22T12:55:32Z"
+    },
+    {
+      "id": "L-011",
+      "key": "ac_gap::keep cleanup failures inside the generic error boundary and assert that dependency details never reach command output",
+      "text": "Keep cleanup failures inside the generic error boundary and assert that dependency details never reach command output",
+      "signal": "ac_gap",
+      "scope": "auth/provisioning",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "FND-32: apps/backend/src/auth/provisioning/provision-account.ts:62-64 (auth/provisioning)"
+      ],
+      "created": "2026-09-22T12:55:33Z",
+      "last_seen": "2026-09-22T12:55:33Z"
+    },
+    {
+      "id": "L-012",
+      "key": "ac_gap::give custom command entrypoints isolated unit coverage for argument exit output and cleanup behavior",
+      "text": "Give custom command entrypoints isolated unit coverage for argument, exit, output, and cleanup behavior",
+      "signal": "ac_gap",
+      "scope": "auth/provisioning",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "FND-36: apps/backend/src/auth/provisioning/provision-account.ts:38-64 (auth/provisioning)"
+      ],
+      "created": "2026-09-22T12:55:33Z",
+      "last_seen": "2026-09-22T12:55:33Z"
     }
   ]
 }

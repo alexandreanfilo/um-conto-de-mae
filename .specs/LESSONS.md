@@ -62,6 +62,30 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: database-lifecycle.integration-spec.ts:14 (integration)
 - last seen: 2026-09-21T14:02:57Z
 
+### L-009 - Assert exact accepted boundary values as well as neighboring rejected values for every input limit
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `auth/provisioning` · harmful: 0
+- features: stage-1-foundation
+- evidence: M7: apps/backend/src/auth/provisioning/provision-account.service.ts:40 (auth/provisioning)
+- last seen: 2026-09-22T12:55:32Z
+
+### L-010 - Assert exact accepted boundary values as well as neighboring rejected values for every input limit
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `auth/provisioning` · harmful: 0
+- features: stage-1-foundation
+- evidence: FND-16: apps/backend/src/auth/provisioning/provision-account.service.spec.ts:69-101 (auth/provisioning)
+- last seen: 2026-09-22T12:55:32Z
+
+### L-011 - Keep cleanup failures inside the generic error boundary and assert that dependency details never reach command output
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `auth/provisioning` · harmful: 0
+- features: stage-1-foundation
+- evidence: FND-32: apps/backend/src/auth/provisioning/provision-account.ts:62-64 (auth/provisioning)
+- last seen: 2026-09-22T12:55:33Z
+
+### L-012 - Give custom command entrypoints isolated unit coverage for argument, exit, output, and cleanup behavior
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `auth/provisioning` · harmful: 0
+- features: stage-1-foundation
+- evidence: FND-36: apps/backend/src/auth/provisioning/provision-account.ts:38-64 (auth/provisioning)
+- last seen: 2026-09-22T12:55:33Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

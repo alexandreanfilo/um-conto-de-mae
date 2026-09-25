@@ -1,6 +1,6 @@
 # Stage 1 Foundation Specification
 
-**Status:** Phases 1 through 3 independently verified. Phase 4 is implemented through T20; T21 remains pending.
+**Status:** All implementation tasks are complete; final independent feature validation is pending.
 **Scope source:** [ROADMAP.md](../../../ROADMAP.md), stage 1 and deliveries 01–03.
 **Engineering rules:** [AGENTS.md](../../../AGENTS.md).
 
@@ -10,10 +10,10 @@ The repository has planning documents but no runnable application. Developers ne
 
 ## Goals
 
-- [ ] Start PostgreSQL and the NestJS backend locally with documented commands.
-- [ ] Preserve database rows and audio objects across container recreation.
-- [ ] Provision adult accounts and verify login, identity, roles, and ownership rules.
-- [ ] Establish an Expo scaffold, shared transport contracts, and executable quality gates.
+- [x] Start PostgreSQL and the NestJS backend locally with documented commands.
+- [x] Preserve database rows and audio objects across container recreation.
+- [x] Provision adult accounts and verify login, identity, roles, and ownership rules.
+- [x] Establish an Expo scaffold, shared transport contracts, and executable quality gates.
 
 ## Out of Scope
 
@@ -215,7 +215,7 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-30 | P1: Operations | T19 | Phase 4 | Implemented |
 | FND-31 | P1: Operations | T19 | Phase 4 | Implemented |
 | FND-32 | P1: Operations | T2, T3, T13, T16, T17, T19 | Phase 4 | Implemented |
-| FND-33 | P1: Operations | T21 | Planning | Pending |
+| FND-33 | P1: Operations | T21 | Phase 4 | Verified |
 | FND-34 | P1: Mobile | T20 | Phase 4 | Verified |
 | FND-35 | P1: Mobile | T20 | Phase 4 | Verified |
 | FND-36 | P1: Quality | T2, T3, T6, T7, T8, T11, T12, T13, T14, T15, T16, T17, T18, T19, T23, T24, T25, T26, T27 | Phase 4 | Implemented |

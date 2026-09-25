@@ -1,6 +1,6 @@
 # Stage 1 Foundation Tasks
 
-**Status:** Phases 1 through 3 independently verified; Phase 4 is implemented through T20; 29 of 30 tasks complete.
+**Status:** All 30 tasks are complete; final independent feature validation is pending.
 **Design:** [design.md](./design.md). **Specification:** [spec.md](./spec.md).
 
 ## Execution Protocol (MANDATORY -- do not skip)
@@ -123,7 +123,7 @@ T20 -> T21
 
 #### T1: Create workspace tooling
 
-**Status**: Pending
+**Status**: Complete
 
 **What**: Pin the toolchain, pnpm workspaces, Turborepo, shared TypeScript/lint settings, lockfile, ignore rules, and package script conventions.
 **Where**: `Repository-root workspace tooling component`
@@ -715,7 +715,7 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 
 #### T21: Publish the local setup runbook
 
-**Status**: Pending
+**Status**: Complete
 
 **What**: Document install, migrations, seed, provisioning, login, readiness, storage persistence, test commands, and LAN diagnostics.
 **Where**: `README.md`
@@ -725,12 +725,14 @@ The independent Phase 3 verification found the following gaps. These tasks are n
 **Tools**: Local shell and file tools; tlc-spec-driven. No additional MCP is required for this task.
 **Done when**:
 
-- [ ] A clean-checkout rehearsal follows the written commands successfully; every requirement maps to evidence and unverified native prerequisites remain explicit.
-- [ ] Required checks pass and their commands/counts are recorded. One full isolated setup rehearsal plus the entire implemented unit/integration/build suite; reuse existing tests instead of deferring feature tests here.
+- [x] A clean-checkout rehearsal follows the written commands successfully; every requirement maps to evidence and unverified native prerequisites remain explicit.
+- [x] Required checks pass and their commands/counts are recorded. One full isolated setup rehearsal plus the entire implemented unit/integration/build suite; reuse existing tests instead of deferring feature tests here.
 
 **Tests**: Documented workflow rehearsal
 **Gate**: Release, as defined in Gate Check Commands; phase closure also runs Build.
 **Commit**: `docs(local): document and verify foundation setup`
+
+**Verification**: An isolated clean worktree completed the frozen install, Compose build/migration/startup, repeatable seed, interactive account provisioning, successful login/profile retrieval, invalid-password denial, readiness checks, and database/audio-volume recreation. The release gate passed 135 unit, 62 integration, 12 schema, 4 image, and 4 Compose tests with no skips; all three package lint, typecheck, and build tasks passed, as did formatting and the 331 KB Expo web export. Native-only behavior remains explicitly unverified. Evidence is recorded in `docs/validation/stage-1-runbook.md`.
 
 ## Task Granularity Check
 

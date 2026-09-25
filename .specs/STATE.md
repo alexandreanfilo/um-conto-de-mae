@@ -7,10 +7,10 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 ## Handoff
 
 - **Feature**: `stage-1-foundation`
-- **Phase / Task**: Phases 1 through 3 are independently verified. Phase 4 tasks T16-T20 are complete; 29 of 30 tasks are complete.
-- **Completed**: T20 browser verification covered direct entry, reload, back/forward return, 390px and 1280px layouts, console errors, and network failures through Playwright MCP. Static frontend gates also pass.
+- **Phase / Task**: All 30 Stage 1 tasks are complete; final independent feature validation is pending.
+- **Completed**: T21 documents and verifies clean setup, migrations, seed, account provisioning, authentication, readiness, persistent volumes, tests, and LAN diagnostics. The full release gate passes.
 - **In-progress**: None.
-- **Next step**: Execute T21, publish the local setup runbook, and perform its clean-checkout release rehearsal.
+- **Next step**: Dispatch the mandatory independent Verifier, address any ranked gaps, and run the feature completion gate.
 - **Blockers**: None.
-- **Uncommitted files**: None expected after the T20 verification commit.
+- **Uncommitted files**: None expected after the T21 commit.
 - **Branch**: `main`

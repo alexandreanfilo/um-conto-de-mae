@@ -126,7 +126,7 @@ Todas as etapas seguem os requisitos de testes e idioma definidos no `AGENTS.md`
 
 **Dependência:** provas de compatibilidade. **Prioridade:** P0.
 
-**Planejamento detalhado:** [requisitos](.specs/features/stage-1-foundation/spec.md), [desenho técnico](.specs/features/stage-1-foundation/design.md) e [tarefas e testes](.specs/features/stage-1-foundation/tasks.md). As Fases 1 e 2 (workspace, schema, persistência, storage e containers locais) estão [implementadas e verificadas](.specs/features/stage-1-foundation/validation.md); as Fases 3 e 4 permanecem pendentes.
+**Planejamento detalhado:** [requisitos](.specs/features/stage-1-foundation/spec.md), [desenho técnico](.specs/features/stage-1-foundation/design.md) e [tarefas e testes](.specs/features/stage-1-foundation/tasks.md). Todas as tarefas de implementação estão concluídas; a validação independente final permanece pendente.
 
 1. Criar os dois apps, workspace, scripts e configurações comuns de TypeScript/lint/formatação.
 2. Criar Compose com healthcheck do PostgreSQL, backend com FFmpeg/ffprobe, volume do banco e volume de áudio. Documentar a ordem de migrations e inicialização.
@@ -266,4 +266,4 @@ Antes de ampliar geração automática ou distribuição pública, antecipar os 
 - O código e os contratos usam terminologia exclusivamente em inglês e respeitam as fronteiras dos domínios.
 - Os checks relevantes passam e as limitações/pendências externas estão registradas. Funcionalidade dependente de credencial ou aparelho ainda não testado não é marcada como concluída.
 
-O próximo trabalho executável é a entrega 01: criar a fundação do workspace e resolver as provas de compatibilidade que condicionam áudio e mobile.
+O próximo trabalho executável, após a validação independente da etapa 1, é o planejamento de UX/UI da etapa 2.

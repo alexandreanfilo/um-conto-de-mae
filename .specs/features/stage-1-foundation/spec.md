@@ -1,6 +1,6 @@
 # Stage 1 Foundation Specification
 
-**Status:** Phases 1 through 3 independently verified. Phase 4 is implemented through T19; T20 verification is blocked by unavailable Playwright MCP capability.
+**Status:** Phases 1 through 3 independently verified. Phase 4 is implemented through T20; T21 remains pending.
 **Scope source:** [ROADMAP.md](../../../ROADMAP.md), stage 1 and deliveries 01–03.
 **Engineering rules:** [AGENTS.md](../../../AGENTS.md).
 
@@ -183,7 +183,7 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 
 | Requirement ID | Story | Tasks | Phase | Status |
 | --- | --- | --- | --- | --- |
-| FND-01 | P1: Workspace | T1, T2, T4, T20 | Phase 1 | Implementing |
+| FND-01 | P1: Workspace | T1, T2, T4, T20 | Phase 4 | Verified |
 | FND-02 | P1: Workspace | T1, T4, T18 | Phase 4 | Implemented |
 | FND-03 | P1: Workspace | T3 | Phase 1 | Verified |
 | FND-04 | P1: Workspace | T3 | Phase 1 | Verified |
@@ -216,10 +216,10 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-31 | P1: Operations | T19 | Phase 4 | Implemented |
 | FND-32 | P1: Operations | T2, T3, T13, T16, T17, T19 | Phase 4 | Implemented |
 | FND-33 | P1: Operations | T21 | Planning | Pending |
-| FND-34 | P1: Mobile | T20 | Phase 4 | Implemented |
-| FND-35 | P1: Mobile | T20 | Planning | Pending |
+| FND-34 | P1: Mobile | T20 | Phase 4 | Verified |
+| FND-35 | P1: Mobile | T20 | Phase 4 | Verified |
 | FND-36 | P1: Quality | T2, T3, T6, T7, T8, T11, T12, T13, T14, T15, T16, T17, T18, T19, T23, T24, T25, T26, T27 | Phase 4 | Implemented |
-| FND-37 | P1: Quality | T20 | Planning | Pending |
+| FND-37 | P1: Quality | T20 | Phase 4 | Verified |
 | FND-38 | P1: Quality | T4, T16, T17, T19 | Phase 4 | Implemented |
 | FND-39 | P1: Authentication | T2, T16 | Phase 4 | Implemented |
 | FND-40 | P1: Authentication | T16, T17 | Phase 4 | Implemented |

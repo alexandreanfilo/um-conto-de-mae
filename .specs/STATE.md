@@ -7,10 +7,10 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 ## Handoff
 
 - **Feature**: `stage-1-foundation`
-- **Phase / Task**: Phases 1 through 3 are independently verified. Phase 4 tasks T16-T19 are complete; T20 is implemented but its mandatory browser verification is blocked; 28 of 30 tasks are complete.
-- **Completed**: Phase 4 now exposes login, current-profile, ownership-policy, and readiness behavior with unit and integration evidence. The Expo SDK 57 scaffold builds and exports successfully, and its exported assets are servable over HTTP.
-- **In-progress**: T20 retains unchecked browser-verification criteria. Its implementation is preserved locally with explicit partial evidence.
-- **Next step**: Make Playwright MCP available, execute and record all T20 browser scenarios, then complete T20 and proceed to dependent runbook task T21.
-- **Blockers**: No Playwright MCP tool is available in this session. Repository rules prohibit treating build, HTTP, or non-MCP browser checks as a substitute. T21 depends on completed T20.
-- **Uncommitted files**: None expected after the partial T20 implementation commit.
+- **Phase / Task**: Phases 1 through 3 are independently verified. Phase 4 tasks T16-T20 are complete; 29 of 30 tasks are complete.
+- **Completed**: T20 browser verification covered direct entry, reload, back/forward return, 390px and 1280px layouts, console errors, and network failures through Playwright MCP. Static frontend gates also pass.
+- **In-progress**: None.
+- **Next step**: Execute T21, publish the local setup runbook, and perform its clean-checkout release rehearsal.
+- **Blockers**: None.
+- **Uncommitted files**: None expected after the T20 verification commit.
 - **Branch**: `main`

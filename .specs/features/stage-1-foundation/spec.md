@@ -230,8 +230,8 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 
 ## Success Criteria
 
-- [ ] All requirement outcomes are verified with recorded evidence.
-- [ ] Relevant unit, integration, build, lint, and type checks pass.
-- [ ] The mandatory Playwright MCP scaffold checks have actual evidence.
-- [ ] The implementation receives an independent verifier report after the final task commit.
-- [ ] Outstanding native preparation dependencies remain visible instead of being counted as successful checks.
+- [x] All requirement outcomes are verified with recorded evidence.
+- [x] Relevant unit, integration, build, lint, and type checks pass.
+- [x] The mandatory Playwright MCP scaffold checks have actual evidence.
+- [x] The implementation receives an independent verifier report after the final task commit.
+- [x] Outstanding native preparation dependencies remain visible instead of being counted as successful checks.

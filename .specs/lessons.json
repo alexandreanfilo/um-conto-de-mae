@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 13,
+  "next_id": 16,
   "lessons": [
     {
       "id": "L-001",
@@ -220,6 +220,60 @@
       ],
       "created": "2026-09-22T12:55:33Z",
       "last_seen": "2026-09-22T12:55:33Z"
+    },
+    {
+      "id": "L-013",
+      "key": "surviving_mutant::assert exact count boundaries with specification owned test values instead of importing the production limit under test",
+      "text": "Assert exact count boundaries with specification-owned test values instead of importing the production limit under test.",
+      "signal": "surviving_mutant",
+      "scope": "backend-tests",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M1 (backend-tests)"
+      ],
+      "created": "2026-09-26T03:23:40Z",
+      "last_seen": "2026-09-26T03:23:40Z"
+    },
+    {
+      "id": "L-014",
+      "key": "surviving_mutant::assert both sides of exact time window boundaries with specification owned test values instead of production timing constants",
+      "text": "Assert both sides of exact time-window boundaries with specification-owned test values instead of production timing constants.",
+      "signal": "surviving_mutant",
+      "scope": "backend-tests",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M2 (backend-tests)"
+      ],
+      "created": "2026-09-26T03:23:40Z",
+      "last_seen": "2026-09-26T03:23:40Z"
+    },
+    {
+      "id": "L-015",
+      "key": "surviving_mutant::assert timeout boundaries with specification owned elapsed times instead of advancing clocks by the production timeout under test",
+      "text": "Assert timeout boundaries with specification-owned elapsed times instead of advancing clocks by the production timeout under test.",
+      "signal": "surviving_mutant",
+      "scope": "backend-tests",
+      "status": "candidate",
+      "features": [
+        "stage-1-foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M3 (backend-tests)"
+      ],
+      "created": "2026-09-26T03:23:40Z",
+      "last_seen": "2026-09-26T03:23:40Z"
     }
   ]
 }

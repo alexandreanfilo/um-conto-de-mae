@@ -86,6 +86,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: FND-36: apps/backend/src/auth/provisioning/provision-account.ts:38-64 (auth/provisioning)
 - last seen: 2026-09-22T12:55:33Z
 
+### L-013 - Assert exact count boundaries with specification-owned test values instead of importing the production limit under test.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `backend-tests` · harmful: 0
+- features: stage-1-foundation
+- evidence: M1 (backend-tests)
+- last seen: 2026-09-26T03:23:40Z
+
+### L-014 - Assert both sides of exact time-window boundaries with specification-owned test values instead of production timing constants.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `backend-tests` · harmful: 0
+- features: stage-1-foundation
+- evidence: M2 (backend-tests)
+- last seen: 2026-09-26T03:23:40Z
+
+### L-015 - Assert timeout boundaries with specification-owned elapsed times instead of advancing clocks by the production timeout under test.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `backend-tests` · harmful: 0
+- features: stage-1-foundation
+- evidence: M3 (backend-tests)
+- last seen: 2026-09-26T03:23:40Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

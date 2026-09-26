@@ -3,10 +3,7 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 
 import { LoginController } from '../src/auth/login/login.controller';
-import {
-  LOGIN_ATTEMPT_LIMIT,
-  LoginRateLimiter,
-} from '../src/auth/login/login-rate-limiter';
+import { LoginRateLimiter } from '../src/auth/login/login-rate-limiter';
 import { LoginService } from '../src/auth/login/login.service';
 import { OpenApiController } from '../src/auth/login/openapi.controller';
 import { ApiError } from '../src/bootstrap/api-error';
@@ -104,7 +101,7 @@ describe('adult login HTTP boundary', () => {
   });
 
   it('rejects the eleventh attempt and resets after sixty seconds', async () => {
-    for (let attempt = 0; attempt < LOGIN_ATTEMPT_LIMIT; attempt += 1) {
+    for (let attempt = 0; attempt < 10; attempt += 1) {
       await request(app.getHttpServer())
         .post('/api/v1/auth/login')
         .send({ email: 'parent@example.com', password: 'valid-password' })
@@ -118,7 +115,12 @@ describe('adult login HTTP boundary', () => {
       code: 'RATE_LIMITED',
       message: 'Too many login attempts.',
     });
-    now += 60_000;
+    now += 59_999;
+    await request(app.getHttpServer())
+      .post('/api/v1/auth/login')
+      .send({ email: 'parent@example.com', password: 'valid-password' })
+      .expect(429);
+    now += 1;
     await request(app.getHttpServer())
       .post('/api/v1/auth/login')
       .send({ email: 'parent@example.com', password: 'valid-password' })

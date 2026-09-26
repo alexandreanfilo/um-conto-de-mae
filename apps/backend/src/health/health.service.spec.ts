@@ -3,7 +3,7 @@ import { Readable } from 'node:stream';
 import { ApiError } from '../bootstrap/api-error';
 import { DatabaseService } from '../database/database.service';
 import { AudioStorage } from '../storage/audio-storage';
-import { HEALTH_PROBE_TIMEOUT_MS, HealthService } from './health.service';
+import { HealthService } from './health.service';
 
 function createDependencies() {
   const database = {
@@ -76,13 +76,28 @@ describe('HealthService', () => {
 
   it('rejects a probe that exceeds two seconds', async () => {
     jest.useFakeTimers();
-    const { database, service } = createDependencies();
-    jest.mocked(database.probe).mockReturnValue(new Promise(() => undefined));
+    try {
+      const { database, service } = createDependencies();
+      jest.mocked(database.probe).mockReturnValue(new Promise(() => undefined));
+      let settled = false;
+      const result = service.check();
+      void result.then(
+        () => {
+          settled = true;
+        },
+        () => {
+          settled = true;
+        },
+      );
 
-    const result = expect(service.check()).rejects.toEqual(unavailable);
-    await jest.advanceTimersByTimeAsync(HEALTH_PROBE_TIMEOUT_MS);
+      await jest.advanceTimersByTimeAsync(1_999);
+      expect(settled).toBe(false);
+      await jest.advanceTimersByTimeAsync(1);
 
-    await result;
-    jest.useRealTimers();
+      await expect(result).rejects.toEqual(unavailable);
+      expect(settled).toBe(true);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });

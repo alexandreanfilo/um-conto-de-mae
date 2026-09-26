@@ -7,10 +7,10 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 ## Handoff
 
 - **Feature**: `stage-1-foundation`
-- **Phase / Task**: All 30 Stage 1 tasks are complete; final independent feature validation is pending.
-- **Completed**: T21 documents and verifies clean setup, migrations, seed, account provisioning, authentication, readiness, persistent volumes, tests, and LAN diagnostics. The full release gate passes.
+- **Phase / Task**: Stage 1 is complete; all 30 tasks and 42 acceptance criteria passed independent verification.
+- **Completed**: T21 documents and verifies clean setup, migrations, seed, account provisioning, authentication, readiness, persistent volumes, tests, and LAN diagnostics. The final P0 sensor killed 6/6 mutations.
 - **In-progress**: None.
-- **Next step**: Dispatch the mandatory independent Verifier, address any ranked gaps, and run the feature completion gate.
+- **Next step**: Plan Stage 2 catalog and player work.
 - **Blockers**: None.
-- **Uncommitted files**: None expected after the T21 commit.
+- **Uncommitted files**: None expected after the validation closure commit.
 - **Branch**: `main`

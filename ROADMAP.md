@@ -126,7 +126,7 @@ Todas as etapas seguem os requisitos de testes e idioma definidos no `AGENTS.md`
 
 **Dependência:** provas de compatibilidade. **Prioridade:** P0.
 
-**Planejamento detalhado:** [requisitos](.specs/features/stage-1-foundation/spec.md), [desenho técnico](.specs/features/stage-1-foundation/design.md) e [tarefas e testes](.specs/features/stage-1-foundation/tasks.md). Todas as tarefas de implementação estão concluídas; a validação independente final permanece pendente.
+**Planejamento detalhado:** [requisitos](.specs/features/stage-1-foundation/spec.md), [desenho técnico](.specs/features/stage-1-foundation/design.md), [tarefas e testes](.specs/features/stage-1-foundation/tasks.md) e [validação final](.specs/features/stage-1-foundation/validation.md). A etapa está concluída, com 30 tarefas entregues e 42/42 critérios aprovados por verificação independente.
 
 1. Criar os dois apps, workspace, scripts e configurações comuns de TypeScript/lint/formatação.
 2. Criar Compose com healthcheck do PostgreSQL, backend com FFmpeg/ffprobe, volume do banco e volume de áudio. Documentar a ordem de migrations e inicialização.

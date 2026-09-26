@@ -1,6 +1,6 @@
 # Stage 1 Foundation Specification
 
-**Status:** All implementation tasks are complete; final independent feature validation is pending.
+**Status:** Complete and independently verified (42/42 acceptance criteria).
 **Scope source:** [ROADMAP.md](../../../ROADMAP.md), stage 1 and deliveries 01–03.
 **Engineering rules:** [AGENTS.md](../../../AGENTS.md).
 
@@ -184,7 +184,7 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | Requirement ID | Story | Tasks | Phase | Status |
 | --- | --- | --- | --- | --- |
 | FND-01 | P1: Workspace | T1, T2, T4, T20 | Phase 4 | Verified |
-| FND-02 | P1: Workspace | T1, T4, T18 | Phase 4 | Implemented |
+| FND-02 | P1: Workspace | T1, T4, T18 | Phase 4 | Verified |
 | FND-03 | P1: Workspace | T3 | Phase 1 | Verified |
 | FND-04 | P1: Workspace | T3 | Phase 1 | Verified |
 | FND-05 | P1: Persistence | T5 | Phase 1 | Verified |
@@ -202,31 +202,31 @@ The numbered criteria cover missing configuration, repeated/concurrent seed and 
 | FND-17 | P1: Accounts | T13 | Phase 3 | Verified |
 | FND-18 | P1: Accounts | T13 | Phase 3 | Verified |
 | FND-19 | P1: Accounts | T12, T13 | Phase 3 | Verified |
-| FND-20 | P1: Authentication | T14, T16 | Phase 4 | Implemented |
-| FND-21 | P1: Authentication | T16 | Phase 4 | Implemented |
-| FND-22 | P1: Authentication | T16 | Phase 4 | Implemented |
+| FND-20 | P1: Authentication | T14, T16 | Phase 4 | Verified |
+| FND-21 | P1: Authentication | T16 | Phase 4 | Verified |
+| FND-22 | P1: Authentication | T16 | Phase 4 | Verified |
 | FND-23 | P1: Authentication | T14, T15 | Phase 3 | Verified |
-| FND-24 | P1: Authentication | T17 | Phase 4 | Implemented |
-| FND-25 | P1: Authentication | T17 | Phase 4 | Implemented |
-| FND-26 | P1: Authentication | T16 | Phase 4 | Implemented |
-| FND-27 | P1: Authorization | T18 | Phase 4 | Implemented |
-| FND-28 | P1: Authorization | T18 | Phase 4 | Implemented |
-| FND-29 | P1: Authorization | T18 | Phase 4 | Implemented |
-| FND-30 | P1: Operations | T19 | Phase 4 | Implemented |
-| FND-31 | P1: Operations | T19 | Phase 4 | Implemented |
-| FND-32 | P1: Operations | T2, T3, T13, T16, T17, T19 | Phase 4 | Implemented |
+| FND-24 | P1: Authentication | T17 | Phase 4 | Verified |
+| FND-25 | P1: Authentication | T17 | Phase 4 | Verified |
+| FND-26 | P1: Authentication | T16 | Phase 4 | Verified |
+| FND-27 | P1: Authorization | T18 | Phase 4 | Verified |
+| FND-28 | P1: Authorization | T18 | Phase 4 | Verified |
+| FND-29 | P1: Authorization | T18 | Phase 4 | Verified |
+| FND-30 | P1: Operations | T19 | Phase 4 | Verified |
+| FND-31 | P1: Operations | T19 | Phase 4 | Verified |
+| FND-32 | P1: Operations | T2, T3, T13, T16, T17, T19 | Phase 4 | Verified |
 | FND-33 | P1: Operations | T21 | Phase 4 | Verified |
 | FND-34 | P1: Mobile | T20 | Phase 4 | Verified |
 | FND-35 | P1: Mobile | T20 | Phase 4 | Verified |
-| FND-36 | P1: Quality | T2, T3, T6, T7, T8, T11, T12, T13, T14, T15, T16, T17, T18, T19, T23, T24, T25, T26, T27 | Phase 4 | Implemented |
+| FND-36 | P1: Quality | T2, T3, T6, T7, T8, T11, T12, T13, T14, T15, T16, T17, T18, T19, T23, T24, T25, T26, T27 | Phase 4 | Verified |
 | FND-37 | P1: Quality | T20 | Phase 4 | Verified |
-| FND-38 | P1: Quality | T4, T16, T17, T19 | Phase 4 | Implemented |
-| FND-39 | P1: Authentication | T2, T16 | Phase 4 | Implemented |
-| FND-40 | P1: Authentication | T16, T17 | Phase 4 | Implemented |
+| FND-38 | P1: Quality | T4, T16, T17, T19 | Phase 4 | Verified |
+| FND-39 | P1: Authentication | T2, T16 | Phase 4 | Verified |
+| FND-40 | P1: Authentication | T16, T17 | Phase 4 | Verified |
 | FND-41 | P1: Persistence | T8 | Phase 2 | Verified |
 | FND-42 | P1: Persistence | T8 | Phase 2 | Verified |
 
-**Coverage:** 42 requirements, 42 mapped to tasks, 0 unmapped. Requirements completed wholly by Phases 1 through 3 are verified; requirements that also depend on Phase 4 remain Implementing or Pending.
+**Coverage:** 42 requirements, 42 mapped to tasks, 42 independently verified, 0 unmapped.
 
 ## Success Criteria
 

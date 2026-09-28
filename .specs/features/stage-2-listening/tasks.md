@@ -132,6 +132,8 @@ T17 -> T18
 
 ### T5: Import validated final media through Audio
 
+**Status:** Complete for Audio-owned validated import; public exposure remains gated by Catalog publication.
+
 **What:** Add the Audio-owned capability that validates, stores, and upserts manifest-owned FINAL tracks.
 **Where:** `apps/backend/src/audio/import`
 **Depends on:** T4

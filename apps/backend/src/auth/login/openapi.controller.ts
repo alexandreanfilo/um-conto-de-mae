@@ -14,6 +14,19 @@ export class OpenApiController {
             '500': { description: 'Internal error' },
           } },
         },
+        '/api/v1/stories': {
+          get: {
+            parameters: [
+              { name: 'page', in: 'query', schema: { type: 'integer', minimum: 1 } },
+              { name: 'pageSize', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 50 } },
+              { name: 'emotion', in: 'query', schema: { type: 'string' } },
+              { name: 'timeOfDay', in: 'query', schema: { type: 'string' } },
+              { name: 'classicCharacter', in: 'query', schema: { type: 'string' } },
+            ],
+            responses: { '200': { description: 'Published stories' },
+              '400': { description: 'Validation error' }, '500': { description: 'Internal error' } },
+          },
+        },
         '/api/v1/auth/login': {
           post: {
             responses: {

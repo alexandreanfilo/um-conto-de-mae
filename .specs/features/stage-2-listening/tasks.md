@@ -188,6 +188,8 @@ T17 -> T18
 
 ### T9: Expose filtered published story list
 
+**Status:** Complete for filtered, paginated, validated public list; rights-cleared content acceptance remains pending.
+
 **What:** Add the paginated, filtered public story query and route.
 **Where:** `apps/backend/src/catalog/stories/list`
 **Depends on:** T8

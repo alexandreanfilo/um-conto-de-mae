@@ -10,6 +10,7 @@ import { OpenApiController } from '../src/auth/login/openapi.controller';
 import { configureApplication } from '../src/bootstrap/configure-application';
 import { RedactingLogger } from '../src/bootstrap/redacting-logger';
 import { CatalogModule } from '../src/catalog/catalog.module';
+import { AudioReadModule } from '../src/audio/readiness/audio-read.module';
 import { PublicCategoriesService } from '../src/catalog/categories/public-categories.service';
 import { DatabaseModule } from '../src/database/database.module';
 import { DatabaseService } from '../src/database/database.service';
@@ -31,7 +32,7 @@ describe('public categories HTTP and Prisma boundary', () => {
     const client = new PrismaClient({ adapter: new PrismaPg({ connectionString: container.getConnectionUri() }) });
     database = new DatabaseService(client);
     const moduleRef = await Test.createTestingModule({
-      imports: [CatalogModule.forRoot(DatabaseModule.forClient(client))],
+      imports: [CatalogModule.forRoot(DatabaseModule.forClient(client), AudioReadModule.forRoot(DatabaseModule.forClient(client)))],
       controllers: [OpenApiController],
     }).compile();
     app = moduleRef.createNestApplication({ logger });

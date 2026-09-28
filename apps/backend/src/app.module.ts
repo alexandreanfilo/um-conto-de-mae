@@ -1,6 +1,7 @@
 import { DynamicModule, Module } from '@nestjs/common';
 
 import { AuthModule } from './auth/auth.module';
+import { AudioReadModule } from './audio/readiness/audio-read.module';
 import { OpenApiController } from './auth/login/openapi.controller';
 import { CatalogModule } from './catalog/catalog.module';
 import { AppConfig } from './config/app-config';
@@ -13,13 +14,15 @@ export class AppModule {
   public static forConfig(config: AppConfig): DynamicModule {
     const database = DatabaseModule.forRoot(config.databaseUrl);
     const storage = StorageModule.forRoot(config.storageLocalPath);
+    const audioRead = AudioReadModule.forRoot(database);
     return {
       module: AppModule,
       imports: [
         database,
         storage,
         AuthModule.forRoot(database, config.jwtSecret),
-        CatalogModule.forRoot(database),
+        audioRead,
+        CatalogModule.forRoot(database, audioRead),
         HealthModule.forRoot(database, storage),
       ],
       controllers: [OpenApiController],

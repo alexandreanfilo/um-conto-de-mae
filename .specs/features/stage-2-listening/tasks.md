@@ -146,6 +146,8 @@ T17 -> T18
 
 ### T6: Upsert starter stories through Catalog
 
+**Status:** Complete for Catalog-owned drafts and reviewed publication; production collection still awaits rights-cleared assets.
+
 **What:** Add Catalog-owned manifest story/category upsert and selected-track publication capability.
 **Where:** `apps/backend/src/catalog/import`
 **Depends on:** T5

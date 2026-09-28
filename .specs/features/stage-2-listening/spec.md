@@ -135,10 +135,10 @@ The foundation supports adult authentication and private storage, but families c
 | LISTEN-01 | Audience and interaction plan | UX/UI | Documented in T1 |
 | LISTEN-02 | Audience and interaction plan | UX/UI | Documented in T1 |
 | LISTEN-03 | Audience and interaction plan | UX/UI | Documented in T1 |
-| LISTEN-04 | Safe starter catalog | Catalog | Stable development manifest IDs in T4; Audio track ID preservation in T5; Story import and public acceptance pending |
-| LISTEN-05 | Safe starter catalog | Catalog | Fixture manifest validation in T4; Audio decode and private failure in T5; actor and public acceptance pending |
+| LISTEN-04 | Safe starter catalog | Catalog | Stable development manifest IDs in T4; Audio ID preservation in T5; Catalog Story ID preservation in T6; orchestrated and public acceptance pending |
+| LISTEN-05 | Safe starter catalog | Catalog | Manifest validation in T4; Audio decode in T5; Catalog ADMIN review and credits in T6; orchestrated and public acceptance pending |
 | LISTEN-06 | Safe starter catalog | Catalog | Contract defined in T2; behavior pending |
-| LISTEN-07 | Safe starter catalog | Catalog | Contract in T2, schema in T3; public query pending |
+| LISTEN-07 | Safe starter catalog | Catalog | Contract in T2, schema in T3, reviewed selected-track linkage in T6; public query pending |
 | LISTEN-08 | Safe starter catalog | Catalog | In Tasks |
 | LISTEN-09 | Safe starter catalog | Catalog | Contract defined in T2; behavior pending |
 | LISTEN-10 | Safe starter catalog | Catalog | In Tasks |

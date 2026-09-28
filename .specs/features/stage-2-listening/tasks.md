@@ -90,6 +90,8 @@ T17 -> T18
 
 ### T2: Define public transport contracts
 
+**Status:** Complete.
+
 **What:** Add typed public category, story list/detail, pagination, and error response contracts.
 **Where:** `packages/contracts/src/catalog.ts`
 **Depends on:** T1

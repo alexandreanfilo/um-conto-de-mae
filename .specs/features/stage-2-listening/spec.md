@@ -33,7 +33,7 @@ The foundation supports adult authentication and private storage, but families c
 | Primary audience | Children aged 3–6 with an adult present; low reading ability | The user selected this range and accompanied use on September 28, 2026. | Yes; user response |
 | Roles in the listening session | Parent signs in, chooses or confirms the story, and manages adult actions; child may choose a recognizable card and use large play/pause controls | Keeps the session simple without claiming child authentication or a security gate. | No; proposed default |
 | Public catalog access | Published catalog, story detail, and final media are readable without a token; login is needed for adult account entry, not for listening | Matches ROADMAP.md public-read contract and avoids blocking child listening on token expiry. | Yes; roadmap |
-| Initial catalog size | Three to five short items when real rights-cleared assets are available; synthetic samples remain development fixtures | ROADMAP.md sets this target but the repository does not yet contain a rights-cleared collection. | Yes; roadmap target, assets pending |
+| Initial catalog size | Three to five short items when real rights-cleared assets are available; synthetic samples remain development fixtures | ROADMAP.md sets this target. The user confirmed on September 28, 2026 that no authorized story, audio, or art assets are available yet and requested development-only fixtures. | Yes; user response, public assets pending |
 | Filter semantics | OR within one dimension, AND across dimensions; initial UI selects at most one category per dimension | Makes cross-dimension discovery predictable with the existing three category dimensions. | No; proposed default |
 | Publication during import | A local import command requires an authenticated ADMIN, recorded editorial review and credits, and a validated final track before selecting/publishing a starter item; repeat import preserves identifiers and does not rewrite user-owned items | Delivers an initial public catalog without bypassing the repository's publication invariants. | No; proposed default |
 | Native platform claim | Android and iOS remain individually pending until a development build on that platform passes the device scenarios | Browser playback cannot establish lock-screen behavior. | Yes; AGENTS.md |
@@ -135,8 +135,8 @@ The foundation supports adult authentication and private storage, but families c
 | LISTEN-01 | Audience and interaction plan | UX/UI | Documented in T1 |
 | LISTEN-02 | Audience and interaction plan | UX/UI | Documented in T1 |
 | LISTEN-03 | Audience and interaction plan | UX/UI | Documented in T1 |
-| LISTEN-04 | Safe starter catalog | Catalog | In Tasks |
-| LISTEN-05 | Safe starter catalog | Catalog | In Tasks |
+| LISTEN-04 | Safe starter catalog | Catalog | Stable development manifest IDs in T4; import and public acceptance pending |
+| LISTEN-05 | Safe starter catalog | Catalog | Fixture manifest validation in T4; media, actor, and public acceptance pending |
 | LISTEN-06 | Safe starter catalog | Catalog | Contract defined in T2; behavior pending |
 | LISTEN-07 | Safe starter catalog | Catalog | Contract in T2, schema in T3; public query pending |
 | LISTEN-08 | Safe starter catalog | Catalog | In Tasks |

@@ -116,17 +116,19 @@ T17 -> T18
 **Gate:** Full plus `test:schema`.
 **Commit:** `feat(catalog): link published stories to final tracks`
 
-### T4: Define the starter manifest and authorized assets
+### T4: Define the development starter manifest and asset policy
 
-**What:** Establish stable import IDs, source/rights credits, editorial review records, category references, and audio fixture policy for the initial collection.
-**Where:** `apps/backend/assets/catalog`
+**Status:** Complete for synthetic development fixtures. Public collection acceptance remains blocked until rights-cleared assets and recorded review exist.
+
+**What:** Establish stable import IDs, source/rights fields, pending review records, category references, and synthetic audio/artwork fixtures for development.
+**Where:** `apps/backend/assets/catalog`, `apps/backend/src/import/starter-manifest.ts`
 **Depends on:** T3
 **Requirement:** LISTEN-04, LISTEN-05
 **Tools:** Repository/document review; Skill: `tlc-spec-driven`.
-**Done when:** Three to five real items have documented source permissions and review before public acceptance; synthetic assets are marked development-only; missing rights are reported as a delivery blocker.
+**Done when:** Three to five synthetic items have stable IDs and complete fixture metadata, are marked development-only with pending review, and cannot be treated as publishable; missing real rights-cleared assets are recorded as a public-collection acceptance blocker.
 **Tests:** Manifest validation fixture cases for missing required fields; at least 5 cases.
 **Gate:** Quick plus document review.
-**Commit:** `docs(catalog): record starter collection provenance`
+**Commit:** `feat(catalog): define development starter manifest`
 
 ### T5: Import validated final media through Audio
 

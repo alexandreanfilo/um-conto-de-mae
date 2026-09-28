@@ -4,6 +4,8 @@
 **Specification:** [spec.md](./spec.md)
 **Status:** Draft; audience decision confirmed by the user.
 
+**Execution update:** The user approved sequential batch agents and confirmed that no rights-cleared story, audio, or artwork is available. Stage 2 uses synthetic development fixtures; public collection acceptance remains pending. Android and iOS development builds are also unavailable, so native playback acceptance remains pending.
+
 ## Feature Boundary
 
 Stage 2 delivers a documented child/parent experience, a small published starter catalog, and a single listening player. It uses preprocessed audio; generation, recording, timers, subscriptions, and editorial production remain later work.

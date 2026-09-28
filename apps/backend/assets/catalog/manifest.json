@@ -1,0 +1,44 @@
+{
+  "collectionMode": "DEVELOPMENT_ONLY",
+  "items": [
+    {
+      "importId": "synthetic-moon-one",
+      "title": "Moonlight One",
+      "synopsis": "A synthetic story used only to test catalog behavior.",
+      "author": "Development Fixture",
+      "language": "en",
+      "sourceUrl": "https://example.invalid/synthetic-moon-one",
+      "rightsNote": "DEVELOPMENT_ONLY",
+      "categories": [{ "dimension": "EMOTION", "slug": "calm" }],
+      "audio": { "file": "synthetic-tone.wav", "mimeType": "audio/wav" },
+      "artwork": { "file": "synthetic-art.svg", "alt": "Abstract development artwork" },
+      "review": { "status": "PENDING" }
+    },
+    {
+      "importId": "synthetic-moon-two",
+      "title": "Moonlight Two",
+      "synopsis": "A second synthetic story for filters and pagination.",
+      "author": "Development Fixture",
+      "language": "en",
+      "sourceUrl": "https://example.invalid/synthetic-moon-two",
+      "rightsNote": "DEVELOPMENT_ONLY",
+      "categories": [{ "dimension": "TIME_OF_DAY", "slug": "night" }],
+      "audio": { "file": "synthetic-tone.wav", "mimeType": "audio/wav" },
+      "artwork": { "file": "synthetic-art.svg", "alt": "Abstract development artwork" },
+      "review": { "status": "PENDING" }
+    },
+    {
+      "importId": "synthetic-moon-three",
+      "title": "Moonlight Three",
+      "synopsis": "A third synthetic story for empty-state checks.",
+      "author": "Development Fixture",
+      "language": "en",
+      "sourceUrl": "https://example.invalid/synthetic-moon-three",
+      "rightsNote": "DEVELOPMENT_ONLY",
+      "categories": [{ "dimension": "CLASSIC_CHARACTER", "slug": "fox" }],
+      "audio": { "file": "synthetic-tone.wav", "mimeType": "audio/wav" },
+      "artwork": { "file": "synthetic-art.svg", "alt": "Abstract development artwork" },
+      "review": { "status": "PENDING" }
+    }
+  ]
+}

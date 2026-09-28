@@ -8,6 +8,12 @@ export class OpenApiController {
       openapi: '3.1.0',
       info: { title: 'Story API', version: '1.0.0' },
       paths: {
+        '/api/v1/categories': {
+          get: { responses: {
+            '200': { description: 'Categories grouped by dimension' },
+            '500': { description: 'Internal error' },
+          } },
+        },
         '/api/v1/auth/login': {
           post: {
             responses: {

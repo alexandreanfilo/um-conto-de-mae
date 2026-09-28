@@ -174,6 +174,8 @@ T17 -> T18
 
 ### T8: Expose public categories
 
+**Status:** Complete.
+
 **What:** Add the grouped public category query and route.
 **Where:** `apps/backend/src/catalog/categories`
 **Depends on:** T7

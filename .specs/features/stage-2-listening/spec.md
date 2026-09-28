@@ -137,7 +137,7 @@ The foundation supports adult authentication and private storage, but families c
 | LISTEN-03 | Audience and interaction plan | UX/UI | Documented in T1 |
 | LISTEN-04 | Safe starter catalog | Catalog | Stable IDs in T4–T6; repeatable local orchestration and retry in T7; rights-cleared public acceptance pending |
 | LISTEN-05 | Safe starter catalog | Catalog | Validation, Audio decode, ADMIN review, sanitized failures, and private partial import in T4–T7; rights-cleared public acceptance pending |
-| LISTEN-06 | Safe starter catalog | Catalog | Contract defined in T2; behavior pending |
+| LISTEN-06 | Safe starter catalog | Catalog | Contract in T2; grouped public route, empty response, failure mapping, and OpenAPI in T8 |
 | LISTEN-07 | Safe starter catalog | Catalog | Contract in T2, schema in T3, reviewed selected-track linkage in T6; public query pending |
 | LISTEN-08 | Safe starter catalog | Catalog | In Tasks |
 | LISTEN-09 | Safe starter catalog | Catalog | Contract defined in T2; behavior pending |

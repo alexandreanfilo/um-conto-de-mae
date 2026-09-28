@@ -2,6 +2,7 @@ import { DynamicModule, Module } from '@nestjs/common';
 
 import { AuthModule } from './auth/auth.module';
 import { OpenApiController } from './auth/login/openapi.controller';
+import { CatalogModule } from './catalog/catalog.module';
 import { AppConfig } from './config/app-config';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
@@ -18,6 +19,7 @@ export class AppModule {
         database,
         storage,
         AuthModule.forRoot(database, config.jwtSecret),
+        CatalogModule.forRoot(database),
         HealthModule.forRoot(database, storage),
       ],
       controllers: [OpenApiController],

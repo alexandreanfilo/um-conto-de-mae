@@ -17,9 +17,10 @@ import { NodeStorageFileSystem } from '../storage/node-storage-file-system';
 import { StarterImportService } from './starter-import.service';
 import { ManifestValidationError } from './starter-manifest';
 
-function parseArguments(arguments_: readonly string[]): {
+export function parseStarterImportArguments(arguments_: readonly string[]): {
   email: string; manifestPath: string; developmentPreview: boolean;
 } {
+  if (arguments_[0] === '--') arguments_ = arguments_.slice(1);
   let email = '';
   let manifestPath = '';
   let developmentPreview = false;
@@ -37,7 +38,7 @@ function parseArguments(arguments_: readonly string[]): {
 export async function runStarterImport(arguments_: readonly string[], environment: NodeJS.ProcessEnv = process.env): Promise<number> {
   let database: DatabaseService | undefined;
   try {
-    const input = parseArguments(arguments_);
+    const input = parseStarterImportArguments(arguments_);
     if (!environment.DATABASE_URL || !environment.STORAGE_LOCAL_PATH ||
       (input.developmentPreview && environment.NODE_ENV === 'production')) {
       throw new Error('Import configuration is invalid.');

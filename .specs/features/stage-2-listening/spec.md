@@ -140,8 +140,8 @@ The foundation supports adult authentication and private storage, but families c
 | LISTEN-06 | Safe starter catalog | Catalog | Contract in T2; grouped public route, empty response, failure mapping, and OpenAPI in T8 |
 | LISTEN-07 | Safe starter catalog | Catalog | Contract in T2, schema in T3, publication in T6, filtered valid FINAL list and stable pagination in T9; rights-cleared content pending |
 | LISTEN-08 | Safe starter catalog | Catalog | Page, pageSize, and dimension validation with HTTP 400 in T9 |
-| LISTEN-09 | Safe starter catalog | Catalog | Contract defined in T2; behavior pending |
-| LISTEN-10 | Safe starter catalog | Catalog | In Tasks |
+| LISTEN-09 | Safe starter catalog | Catalog | Contract in T2; credits, categories, duration, and selected media detail in T10 |
+| LISTEN-10 | Safe starter catalog | Catalog | Uniform 404 for drafts, archives, invalid selected media, and unknown IDs in T10 |
 | LISTEN-11 | Public final-media streaming | Media | Selected-track schema in T3; endpoint pending |
 | LISTEN-12 | Public final-media streaming | Media | In Tasks |
 | LISTEN-13 | Public final-media streaming | Media | In Tasks |

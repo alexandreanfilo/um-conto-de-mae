@@ -27,6 +27,13 @@ export class OpenApiController {
               '400': { description: 'Validation error' }, '500': { description: 'Internal error' } },
           },
         },
+        '/api/v1/stories/{id}': {
+          get: {
+            parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } }],
+            responses: { '200': { description: 'Published story detail' },
+              '404': { description: 'Story not found' }, '500': { description: 'Internal error' } },
+          },
+        },
         '/api/v1/auth/login': {
           post: {
             responses: {

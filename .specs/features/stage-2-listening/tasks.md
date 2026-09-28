@@ -202,6 +202,8 @@ T17 -> T18
 
 ### T10: Expose published story detail
 
+**Status:** Complete for public detail and uniform private/unknown 404 responses.
+
 **What:** Add the public detail projection and route.
 **Where:** `apps/backend/src/catalog/stories/detail`
 **Depends on:** T9

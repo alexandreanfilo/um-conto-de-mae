@@ -1,6 +1,7 @@
 export type ApiErrorCode =
   | 'INTERNAL_ERROR'
   | 'INVALID_CREDENTIALS'
+  | 'NOT_FOUND'
   | 'PAYLOAD_TOO_LARGE'
   | 'RATE_LIMITED'
   | 'SERVICE_UNAVAILABLE'

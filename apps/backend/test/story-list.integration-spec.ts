@@ -18,7 +18,7 @@ import { PrismaClient } from '../src/generated/prisma/client';
 
 const backendRoot = resolve(__dirname, '..');
 
-describe('published story list HTTP boundary', () => {
+describe('public story HTTP boundary', () => {
   let container: StartedPostgreSqlContainer;
   let database: DatabaseService;
   let app: INestApplication;
@@ -160,5 +160,43 @@ describe('published story list HTTP boundary', () => {
       'page', 'pageSize', 'emotion', 'timeOfDay', 'classicCharacter',
     ]);
     expect(response.body.paths['/api/v1/stories'].get.responses['400'].description).toBe('Validation error');
+  });
+
+  it('returns published detail with credits, category, duration, and selected final media', async () => {
+    const response = await request(app.getHttpServer()).get(`/api/v1/stories/${ids.newer}`).expect(200);
+    const selected = await database.client.story.findUniqueOrThrow({ where: { id: ids.newer } });
+    expect(response.body).toEqual({ id: ids.newer, title: 'Newer', synopsis: 'Newer',
+      author: 'Author', language: 'en', sourceCredit: 'https://example.test/story',
+      durationMs: 1250, artworkUrl: null, publishedAt: '2026-09-28T12:00:00.000Z',
+      finalMediaId: selected.publishedTrackId,
+      categories: expect.arrayContaining([
+        { id: expect.any(String), name: 'Calm', slug: 'calm', dimension: 'EMOTION' },
+        { id: expect.any(String), name: 'Night', slug: 'night', dimension: 'TIME_OF_DAY' },
+        { id: expect.any(String), name: 'Fox', slug: 'fox', dimension: 'CLASSIC_CHARACTER' },
+      ]) });
+    expect(response.body.categories).toHaveLength(3);
+  });
+
+  it('returns the same neutral 404 shape for draft, archived, unknown, invalid, and development-only IDs', async () => {
+    await database.client.story.update({ where: { id: ids.older }, data: { status: 'ARCHIVED' } });
+    const paths = [ids.draft, ids.older, ids.invalid, ids.development,
+      'ffffffff-ffff-4fff-8fff-ffffffffffff', 'not-a-uuid'];
+    for (const storyId of paths) {
+      const response = await request(app.getHttpServer()).get(`/api/v1/stories/${storyId}`).expect(404);
+      expect(response.body).toEqual({ code: 'NOT_FOUND', message: 'Story was not found.' });
+    }
+  });
+
+  it('returns 404 after the selected FINAL track becomes invalid', async () => {
+    const selected = await database.client.story.findUniqueOrThrow({ where: { id: ids.newer } });
+    await database.client.audioTrack.update({ where: { id: selected.publishedTrackId! }, data: { validationStatus: 'INVALID' } });
+    const response = await request(app.getHttpServer()).get(`/api/v1/stories/${ids.newer}`).expect(404);
+    expect(response.body).toEqual({ code: 'NOT_FOUND', message: 'Story was not found.' });
+  });
+
+  it('documents the detail path and neutral 404 response in OpenAPI', async () => {
+    const response = await request(app.getHttpServer()).get('/api/v1/openapi.json').expect(200);
+    expect(response.body.paths['/api/v1/stories/{id}'].get.responses['200'].description).toBe('Published story detail');
+    expect(response.body.paths['/api/v1/stories/{id}'].get.responses['404'].description).toBe('Story not found');
   });
 });

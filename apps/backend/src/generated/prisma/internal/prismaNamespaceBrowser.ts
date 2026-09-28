@@ -97,6 +97,11 @@ export const StoryScalarFieldEnum = {
   sourceUrl: 'sourceUrl',
   rightsNote: 'rightsNote',
   status: 'status',
+  importKey: 'importKey',
+  publishedTrackId: 'publishedTrackId',
+  publishedAt: 'publishedAt',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -125,6 +130,7 @@ export type StoryCategoryScalarFieldEnum = (typeof StoryCategoryScalarFieldEnum)
 export const AudioTrackScalarFieldEnum = {
   id: 'id',
   storyId: 'storyId',
+  importKey: 'importKey',
   kind: 'kind',
   storageKey: 'storageKey',
   mimeType: 'mimeType',

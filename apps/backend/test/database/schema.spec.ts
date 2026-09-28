@@ -61,7 +61,7 @@ describe('foundation migration', () => {
       'SELECT COUNT(*)::text AS count FROM _prisma_migrations WHERE finished_at IS NOT NULL',
     );
 
-    expect(result.rows[0]?.count).toBe('1');
+    expect(result.rows[0]?.count).toBe('2');
   });
 
   it('enforces unique normalized account identity at the database boundary', async () => {
@@ -139,6 +139,63 @@ describe('foundation migration', () => {
     expect(audio.rows[0]?.validation_status).toBe('PENDING');
   });
 
+  it('keeps imported identifiers unique while allowing unrelated rows without keys', async () => {
+    const firstId = '30000000-0000-4000-8000-000000000010';
+    const secondId = '30000000-0000-4000-8000-000000000011';
+    await insertStory(firstId);
+    await insertStory(secondId);
+    await pool.query('UPDATE stories SET import_key = $1 WHERE id = $2', ['dev-first', firstId]);
+
+    await expect(
+      pool.query('UPDATE stories SET import_key = $1 WHERE id = $2', ['dev-first', secondId]),
+    ).rejects.toMatchObject({ code: '23505', constraint: 'stories_import_key_key' });
+
+    await insertAudioTrack('40000000-0000-4000-8000-000000000010', firstId, 'final/import-first.mp3');
+    await insertAudioTrack('40000000-0000-4000-8000-000000000011', secondId, 'final/import-second.mp3');
+    await pool.query('UPDATE audio_tracks SET import_key = $1 WHERE id = $2', [
+      'dev-first', '40000000-0000-4000-8000-000000000010',
+    ]);
+    await expect(pool.query('UPDATE audio_tracks SET import_key = $1 WHERE id = $2', [
+      'dev-first', '40000000-0000-4000-8000-000000000011',
+    ])).rejects.toMatchObject({ code: '23505', constraint: 'audio_tracks_import_key_key' });
+  });
+
+  it('links a reviewed story to its selected final track', async () => {
+    const storyId = '30000000-0000-4000-8000-000000000012';
+    const trackId = '40000000-0000-4000-8000-000000000012';
+    await insertStory(storyId);
+    await insertAudioTrack(trackId, storyId, 'final/reviewed-story.mp3');
+    const result = await pool.query<{
+      published_track_id: string;
+      reviewed_by_id: string;
+      reviewed_at: Date;
+      published_at: Date;
+    }>(
+      `UPDATE stories SET published_track_id = $1, reviewed_by_id = $2,
+        reviewed_at = NOW(), published_at = NOW(), status = 'PUBLISHED'
+       WHERE id = $3
+       RETURNING published_track_id, reviewed_by_id, reviewed_at, published_at`,
+      [trackId, ownerId, storyId],
+    );
+    expect(result.rows[0]).toEqual({
+      published_track_id: trackId,
+      reviewed_by_id: ownerId,
+      reviewed_at: expect.any(Date),
+      published_at: expect.any(Date),
+    });
+  });
+
+  it('rejects a selected track that does not exist', async () => {
+    const storyId = '30000000-0000-4000-8000-000000000013';
+    await insertStory(storyId);
+    await expect(pool.query(
+      'UPDATE stories SET published_track_id = $1 WHERE id = $2',
+      ['40000000-0000-4000-8000-000000000099', storyId],
+    )).rejects.toMatchObject({
+      code: '23503', constraint: 'stories_published_track_id_fkey',
+    });
+  });
+
   it('creates the specified foreign keys and deletion rules', async () => {
     const result = await pool.query<{
       constraint_name: string;
@@ -157,6 +214,14 @@ describe('foundation migration', () => {
       },
       {
         constraint_name: 'stories_owner_id_fkey',
+        delete_rule: 'RESTRICT',
+      },
+      {
+        constraint_name: 'stories_published_track_id_fkey',
+        delete_rule: 'RESTRICT',
+      },
+      {
+        constraint_name: 'stories_reviewed_by_id_fkey',
         delete_rule: 'RESTRICT',
       },
       {
@@ -272,7 +337,7 @@ describe('foundation migration', () => {
     expect(result.rows[1]?.index_definition).toContain('(owner_id)');
   });
 
-  it('creates every designed field with only the two nullable media fields', async () => {
+  it('keeps existing fields and adds nullable publication linkage fields', async () => {
     const result = await pool.query<{
       columns: string[];
       table_name: string;
@@ -313,6 +378,7 @@ describe('foundation migration', () => {
           'validation_status',
           'created_at',
           'updated_at',
+          'import_key',
         ],
         table_name: 'audio_tracks',
       },
@@ -334,6 +400,11 @@ describe('foundation migration', () => {
           'status',
           'created_at',
           'updated_at',
+          'import_key',
+          'published_track_id',
+          'published_at',
+          'reviewed_by_id',
+          'reviewed_at',
         ],
         table_name: 'stories',
       },
@@ -355,6 +426,12 @@ describe('foundation migration', () => {
     ]);
     expect(nullable.rows).toEqual([
       { column_name: 'duration_ms', table_name: 'audio_tracks' },
+      { column_name: 'import_key', table_name: 'audio_tracks' },
+      { column_name: 'import_key', table_name: 'stories' },
+      { column_name: 'published_at', table_name: 'stories' },
+      { column_name: 'published_track_id', table_name: 'stories' },
+      { column_name: 'reviewed_at', table_name: 'stories' },
+      { column_name: 'reviewed_by_id', table_name: 'stories' },
       { column_name: 'text_content', table_name: 'stories' },
     ]);
   });

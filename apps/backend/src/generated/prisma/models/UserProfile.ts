@@ -191,6 +191,7 @@ export type UserProfileWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"UserProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserProfile"> | Date | string
   stories?: Prisma.StoryListRelationFilter
+  reviewedStories?: Prisma.StoryListRelationFilter
 }
 
 export type UserProfileOrderByWithRelationInput = {
@@ -201,6 +202,7 @@ export type UserProfileOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   stories?: Prisma.StoryOrderByRelationAggregateInput
+  reviewedStories?: Prisma.StoryOrderByRelationAggregateInput
 }
 
 export type UserProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -214,6 +216,7 @@ export type UserProfileWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"UserProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserProfile"> | Date | string
   stories?: Prisma.StoryListRelationFilter
+  reviewedStories?: Prisma.StoryListRelationFilter
 }, "id" | "email">
 
 export type UserProfileOrderByWithAggregationInput = {
@@ -248,6 +251,7 @@ export type UserProfileCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   stories?: Prisma.StoryCreateNestedManyWithoutOwnerInput
+  reviewedStories?: Prisma.StoryCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserProfileUncheckedCreateInput = {
@@ -258,6 +262,7 @@ export type UserProfileUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   stories?: Prisma.StoryUncheckedCreateNestedManyWithoutOwnerInput
+  reviewedStories?: Prisma.StoryUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserProfileUpdateInput = {
@@ -268,6 +273,7 @@ export type UserProfileUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stories?: Prisma.StoryUpdateManyWithoutOwnerNestedInput
+  reviewedStories?: Prisma.StoryUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserProfileUncheckedUpdateInput = {
@@ -278,6 +284,7 @@ export type UserProfileUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stories?: Prisma.StoryUncheckedUpdateManyWithoutOwnerNestedInput
+  reviewedStories?: Prisma.StoryUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserProfileCreateManyInput = {
@@ -339,6 +346,11 @@ export type UserProfileScalarRelationFilter = {
   isNot?: Prisma.UserProfileWhereInput
 }
 
+export type UserProfileNullableScalarRelationFilter = {
+  is?: Prisma.UserProfileWhereInput | null
+  isNot?: Prisma.UserProfileWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -357,12 +369,28 @@ export type UserProfileCreateNestedOneWithoutStoriesInput = {
   connect?: Prisma.UserProfileWhereUniqueInput
 }
 
+export type UserProfileCreateNestedOneWithoutReviewedStoriesInput = {
+  create?: Prisma.XOR<Prisma.UserProfileCreateWithoutReviewedStoriesInput, Prisma.UserProfileUncheckedCreateWithoutReviewedStoriesInput>
+  connectOrCreate?: Prisma.UserProfileCreateOrConnectWithoutReviewedStoriesInput
+  connect?: Prisma.UserProfileWhereUniqueInput
+}
+
 export type UserProfileUpdateOneRequiredWithoutStoriesNestedInput = {
   create?: Prisma.XOR<Prisma.UserProfileCreateWithoutStoriesInput, Prisma.UserProfileUncheckedCreateWithoutStoriesInput>
   connectOrCreate?: Prisma.UserProfileCreateOrConnectWithoutStoriesInput
   upsert?: Prisma.UserProfileUpsertWithoutStoriesInput
   connect?: Prisma.UserProfileWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserProfileUpdateToOneWithWhereWithoutStoriesInput, Prisma.UserProfileUpdateWithoutStoriesInput>, Prisma.UserProfileUncheckedUpdateWithoutStoriesInput>
+}
+
+export type UserProfileUpdateOneWithoutReviewedStoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserProfileCreateWithoutReviewedStoriesInput, Prisma.UserProfileUncheckedCreateWithoutReviewedStoriesInput>
+  connectOrCreate?: Prisma.UserProfileCreateOrConnectWithoutReviewedStoriesInput
+  upsert?: Prisma.UserProfileUpsertWithoutReviewedStoriesInput
+  disconnect?: Prisma.UserProfileWhereInput | boolean
+  delete?: Prisma.UserProfileWhereInput | boolean
+  connect?: Prisma.UserProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserProfileUpdateToOneWithWhereWithoutReviewedStoriesInput, Prisma.UserProfileUpdateWithoutReviewedStoriesInput>, Prisma.UserProfileUncheckedUpdateWithoutReviewedStoriesInput>
 }
 
 export type UserProfileCreateWithoutStoriesInput = {
@@ -372,6 +400,7 @@ export type UserProfileCreateWithoutStoriesInput = {
   role: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviewedStories?: Prisma.StoryCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserProfileUncheckedCreateWithoutStoriesInput = {
@@ -381,11 +410,37 @@ export type UserProfileUncheckedCreateWithoutStoriesInput = {
   role: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviewedStories?: Prisma.StoryUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserProfileCreateOrConnectWithoutStoriesInput = {
   where: Prisma.UserProfileWhereUniqueInput
   create: Prisma.XOR<Prisma.UserProfileCreateWithoutStoriesInput, Prisma.UserProfileUncheckedCreateWithoutStoriesInput>
+}
+
+export type UserProfileCreateWithoutReviewedStoriesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stories?: Prisma.StoryCreateNestedManyWithoutOwnerInput
+}
+
+export type UserProfileUncheckedCreateWithoutReviewedStoriesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stories?: Prisma.StoryUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserProfileCreateOrConnectWithoutReviewedStoriesInput = {
+  where: Prisma.UserProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserProfileCreateWithoutReviewedStoriesInput, Prisma.UserProfileUncheckedCreateWithoutReviewedStoriesInput>
 }
 
 export type UserProfileUpsertWithoutStoriesInput = {
@@ -406,6 +461,7 @@ export type UserProfileUpdateWithoutStoriesInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviewedStories?: Prisma.StoryUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserProfileUncheckedUpdateWithoutStoriesInput = {
@@ -415,6 +471,38 @@ export type UserProfileUncheckedUpdateWithoutStoriesInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviewedStories?: Prisma.StoryUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserProfileUpsertWithoutReviewedStoriesInput = {
+  update: Prisma.XOR<Prisma.UserProfileUpdateWithoutReviewedStoriesInput, Prisma.UserProfileUncheckedUpdateWithoutReviewedStoriesInput>
+  create: Prisma.XOR<Prisma.UserProfileCreateWithoutReviewedStoriesInput, Prisma.UserProfileUncheckedCreateWithoutReviewedStoriesInput>
+  where?: Prisma.UserProfileWhereInput
+}
+
+export type UserProfileUpdateToOneWithWhereWithoutReviewedStoriesInput = {
+  where?: Prisma.UserProfileWhereInput
+  data: Prisma.XOR<Prisma.UserProfileUpdateWithoutReviewedStoriesInput, Prisma.UserProfileUncheckedUpdateWithoutReviewedStoriesInput>
+}
+
+export type UserProfileUpdateWithoutReviewedStoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stories?: Prisma.StoryUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserProfileUncheckedUpdateWithoutReviewedStoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stories?: Prisma.StoryUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 
@@ -424,10 +512,12 @@ export type UserProfileUncheckedUpdateWithoutStoriesInput = {
 
 export type UserProfileCountOutputType = {
   stories: number
+  reviewedStories: number
 }
 
 export type UserProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stories?: boolean | UserProfileCountOutputTypeCountStoriesArgs
+  reviewedStories?: boolean | UserProfileCountOutputTypeCountReviewedStoriesArgs
 }
 
 /**
@@ -447,6 +537,13 @@ export type UserProfileCountOutputTypeCountStoriesArgs<ExtArgs extends runtime.T
   where?: Prisma.StoryWhereInput
 }
 
+/**
+ * UserProfileCountOutputType without action
+ */
+export type UserProfileCountOutputTypeCountReviewedStoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StoryWhereInput
+}
+
 
 export type UserProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -456,6 +553,7 @@ export type UserProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   createdAt?: boolean
   updatedAt?: boolean
   stories?: boolean | Prisma.UserProfile$storiesArgs<ExtArgs>
+  reviewedStories?: boolean | Prisma.UserProfile$reviewedStoriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userProfile"]>
 
@@ -489,6 +587,7 @@ export type UserProfileSelectScalar = {
 export type UserProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["userProfile"]>
 export type UserProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stories?: boolean | Prisma.UserProfile$storiesArgs<ExtArgs>
+  reviewedStories?: boolean | Prisma.UserProfile$reviewedStoriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -498,6 +597,7 @@ export type $UserProfilePayload<ExtArgs extends runtime.Types.Extensions.Interna
   name: "UserProfile"
   objects: {
     stories: Prisma.$StoryPayload<ExtArgs>[]
+    reviewedStories: Prisma.$StoryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -901,6 +1001,7 @@ readonly fields: UserProfileFieldRefs;
 export interface Prisma__UserProfileClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   stories<T extends Prisma.UserProfile$storiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserProfile$storiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedStories<T extends Prisma.UserProfile$reviewedStoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserProfile$reviewedStoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1332,6 +1433,30 @@ export type UserProfileDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
  * UserProfile.stories
  */
 export type UserProfile$storiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Story
+   */
+  select?: Prisma.StorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Story
+   */
+  omit?: Prisma.StoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StoryInclude<ExtArgs> | null
+  where?: Prisma.StoryWhereInput
+  orderBy?: Prisma.StoryOrderByWithRelationInput | Prisma.StoryOrderByWithRelationInput[]
+  cursor?: Prisma.StoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StoryScalarFieldEnum | Prisma.StoryScalarFieldEnum[]
+}
+
+/**
+ * UserProfile.reviewedStories
+ */
+export type UserProfile$reviewedStoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Story
    */

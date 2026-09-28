@@ -41,6 +41,7 @@ export type AudioTrackSumAggregateOutputType = {
 export type AudioTrackMinAggregateOutputType = {
   id: string | null
   storyId: string | null
+  importKey: string | null
   kind: $Enums.AudioTrackKind | null
   storageKey: string | null
   mimeType: string | null
@@ -57,6 +58,7 @@ export type AudioTrackMinAggregateOutputType = {
 export type AudioTrackMaxAggregateOutputType = {
   id: string | null
   storyId: string | null
+  importKey: string | null
   kind: $Enums.AudioTrackKind | null
   storageKey: string | null
   mimeType: string | null
@@ -73,6 +75,7 @@ export type AudioTrackMaxAggregateOutputType = {
 export type AudioTrackCountAggregateOutputType = {
   id: number
   storyId: number
+  importKey: number
   kind: number
   storageKey: number
   mimeType: number
@@ -103,6 +106,7 @@ export type AudioTrackSumAggregateInputType = {
 export type AudioTrackMinAggregateInputType = {
   id?: true
   storyId?: true
+  importKey?: true
   kind?: true
   storageKey?: true
   mimeType?: true
@@ -119,6 +123,7 @@ export type AudioTrackMinAggregateInputType = {
 export type AudioTrackMaxAggregateInputType = {
   id?: true
   storyId?: true
+  importKey?: true
   kind?: true
   storageKey?: true
   mimeType?: true
@@ -135,6 +140,7 @@ export type AudioTrackMaxAggregateInputType = {
 export type AudioTrackCountAggregateInputType = {
   id?: true
   storyId?: true
+  importKey?: true
   kind?: true
   storageKey?: true
   mimeType?: true
@@ -238,6 +244,7 @@ export type AudioTrackGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type AudioTrackGroupByOutputType = {
   id: string
   storyId: string
+  importKey: string | null
   kind: $Enums.AudioTrackKind
   storageKey: string
   mimeType: string
@@ -277,6 +284,7 @@ export type AudioTrackWhereInput = {
   NOT?: Prisma.AudioTrackWhereInput | Prisma.AudioTrackWhereInput[]
   id?: Prisma.UuidFilter<"AudioTrack"> | string
   storyId?: Prisma.UuidFilter<"AudioTrack"> | string
+  importKey?: Prisma.StringNullableFilter<"AudioTrack"> | string | null
   kind?: Prisma.EnumAudioTrackKindFilter<"AudioTrack"> | $Enums.AudioTrackKind
   storageKey?: Prisma.StringFilter<"AudioTrack"> | string
   mimeType?: Prisma.StringFilter<"AudioTrack"> | string
@@ -289,11 +297,13 @@ export type AudioTrackWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"AudioTrack"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AudioTrack"> | Date | string
   story?: Prisma.XOR<Prisma.StoryScalarRelationFilter, Prisma.StoryWhereInput>
+  selectedByStories?: Prisma.StoryListRelationFilter
 }
 
 export type AudioTrackOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   storyId?: Prisma.SortOrder
+  importKey?: Prisma.SortOrderInput | Prisma.SortOrder
   kind?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
@@ -306,10 +316,12 @@ export type AudioTrackOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   story?: Prisma.StoryOrderByWithRelationInput
+  selectedByStories?: Prisma.StoryOrderByRelationAggregateInput
 }
 
 export type AudioTrackWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  importKey?: string
   storageKey?: string
   AND?: Prisma.AudioTrackWhereInput | Prisma.AudioTrackWhereInput[]
   OR?: Prisma.AudioTrackWhereInput[]
@@ -326,11 +338,13 @@ export type AudioTrackWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"AudioTrack"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AudioTrack"> | Date | string
   story?: Prisma.XOR<Prisma.StoryScalarRelationFilter, Prisma.StoryWhereInput>
-}, "id" | "storageKey">
+  selectedByStories?: Prisma.StoryListRelationFilter
+}, "id" | "importKey" | "storageKey">
 
 export type AudioTrackOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   storyId?: Prisma.SortOrder
+  importKey?: Prisma.SortOrderInput | Prisma.SortOrder
   kind?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
@@ -355,6 +369,7 @@ export type AudioTrackScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AudioTrackScalarWhereWithAggregatesInput | Prisma.AudioTrackScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"AudioTrack"> | string
   storyId?: Prisma.UuidWithAggregatesFilter<"AudioTrack"> | string
+  importKey?: Prisma.StringNullableWithAggregatesFilter<"AudioTrack"> | string | null
   kind?: Prisma.EnumAudioTrackKindWithAggregatesFilter<"AudioTrack"> | $Enums.AudioTrackKind
   storageKey?: Prisma.StringWithAggregatesFilter<"AudioTrack"> | string
   mimeType?: Prisma.StringWithAggregatesFilter<"AudioTrack"> | string
@@ -370,6 +385,7 @@ export type AudioTrackScalarWhereWithAggregatesInput = {
 
 export type AudioTrackCreateInput = {
   id?: string
+  importKey?: string | null
   kind: $Enums.AudioTrackKind
   storageKey: string
   mimeType: string
@@ -382,11 +398,13 @@ export type AudioTrackCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   story: Prisma.StoryCreateNestedOneWithoutAudioTracksInput
+  selectedByStories?: Prisma.StoryCreateNestedManyWithoutPublishedTrackInput
 }
 
 export type AudioTrackUncheckedCreateInput = {
   id?: string
   storyId: string
+  importKey?: string | null
   kind: $Enums.AudioTrackKind
   storageKey: string
   mimeType: string
@@ -398,10 +416,12 @@ export type AudioTrackUncheckedCreateInput = {
   validationStatus?: $Enums.AudioValidationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  selectedByStories?: Prisma.StoryUncheckedCreateNestedManyWithoutPublishedTrackInput
 }
 
 export type AudioTrackUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumAudioTrackKindFieldUpdateOperationsInput | $Enums.AudioTrackKind
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -414,11 +434,13 @@ export type AudioTrackUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   story?: Prisma.StoryUpdateOneRequiredWithoutAudioTracksNestedInput
+  selectedByStories?: Prisma.StoryUpdateManyWithoutPublishedTrackNestedInput
 }
 
 export type AudioTrackUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storyId?: Prisma.StringFieldUpdateOperationsInput | string
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumAudioTrackKindFieldUpdateOperationsInput | $Enums.AudioTrackKind
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -430,11 +452,13 @@ export type AudioTrackUncheckedUpdateInput = {
   validationStatus?: Prisma.EnumAudioValidationStatusFieldUpdateOperationsInput | $Enums.AudioValidationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  selectedByStories?: Prisma.StoryUncheckedUpdateManyWithoutPublishedTrackNestedInput
 }
 
 export type AudioTrackCreateManyInput = {
   id?: string
   storyId: string
+  importKey?: string | null
   kind: $Enums.AudioTrackKind
   storageKey: string
   mimeType: string
@@ -450,6 +474,7 @@ export type AudioTrackCreateManyInput = {
 
 export type AudioTrackUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumAudioTrackKindFieldUpdateOperationsInput | $Enums.AudioTrackKind
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -466,6 +491,7 @@ export type AudioTrackUpdateManyMutationInput = {
 export type AudioTrackUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storyId?: Prisma.StringFieldUpdateOperationsInput | string
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumAudioTrackKindFieldUpdateOperationsInput | $Enums.AudioTrackKind
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -477,6 +503,11 @@ export type AudioTrackUncheckedUpdateManyInput = {
   validationStatus?: Prisma.EnumAudioValidationStatusFieldUpdateOperationsInput | $Enums.AudioValidationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AudioTrackNullableScalarRelationFilter = {
+  is?: Prisma.AudioTrackWhereInput | null
+  isNot?: Prisma.AudioTrackWhereInput | null
 }
 
 export type AudioTrackListRelationFilter = {
@@ -492,6 +523,7 @@ export type AudioTrackOrderByRelationAggregateInput = {
 export type AudioTrackCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   storyId?: Prisma.SortOrder
+  importKey?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
@@ -514,6 +546,7 @@ export type AudioTrackAvgOrderByAggregateInput = {
 export type AudioTrackMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   storyId?: Prisma.SortOrder
+  importKey?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
@@ -530,6 +563,7 @@ export type AudioTrackMaxOrderByAggregateInput = {
 export type AudioTrackMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   storyId?: Prisma.SortOrder
+  importKey?: Prisma.SortOrder
   kind?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
@@ -549,6 +583,12 @@ export type AudioTrackSumOrderByAggregateInput = {
   sampleRate?: Prisma.SortOrder
 }
 
+export type AudioTrackCreateNestedOneWithoutSelectedByStoriesInput = {
+  create?: Prisma.XOR<Prisma.AudioTrackCreateWithoutSelectedByStoriesInput, Prisma.AudioTrackUncheckedCreateWithoutSelectedByStoriesInput>
+  connectOrCreate?: Prisma.AudioTrackCreateOrConnectWithoutSelectedByStoriesInput
+  connect?: Prisma.AudioTrackWhereUniqueInput
+}
+
 export type AudioTrackCreateNestedManyWithoutStoryInput = {
   create?: Prisma.XOR<Prisma.AudioTrackCreateWithoutStoryInput, Prisma.AudioTrackUncheckedCreateWithoutStoryInput> | Prisma.AudioTrackCreateWithoutStoryInput[] | Prisma.AudioTrackUncheckedCreateWithoutStoryInput[]
   connectOrCreate?: Prisma.AudioTrackCreateOrConnectWithoutStoryInput | Prisma.AudioTrackCreateOrConnectWithoutStoryInput[]
@@ -561,6 +601,16 @@ export type AudioTrackUncheckedCreateNestedManyWithoutStoryInput = {
   connectOrCreate?: Prisma.AudioTrackCreateOrConnectWithoutStoryInput | Prisma.AudioTrackCreateOrConnectWithoutStoryInput[]
   createMany?: Prisma.AudioTrackCreateManyStoryInputEnvelope
   connect?: Prisma.AudioTrackWhereUniqueInput | Prisma.AudioTrackWhereUniqueInput[]
+}
+
+export type AudioTrackUpdateOneWithoutSelectedByStoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.AudioTrackCreateWithoutSelectedByStoriesInput, Prisma.AudioTrackUncheckedCreateWithoutSelectedByStoriesInput>
+  connectOrCreate?: Prisma.AudioTrackCreateOrConnectWithoutSelectedByStoriesInput
+  upsert?: Prisma.AudioTrackUpsertWithoutSelectedByStoriesInput
+  disconnect?: Prisma.AudioTrackWhereInput | boolean
+  delete?: Prisma.AudioTrackWhereInput | boolean
+  connect?: Prisma.AudioTrackWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AudioTrackUpdateToOneWithWhereWithoutSelectedByStoriesInput, Prisma.AudioTrackUpdateWithoutSelectedByStoriesInput>, Prisma.AudioTrackUncheckedUpdateWithoutSelectedByStoriesInput>
 }
 
 export type AudioTrackUpdateManyWithoutStoryNestedInput = {
@@ -623,8 +673,27 @@ export type EnumAudioValidationStatusFieldUpdateOperationsInput = {
   set?: $Enums.AudioValidationStatus
 }
 
-export type AudioTrackCreateWithoutStoryInput = {
+export type AudioTrackCreateWithoutSelectedByStoriesInput = {
   id?: string
+  importKey?: string | null
+  kind: $Enums.AudioTrackKind
+  storageKey: string
+  mimeType: string
+  sizeBytes: bigint | number
+  checksum: string
+  durationMs?: number | null
+  codec: string
+  sampleRate: number
+  validationStatus?: $Enums.AudioValidationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  story: Prisma.StoryCreateNestedOneWithoutAudioTracksInput
+}
+
+export type AudioTrackUncheckedCreateWithoutSelectedByStoriesInput = {
+  id?: string
+  storyId: string
+  importKey?: string | null
   kind: $Enums.AudioTrackKind
   storageKey: string
   mimeType: string
@@ -638,8 +707,14 @@ export type AudioTrackCreateWithoutStoryInput = {
   updatedAt?: Date | string
 }
 
-export type AudioTrackUncheckedCreateWithoutStoryInput = {
+export type AudioTrackCreateOrConnectWithoutSelectedByStoriesInput = {
+  where: Prisma.AudioTrackWhereUniqueInput
+  create: Prisma.XOR<Prisma.AudioTrackCreateWithoutSelectedByStoriesInput, Prisma.AudioTrackUncheckedCreateWithoutSelectedByStoriesInput>
+}
+
+export type AudioTrackCreateWithoutStoryInput = {
   id?: string
+  importKey?: string | null
   kind: $Enums.AudioTrackKind
   storageKey: string
   mimeType: string
@@ -651,6 +726,24 @@ export type AudioTrackUncheckedCreateWithoutStoryInput = {
   validationStatus?: $Enums.AudioValidationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  selectedByStories?: Prisma.StoryCreateNestedManyWithoutPublishedTrackInput
+}
+
+export type AudioTrackUncheckedCreateWithoutStoryInput = {
+  id?: string
+  importKey?: string | null
+  kind: $Enums.AudioTrackKind
+  storageKey: string
+  mimeType: string
+  sizeBytes: bigint | number
+  checksum: string
+  durationMs?: number | null
+  codec: string
+  sampleRate: number
+  validationStatus?: $Enums.AudioValidationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  selectedByStories?: Prisma.StoryUncheckedCreateNestedManyWithoutPublishedTrackInput
 }
 
 export type AudioTrackCreateOrConnectWithoutStoryInput = {
@@ -661,6 +754,51 @@ export type AudioTrackCreateOrConnectWithoutStoryInput = {
 export type AudioTrackCreateManyStoryInputEnvelope = {
   data: Prisma.AudioTrackCreateManyStoryInput | Prisma.AudioTrackCreateManyStoryInput[]
   skipDuplicates?: boolean
+}
+
+export type AudioTrackUpsertWithoutSelectedByStoriesInput = {
+  update: Prisma.XOR<Prisma.AudioTrackUpdateWithoutSelectedByStoriesInput, Prisma.AudioTrackUncheckedUpdateWithoutSelectedByStoriesInput>
+  create: Prisma.XOR<Prisma.AudioTrackCreateWithoutSelectedByStoriesInput, Prisma.AudioTrackUncheckedCreateWithoutSelectedByStoriesInput>
+  where?: Prisma.AudioTrackWhereInput
+}
+
+export type AudioTrackUpdateToOneWithWhereWithoutSelectedByStoriesInput = {
+  where?: Prisma.AudioTrackWhereInput
+  data: Prisma.XOR<Prisma.AudioTrackUpdateWithoutSelectedByStoriesInput, Prisma.AudioTrackUncheckedUpdateWithoutSelectedByStoriesInput>
+}
+
+export type AudioTrackUpdateWithoutSelectedByStoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumAudioTrackKindFieldUpdateOperationsInput | $Enums.AudioTrackKind
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  checksum?: Prisma.StringFieldUpdateOperationsInput | string
+  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  codec?: Prisma.StringFieldUpdateOperationsInput | string
+  sampleRate?: Prisma.IntFieldUpdateOperationsInput | number
+  validationStatus?: Prisma.EnumAudioValidationStatusFieldUpdateOperationsInput | $Enums.AudioValidationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  story?: Prisma.StoryUpdateOneRequiredWithoutAudioTracksNestedInput
+}
+
+export type AudioTrackUncheckedUpdateWithoutSelectedByStoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storyId?: Prisma.StringFieldUpdateOperationsInput | string
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumAudioTrackKindFieldUpdateOperationsInput | $Enums.AudioTrackKind
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  checksum?: Prisma.StringFieldUpdateOperationsInput | string
+  durationMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  codec?: Prisma.StringFieldUpdateOperationsInput | string
+  sampleRate?: Prisma.IntFieldUpdateOperationsInput | number
+  validationStatus?: Prisma.EnumAudioValidationStatusFieldUpdateOperationsInput | $Enums.AudioValidationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AudioTrackUpsertWithWhereUniqueWithoutStoryInput = {
@@ -685,6 +823,7 @@ export type AudioTrackScalarWhereInput = {
   NOT?: Prisma.AudioTrackScalarWhereInput | Prisma.AudioTrackScalarWhereInput[]
   id?: Prisma.UuidFilter<"AudioTrack"> | string
   storyId?: Prisma.UuidFilter<"AudioTrack"> | string
+  importKey?: Prisma.StringNullableFilter<"AudioTrack"> | string | null
   kind?: Prisma.EnumAudioTrackKindFilter<"AudioTrack"> | $Enums.AudioTrackKind
   storageKey?: Prisma.StringFilter<"AudioTrack"> | string
   mimeType?: Prisma.StringFilter<"AudioTrack"> | string
@@ -700,6 +839,7 @@ export type AudioTrackScalarWhereInput = {
 
 export type AudioTrackCreateManyStoryInput = {
   id?: string
+  importKey?: string | null
   kind: $Enums.AudioTrackKind
   storageKey: string
   mimeType: string
@@ -715,6 +855,7 @@ export type AudioTrackCreateManyStoryInput = {
 
 export type AudioTrackUpdateWithoutStoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumAudioTrackKindFieldUpdateOperationsInput | $Enums.AudioTrackKind
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -726,10 +867,12 @@ export type AudioTrackUpdateWithoutStoryInput = {
   validationStatus?: Prisma.EnumAudioValidationStatusFieldUpdateOperationsInput | $Enums.AudioValidationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  selectedByStories?: Prisma.StoryUpdateManyWithoutPublishedTrackNestedInput
 }
 
 export type AudioTrackUncheckedUpdateWithoutStoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumAudioTrackKindFieldUpdateOperationsInput | $Enums.AudioTrackKind
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -741,10 +884,12 @@ export type AudioTrackUncheckedUpdateWithoutStoryInput = {
   validationStatus?: Prisma.EnumAudioValidationStatusFieldUpdateOperationsInput | $Enums.AudioValidationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  selectedByStories?: Prisma.StoryUncheckedUpdateManyWithoutPublishedTrackNestedInput
 }
 
 export type AudioTrackUncheckedUpdateManyWithoutStoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kind?: Prisma.EnumAudioTrackKindFieldUpdateOperationsInput | $Enums.AudioTrackKind
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -758,11 +903,41 @@ export type AudioTrackUncheckedUpdateManyWithoutStoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type AudioTrackCountOutputType
+ */
+
+export type AudioTrackCountOutputType = {
+  selectedByStories: number
+}
+
+export type AudioTrackCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  selectedByStories?: boolean | AudioTrackCountOutputTypeCountSelectedByStoriesArgs
+}
+
+/**
+ * AudioTrackCountOutputType without action
+ */
+export type AudioTrackCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AudioTrackCountOutputType
+   */
+  select?: Prisma.AudioTrackCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AudioTrackCountOutputType without action
+ */
+export type AudioTrackCountOutputTypeCountSelectedByStoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StoryWhereInput
+}
 
 
 export type AudioTrackSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   storyId?: boolean
+  importKey?: boolean
   kind?: boolean
   storageKey?: boolean
   mimeType?: boolean
@@ -775,11 +950,14 @@ export type AudioTrackSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   updatedAt?: boolean
   story?: boolean | Prisma.StoryDefaultArgs<ExtArgs>
+  selectedByStories?: boolean | Prisma.AudioTrack$selectedByStoriesArgs<ExtArgs>
+  _count?: boolean | Prisma.AudioTrackCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["audioTrack"]>
 
 export type AudioTrackSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   storyId?: boolean
+  importKey?: boolean
   kind?: boolean
   storageKey?: boolean
   mimeType?: boolean
@@ -797,6 +975,7 @@ export type AudioTrackSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type AudioTrackSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   storyId?: boolean
+  importKey?: boolean
   kind?: boolean
   storageKey?: boolean
   mimeType?: boolean
@@ -814,6 +993,7 @@ export type AudioTrackSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type AudioTrackSelectScalar = {
   id?: boolean
   storyId?: boolean
+  importKey?: boolean
   kind?: boolean
   storageKey?: boolean
   mimeType?: boolean
@@ -827,9 +1007,11 @@ export type AudioTrackSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AudioTrackOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storyId" | "kind" | "storageKey" | "mimeType" | "sizeBytes" | "checksum" | "durationMs" | "codec" | "sampleRate" | "validationStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["audioTrack"]>
+export type AudioTrackOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storyId" | "importKey" | "kind" | "storageKey" | "mimeType" | "sizeBytes" | "checksum" | "durationMs" | "codec" | "sampleRate" | "validationStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["audioTrack"]>
 export type AudioTrackInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   story?: boolean | Prisma.StoryDefaultArgs<ExtArgs>
+  selectedByStories?: boolean | Prisma.AudioTrack$selectedByStoriesArgs<ExtArgs>
+  _count?: boolean | Prisma.AudioTrackCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AudioTrackIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   story?: boolean | Prisma.StoryDefaultArgs<ExtArgs>
@@ -842,10 +1024,12 @@ export type $AudioTrackPayload<ExtArgs extends runtime.Types.Extensions.Internal
   name: "AudioTrack"
   objects: {
     story: Prisma.$StoryPayload<ExtArgs>
+    selectedByStories: Prisma.$StoryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     storyId: string
+    importKey: string | null
     kind: $Enums.AudioTrackKind
     storageKey: string
     mimeType: string
@@ -1252,6 +1436,7 @@ readonly fields: AudioTrackFieldRefs;
 export interface Prisma__AudioTrackClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   story<T extends Prisma.StoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoryDefaultArgs<ExtArgs>>): Prisma.Prisma__StoryClient<runtime.Types.Result.GetResult<Prisma.$StoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  selectedByStories<T extends Prisma.AudioTrack$selectedByStoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AudioTrack$selectedByStoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1283,6 +1468,7 @@ export interface Prisma__AudioTrackClient<T, Null = never, ExtArgs extends runti
 export interface AudioTrackFieldRefs {
   readonly id: Prisma.FieldRef<"AudioTrack", 'String'>
   readonly storyId: Prisma.FieldRef<"AudioTrack", 'String'>
+  readonly importKey: Prisma.FieldRef<"AudioTrack", 'String'>
   readonly kind: Prisma.FieldRef<"AudioTrack", 'AudioTrackKind'>
   readonly storageKey: Prisma.FieldRef<"AudioTrack", 'String'>
   readonly mimeType: Prisma.FieldRef<"AudioTrack", 'String'>
@@ -1692,6 +1878,30 @@ export type AudioTrackDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many AudioTracks to delete.
    */
   limit?: number
+}
+
+/**
+ * AudioTrack.selectedByStories
+ */
+export type AudioTrack$selectedByStoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Story
+   */
+  select?: Prisma.StorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Story
+   */
+  omit?: Prisma.StoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StoryInclude<ExtArgs> | null
+  where?: Prisma.StoryWhereInput
+  orderBy?: Prisma.StoryOrderByWithRelationInput | Prisma.StoryOrderByWithRelationInput[]
+  cursor?: Prisma.StoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StoryScalarFieldEnum | Prisma.StoryScalarFieldEnum[]
 }
 
 /**

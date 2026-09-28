@@ -104,6 +104,8 @@ T17 -> T18
 
 ### T3: Add selected published track fields
 
+**Status:** Complete for schema and migration; public-query visibility is verified in T9 and T11.
+
 **What:** Migrate import keys, Story review metadata, selected final track, and publication timestamp.
 **Where:** `apps/backend/prisma`
 **Depends on:** T2

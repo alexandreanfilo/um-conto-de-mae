@@ -138,14 +138,14 @@ The foundation supports adult authentication and private storage, but families c
 | LISTEN-04 | Safe starter catalog | Catalog | In Tasks |
 | LISTEN-05 | Safe starter catalog | Catalog | In Tasks |
 | LISTEN-06 | Safe starter catalog | Catalog | Contract defined in T2; behavior pending |
-| LISTEN-07 | Safe starter catalog | Catalog | Contract defined in T2; behavior pending |
+| LISTEN-07 | Safe starter catalog | Catalog | Contract in T2, schema in T3; public query pending |
 | LISTEN-08 | Safe starter catalog | Catalog | In Tasks |
 | LISTEN-09 | Safe starter catalog | Catalog | Contract defined in T2; behavior pending |
 | LISTEN-10 | Safe starter catalog | Catalog | In Tasks |
-| LISTEN-11 | Public final-media streaming | Media | In Tasks |
+| LISTEN-11 | Public final-media streaming | Media | Selected-track schema in T3; endpoint pending |
 | LISTEN-12 | Public final-media streaming | Media | In Tasks |
 | LISTEN-13 | Public final-media streaming | Media | In Tasks |
-| LISTEN-14 | Public final-media streaming | Media | In Tasks |
+| LISTEN-14 | Public final-media streaming | Media | Selected-track schema in T3; access check pending |
 | LISTEN-15 | First listening experience | App | In Tasks |
 | LISTEN-16 | First listening experience | App | In Tasks |
 | LISTEN-17 | First listening experience | App | In Tasks |

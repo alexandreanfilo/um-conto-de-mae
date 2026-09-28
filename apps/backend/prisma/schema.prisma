@@ -53,6 +53,7 @@ model UserProfile {
   passwordHash String   @map("password_hash")
   role         UserRole
   stories      Story[]
+  reviewedStories Story[] @relation("StoryReviewer")
   createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
@@ -71,6 +72,13 @@ model Story {
   sourceUrl   String          @map("source_url")
   rightsNote  String          @map("rights_note")
   status      StoryStatus     @default(DRAFT)
+  importKey   String?         @unique @map("import_key")
+  publishedTrackId String?    @map("published_track_id") @db.Uuid
+  publishedTrack AudioTrack?  @relation("SelectedPublishedTrack", fields: [publishedTrackId], references: [id], onDelete: Restrict)
+  publishedAt DateTime?       @map("published_at") @db.Timestamptz(3)
+  reviewedById String?        @map("reviewed_by_id") @db.Uuid
+  reviewedBy UserProfile?     @relation("StoryReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+  reviewedAt DateTime?        @map("reviewed_at") @db.Timestamptz(3)
   categories  StoryCategory[]
   audioTracks AudioTrack[]
   createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
@@ -105,6 +113,8 @@ model AudioTrack {
   id               String                @id @default(uuid()) @db.Uuid
   storyId          String                @map("story_id") @db.Uuid
   story            Story                 @relation(fields: [storyId], references: [id], onDelete: Restrict)
+  selectedByStories Story[]              @relation("SelectedPublishedTrack")
+  importKey        String?               @unique @map("import_key")
   kind             AudioTrackKind
   storageKey       String                @unique @map("storage_key")
   mimeType         String                @map("mime_type")

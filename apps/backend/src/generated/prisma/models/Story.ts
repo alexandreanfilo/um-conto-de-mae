@@ -35,6 +35,11 @@ export type StoryMinAggregateOutputType = {
   sourceUrl: string | null
   rightsNote: string | null
   status: $Enums.StoryStatus | null
+  importKey: string | null
+  publishedTrackId: string | null
+  publishedAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +55,11 @@ export type StoryMaxAggregateOutputType = {
   sourceUrl: string | null
   rightsNote: string | null
   status: $Enums.StoryStatus | null
+  importKey: string | null
+  publishedTrackId: string | null
+  publishedAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -65,6 +75,11 @@ export type StoryCountAggregateOutputType = {
   sourceUrl: number
   rightsNote: number
   status: number
+  importKey: number
+  publishedTrackId: number
+  publishedAt: number
+  reviewedById: number
+  reviewedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -82,6 +97,11 @@ export type StoryMinAggregateInputType = {
   sourceUrl?: true
   rightsNote?: true
   status?: true
+  importKey?: true
+  publishedTrackId?: true
+  publishedAt?: true
+  reviewedById?: true
+  reviewedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -97,6 +117,11 @@ export type StoryMaxAggregateInputType = {
   sourceUrl?: true
   rightsNote?: true
   status?: true
+  importKey?: true
+  publishedTrackId?: true
+  publishedAt?: true
+  reviewedById?: true
+  reviewedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -112,6 +137,11 @@ export type StoryCountAggregateInputType = {
   sourceUrl?: true
   rightsNote?: true
   status?: true
+  importKey?: true
+  publishedTrackId?: true
+  publishedAt?: true
+  reviewedById?: true
+  reviewedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -200,6 +230,11 @@ export type StoryGroupByOutputType = {
   sourceUrl: string
   rightsNote: string
   status: $Enums.StoryStatus
+  importKey: string | null
+  publishedTrackId: string | null
+  publishedAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: StoryCountAggregateOutputType | null
@@ -236,9 +271,16 @@ export type StoryWhereInput = {
   sourceUrl?: Prisma.StringFilter<"Story"> | string
   rightsNote?: Prisma.StringFilter<"Story"> | string
   status?: Prisma.EnumStoryStatusFilter<"Story"> | $Enums.StoryStatus
+  importKey?: Prisma.StringNullableFilter<"Story"> | string | null
+  publishedTrackId?: Prisma.UuidNullableFilter<"Story"> | string | null
+  publishedAt?: Prisma.DateTimeNullableFilter<"Story"> | Date | string | null
+  reviewedById?: Prisma.UuidNullableFilter<"Story"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Story"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Story"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Story"> | Date | string
   owner?: Prisma.XOR<Prisma.UserProfileScalarRelationFilter, Prisma.UserProfileWhereInput>
+  publishedTrack?: Prisma.XOR<Prisma.AudioTrackNullableScalarRelationFilter, Prisma.AudioTrackWhereInput> | null
+  reviewedBy?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
   categories?: Prisma.StoryCategoryListRelationFilter
   audioTracks?: Prisma.AudioTrackListRelationFilter
 }
@@ -254,15 +296,23 @@ export type StoryOrderByWithRelationInput = {
   sourceUrl?: Prisma.SortOrder
   rightsNote?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  importKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  publishedTrackId?: Prisma.SortOrderInput | Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   owner?: Prisma.UserProfileOrderByWithRelationInput
+  publishedTrack?: Prisma.AudioTrackOrderByWithRelationInput
+  reviewedBy?: Prisma.UserProfileOrderByWithRelationInput
   categories?: Prisma.StoryCategoryOrderByRelationAggregateInput
   audioTracks?: Prisma.AudioTrackOrderByRelationAggregateInput
 }
 
 export type StoryWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  importKey?: string
   AND?: Prisma.StoryWhereInput | Prisma.StoryWhereInput[]
   OR?: Prisma.StoryWhereInput[]
   NOT?: Prisma.StoryWhereInput | Prisma.StoryWhereInput[]
@@ -275,12 +325,18 @@ export type StoryWhereUniqueInput = Prisma.AtLeast<{
   sourceUrl?: Prisma.StringFilter<"Story"> | string
   rightsNote?: Prisma.StringFilter<"Story"> | string
   status?: Prisma.EnumStoryStatusFilter<"Story"> | $Enums.StoryStatus
+  publishedTrackId?: Prisma.UuidNullableFilter<"Story"> | string | null
+  publishedAt?: Prisma.DateTimeNullableFilter<"Story"> | Date | string | null
+  reviewedById?: Prisma.UuidNullableFilter<"Story"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Story"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Story"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Story"> | Date | string
   owner?: Prisma.XOR<Prisma.UserProfileScalarRelationFilter, Prisma.UserProfileWhereInput>
+  publishedTrack?: Prisma.XOR<Prisma.AudioTrackNullableScalarRelationFilter, Prisma.AudioTrackWhereInput> | null
+  reviewedBy?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
   categories?: Prisma.StoryCategoryListRelationFilter
   audioTracks?: Prisma.AudioTrackListRelationFilter
-}, "id">
+}, "id" | "importKey">
 
 export type StoryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -293,6 +349,11 @@ export type StoryOrderByWithAggregationInput = {
   sourceUrl?: Prisma.SortOrder
   rightsNote?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  importKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  publishedTrackId?: Prisma.SortOrderInput | Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.StoryCountOrderByAggregateInput
@@ -314,6 +375,11 @@ export type StoryScalarWhereWithAggregatesInput = {
   sourceUrl?: Prisma.StringWithAggregatesFilter<"Story"> | string
   rightsNote?: Prisma.StringWithAggregatesFilter<"Story"> | string
   status?: Prisma.EnumStoryStatusWithAggregatesFilter<"Story"> | $Enums.StoryStatus
+  importKey?: Prisma.StringNullableWithAggregatesFilter<"Story"> | string | null
+  publishedTrackId?: Prisma.UuidNullableWithAggregatesFilter<"Story"> | string | null
+  publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Story"> | Date | string | null
+  reviewedById?: Prisma.UuidNullableWithAggregatesFilter<"Story"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Story"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Story"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Story"> | Date | string
 }
@@ -328,9 +394,14 @@ export type StoryCreateInput = {
   sourceUrl: string
   rightsNote: string
   status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserProfileCreateNestedOneWithoutStoriesInput
+  publishedTrack?: Prisma.AudioTrackCreateNestedOneWithoutSelectedByStoriesInput
+  reviewedBy?: Prisma.UserProfileCreateNestedOneWithoutReviewedStoriesInput
   categories?: Prisma.StoryCategoryCreateNestedManyWithoutStoryInput
   audioTracks?: Prisma.AudioTrackCreateNestedManyWithoutStoryInput
 }
@@ -346,6 +417,11 @@ export type StoryUncheckedCreateInput = {
   sourceUrl: string
   rightsNote: string
   status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedTrackId?: string | null
+  publishedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.StoryCategoryUncheckedCreateNestedManyWithoutStoryInput
@@ -362,9 +438,14 @@ export type StoryUpdateInput = {
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserProfileUpdateOneRequiredWithoutStoriesNestedInput
+  publishedTrack?: Prisma.AudioTrackUpdateOneWithoutSelectedByStoriesNestedInput
+  reviewedBy?: Prisma.UserProfileUpdateOneWithoutReviewedStoriesNestedInput
   categories?: Prisma.StoryCategoryUpdateManyWithoutStoryNestedInput
   audioTracks?: Prisma.AudioTrackUpdateManyWithoutStoryNestedInput
 }
@@ -380,6 +461,11 @@ export type StoryUncheckedUpdateInput = {
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedTrackId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.StoryCategoryUncheckedUpdateManyWithoutStoryNestedInput
@@ -397,6 +483,11 @@ export type StoryCreateManyInput = {
   sourceUrl: string
   rightsNote: string
   status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedTrackId?: string | null
+  publishedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -411,6 +502,9 @@ export type StoryUpdateManyMutationInput = {
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -426,6 +520,11 @@ export type StoryUncheckedUpdateManyInput = {
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedTrackId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -451,6 +550,11 @@ export type StoryCountOrderByAggregateInput = {
   sourceUrl?: Prisma.SortOrder
   rightsNote?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  importKey?: Prisma.SortOrder
+  publishedTrackId?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -466,6 +570,11 @@ export type StoryMaxOrderByAggregateInput = {
   sourceUrl?: Prisma.SortOrder
   rightsNote?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  importKey?: Prisma.SortOrder
+  publishedTrackId?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -481,6 +590,11 @@ export type StoryMinOrderByAggregateInput = {
   sourceUrl?: Prisma.SortOrder
   rightsNote?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  importKey?: Prisma.SortOrder
+  publishedTrackId?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -497,10 +611,24 @@ export type StoryCreateNestedManyWithoutOwnerInput = {
   connect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
 }
 
+export type StoryCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.StoryCreateWithoutReviewedByInput, Prisma.StoryUncheckedCreateWithoutReviewedByInput> | Prisma.StoryCreateWithoutReviewedByInput[] | Prisma.StoryUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.StoryCreateOrConnectWithoutReviewedByInput | Prisma.StoryCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.StoryCreateManyReviewedByInputEnvelope
+  connect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+}
+
 export type StoryUncheckedCreateNestedManyWithoutOwnerInput = {
   create?: Prisma.XOR<Prisma.StoryCreateWithoutOwnerInput, Prisma.StoryUncheckedCreateWithoutOwnerInput> | Prisma.StoryCreateWithoutOwnerInput[] | Prisma.StoryUncheckedCreateWithoutOwnerInput[]
   connectOrCreate?: Prisma.StoryCreateOrConnectWithoutOwnerInput | Prisma.StoryCreateOrConnectWithoutOwnerInput[]
   createMany?: Prisma.StoryCreateManyOwnerInputEnvelope
+  connect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+}
+
+export type StoryUncheckedCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.StoryCreateWithoutReviewedByInput, Prisma.StoryUncheckedCreateWithoutReviewedByInput> | Prisma.StoryCreateWithoutReviewedByInput[] | Prisma.StoryUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.StoryCreateOrConnectWithoutReviewedByInput | Prisma.StoryCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.StoryCreateManyReviewedByInputEnvelope
   connect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
 }
 
@@ -518,6 +646,20 @@ export type StoryUpdateManyWithoutOwnerNestedInput = {
   deleteMany?: Prisma.StoryScalarWhereInput | Prisma.StoryScalarWhereInput[]
 }
 
+export type StoryUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.StoryCreateWithoutReviewedByInput, Prisma.StoryUncheckedCreateWithoutReviewedByInput> | Prisma.StoryCreateWithoutReviewedByInput[] | Prisma.StoryUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.StoryCreateOrConnectWithoutReviewedByInput | Prisma.StoryCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.StoryUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.StoryUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.StoryCreateManyReviewedByInputEnvelope
+  set?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  disconnect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  delete?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  connect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  update?: Prisma.StoryUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.StoryUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.StoryUpdateManyWithWhereWithoutReviewedByInput | Prisma.StoryUpdateManyWithWhereWithoutReviewedByInput[]
+  deleteMany?: Prisma.StoryScalarWhereInput | Prisma.StoryScalarWhereInput[]
+}
+
 export type StoryUncheckedUpdateManyWithoutOwnerNestedInput = {
   create?: Prisma.XOR<Prisma.StoryCreateWithoutOwnerInput, Prisma.StoryUncheckedCreateWithoutOwnerInput> | Prisma.StoryCreateWithoutOwnerInput[] | Prisma.StoryUncheckedCreateWithoutOwnerInput[]
   connectOrCreate?: Prisma.StoryCreateOrConnectWithoutOwnerInput | Prisma.StoryCreateOrConnectWithoutOwnerInput[]
@@ -532,12 +674,30 @@ export type StoryUncheckedUpdateManyWithoutOwnerNestedInput = {
   deleteMany?: Prisma.StoryScalarWhereInput | Prisma.StoryScalarWhereInput[]
 }
 
+export type StoryUncheckedUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.StoryCreateWithoutReviewedByInput, Prisma.StoryUncheckedCreateWithoutReviewedByInput> | Prisma.StoryCreateWithoutReviewedByInput[] | Prisma.StoryUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.StoryCreateOrConnectWithoutReviewedByInput | Prisma.StoryCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.StoryUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.StoryUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.StoryCreateManyReviewedByInputEnvelope
+  set?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  disconnect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  delete?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  connect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  update?: Prisma.StoryUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.StoryUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.StoryUpdateManyWithWhereWithoutReviewedByInput | Prisma.StoryUpdateManyWithWhereWithoutReviewedByInput[]
+  deleteMany?: Prisma.StoryScalarWhereInput | Prisma.StoryScalarWhereInput[]
+}
+
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
 export type EnumStoryStatusFieldUpdateOperationsInput = {
   set?: $Enums.StoryStatus
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type StoryCreateNestedOneWithoutCategoriesInput = {
@@ -560,12 +720,54 @@ export type StoryCreateNestedOneWithoutAudioTracksInput = {
   connect?: Prisma.StoryWhereUniqueInput
 }
 
+export type StoryCreateNestedManyWithoutPublishedTrackInput = {
+  create?: Prisma.XOR<Prisma.StoryCreateWithoutPublishedTrackInput, Prisma.StoryUncheckedCreateWithoutPublishedTrackInput> | Prisma.StoryCreateWithoutPublishedTrackInput[] | Prisma.StoryUncheckedCreateWithoutPublishedTrackInput[]
+  connectOrCreate?: Prisma.StoryCreateOrConnectWithoutPublishedTrackInput | Prisma.StoryCreateOrConnectWithoutPublishedTrackInput[]
+  createMany?: Prisma.StoryCreateManyPublishedTrackInputEnvelope
+  connect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+}
+
+export type StoryUncheckedCreateNestedManyWithoutPublishedTrackInput = {
+  create?: Prisma.XOR<Prisma.StoryCreateWithoutPublishedTrackInput, Prisma.StoryUncheckedCreateWithoutPublishedTrackInput> | Prisma.StoryCreateWithoutPublishedTrackInput[] | Prisma.StoryUncheckedCreateWithoutPublishedTrackInput[]
+  connectOrCreate?: Prisma.StoryCreateOrConnectWithoutPublishedTrackInput | Prisma.StoryCreateOrConnectWithoutPublishedTrackInput[]
+  createMany?: Prisma.StoryCreateManyPublishedTrackInputEnvelope
+  connect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+}
+
 export type StoryUpdateOneRequiredWithoutAudioTracksNestedInput = {
   create?: Prisma.XOR<Prisma.StoryCreateWithoutAudioTracksInput, Prisma.StoryUncheckedCreateWithoutAudioTracksInput>
   connectOrCreate?: Prisma.StoryCreateOrConnectWithoutAudioTracksInput
   upsert?: Prisma.StoryUpsertWithoutAudioTracksInput
   connect?: Prisma.StoryWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.StoryUpdateToOneWithWhereWithoutAudioTracksInput, Prisma.StoryUpdateWithoutAudioTracksInput>, Prisma.StoryUncheckedUpdateWithoutAudioTracksInput>
+}
+
+export type StoryUpdateManyWithoutPublishedTrackNestedInput = {
+  create?: Prisma.XOR<Prisma.StoryCreateWithoutPublishedTrackInput, Prisma.StoryUncheckedCreateWithoutPublishedTrackInput> | Prisma.StoryCreateWithoutPublishedTrackInput[] | Prisma.StoryUncheckedCreateWithoutPublishedTrackInput[]
+  connectOrCreate?: Prisma.StoryCreateOrConnectWithoutPublishedTrackInput | Prisma.StoryCreateOrConnectWithoutPublishedTrackInput[]
+  upsert?: Prisma.StoryUpsertWithWhereUniqueWithoutPublishedTrackInput | Prisma.StoryUpsertWithWhereUniqueWithoutPublishedTrackInput[]
+  createMany?: Prisma.StoryCreateManyPublishedTrackInputEnvelope
+  set?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  disconnect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  delete?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  connect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  update?: Prisma.StoryUpdateWithWhereUniqueWithoutPublishedTrackInput | Prisma.StoryUpdateWithWhereUniqueWithoutPublishedTrackInput[]
+  updateMany?: Prisma.StoryUpdateManyWithWhereWithoutPublishedTrackInput | Prisma.StoryUpdateManyWithWhereWithoutPublishedTrackInput[]
+  deleteMany?: Prisma.StoryScalarWhereInput | Prisma.StoryScalarWhereInput[]
+}
+
+export type StoryUncheckedUpdateManyWithoutPublishedTrackNestedInput = {
+  create?: Prisma.XOR<Prisma.StoryCreateWithoutPublishedTrackInput, Prisma.StoryUncheckedCreateWithoutPublishedTrackInput> | Prisma.StoryCreateWithoutPublishedTrackInput[] | Prisma.StoryUncheckedCreateWithoutPublishedTrackInput[]
+  connectOrCreate?: Prisma.StoryCreateOrConnectWithoutPublishedTrackInput | Prisma.StoryCreateOrConnectWithoutPublishedTrackInput[]
+  upsert?: Prisma.StoryUpsertWithWhereUniqueWithoutPublishedTrackInput | Prisma.StoryUpsertWithWhereUniqueWithoutPublishedTrackInput[]
+  createMany?: Prisma.StoryCreateManyPublishedTrackInputEnvelope
+  set?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  disconnect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  delete?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  connect?: Prisma.StoryWhereUniqueInput | Prisma.StoryWhereUniqueInput[]
+  update?: Prisma.StoryUpdateWithWhereUniqueWithoutPublishedTrackInput | Prisma.StoryUpdateWithWhereUniqueWithoutPublishedTrackInput[]
+  updateMany?: Prisma.StoryUpdateManyWithWhereWithoutPublishedTrackInput | Prisma.StoryUpdateManyWithWhereWithoutPublishedTrackInput[]
+  deleteMany?: Prisma.StoryScalarWhereInput | Prisma.StoryScalarWhereInput[]
 }
 
 export type StoryCreateWithoutOwnerInput = {
@@ -578,8 +780,13 @@ export type StoryCreateWithoutOwnerInput = {
   sourceUrl: string
   rightsNote: string
   status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  publishedTrack?: Prisma.AudioTrackCreateNestedOneWithoutSelectedByStoriesInput
+  reviewedBy?: Prisma.UserProfileCreateNestedOneWithoutReviewedStoriesInput
   categories?: Prisma.StoryCategoryCreateNestedManyWithoutStoryInput
   audioTracks?: Prisma.AudioTrackCreateNestedManyWithoutStoryInput
 }
@@ -594,6 +801,11 @@ export type StoryUncheckedCreateWithoutOwnerInput = {
   sourceUrl: string
   rightsNote: string
   status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedTrackId?: string | null
+  publishedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.StoryCategoryUncheckedCreateNestedManyWithoutStoryInput
@@ -607,6 +819,58 @@ export type StoryCreateOrConnectWithoutOwnerInput = {
 
 export type StoryCreateManyOwnerInputEnvelope = {
   data: Prisma.StoryCreateManyOwnerInput | Prisma.StoryCreateManyOwnerInput[]
+  skipDuplicates?: boolean
+}
+
+export type StoryCreateWithoutReviewedByInput = {
+  id?: string
+  title: string
+  synopsis: string
+  author: string
+  language: string
+  textContent?: string | null
+  sourceUrl: string
+  rightsNote: string
+  status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserProfileCreateNestedOneWithoutStoriesInput
+  publishedTrack?: Prisma.AudioTrackCreateNestedOneWithoutSelectedByStoriesInput
+  categories?: Prisma.StoryCategoryCreateNestedManyWithoutStoryInput
+  audioTracks?: Prisma.AudioTrackCreateNestedManyWithoutStoryInput
+}
+
+export type StoryUncheckedCreateWithoutReviewedByInput = {
+  id?: string
+  ownerId: string
+  title: string
+  synopsis: string
+  author: string
+  language: string
+  textContent?: string | null
+  sourceUrl: string
+  rightsNote: string
+  status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedTrackId?: string | null
+  publishedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categories?: Prisma.StoryCategoryUncheckedCreateNestedManyWithoutStoryInput
+  audioTracks?: Prisma.AudioTrackUncheckedCreateNestedManyWithoutStoryInput
+}
+
+export type StoryCreateOrConnectWithoutReviewedByInput = {
+  where: Prisma.StoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.StoryCreateWithoutReviewedByInput, Prisma.StoryUncheckedCreateWithoutReviewedByInput>
+}
+
+export type StoryCreateManyReviewedByInputEnvelope = {
+  data: Prisma.StoryCreateManyReviewedByInput | Prisma.StoryCreateManyReviewedByInput[]
   skipDuplicates?: boolean
 }
 
@@ -640,8 +904,29 @@ export type StoryScalarWhereInput = {
   sourceUrl?: Prisma.StringFilter<"Story"> | string
   rightsNote?: Prisma.StringFilter<"Story"> | string
   status?: Prisma.EnumStoryStatusFilter<"Story"> | $Enums.StoryStatus
+  importKey?: Prisma.StringNullableFilter<"Story"> | string | null
+  publishedTrackId?: Prisma.UuidNullableFilter<"Story"> | string | null
+  publishedAt?: Prisma.DateTimeNullableFilter<"Story"> | Date | string | null
+  reviewedById?: Prisma.UuidNullableFilter<"Story"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"Story"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Story"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Story"> | Date | string
+}
+
+export type StoryUpsertWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.StoryWhereUniqueInput
+  update: Prisma.XOR<Prisma.StoryUpdateWithoutReviewedByInput, Prisma.StoryUncheckedUpdateWithoutReviewedByInput>
+  create: Prisma.XOR<Prisma.StoryCreateWithoutReviewedByInput, Prisma.StoryUncheckedCreateWithoutReviewedByInput>
+}
+
+export type StoryUpdateWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.StoryWhereUniqueInput
+  data: Prisma.XOR<Prisma.StoryUpdateWithoutReviewedByInput, Prisma.StoryUncheckedUpdateWithoutReviewedByInput>
+}
+
+export type StoryUpdateManyWithWhereWithoutReviewedByInput = {
+  where: Prisma.StoryScalarWhereInput
+  data: Prisma.XOR<Prisma.StoryUpdateManyMutationInput, Prisma.StoryUncheckedUpdateManyWithoutReviewedByInput>
 }
 
 export type StoryCreateWithoutCategoriesInput = {
@@ -654,9 +939,14 @@ export type StoryCreateWithoutCategoriesInput = {
   sourceUrl: string
   rightsNote: string
   status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserProfileCreateNestedOneWithoutStoriesInput
+  publishedTrack?: Prisma.AudioTrackCreateNestedOneWithoutSelectedByStoriesInput
+  reviewedBy?: Prisma.UserProfileCreateNestedOneWithoutReviewedStoriesInput
   audioTracks?: Prisma.AudioTrackCreateNestedManyWithoutStoryInput
 }
 
@@ -671,6 +961,11 @@ export type StoryUncheckedCreateWithoutCategoriesInput = {
   sourceUrl: string
   rightsNote: string
   status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedTrackId?: string | null
+  publishedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   audioTracks?: Prisma.AudioTrackUncheckedCreateNestedManyWithoutStoryInput
@@ -702,9 +997,14 @@ export type StoryUpdateWithoutCategoriesInput = {
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserProfileUpdateOneRequiredWithoutStoriesNestedInput
+  publishedTrack?: Prisma.AudioTrackUpdateOneWithoutSelectedByStoriesNestedInput
+  reviewedBy?: Prisma.UserProfileUpdateOneWithoutReviewedStoriesNestedInput
   audioTracks?: Prisma.AudioTrackUpdateManyWithoutStoryNestedInput
 }
 
@@ -719,6 +1019,11 @@ export type StoryUncheckedUpdateWithoutCategoriesInput = {
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedTrackId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   audioTracks?: Prisma.AudioTrackUncheckedUpdateManyWithoutStoryNestedInput
@@ -734,9 +1039,14 @@ export type StoryCreateWithoutAudioTracksInput = {
   sourceUrl: string
   rightsNote: string
   status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserProfileCreateNestedOneWithoutStoriesInput
+  publishedTrack?: Prisma.AudioTrackCreateNestedOneWithoutSelectedByStoriesInput
+  reviewedBy?: Prisma.UserProfileCreateNestedOneWithoutReviewedStoriesInput
   categories?: Prisma.StoryCategoryCreateNestedManyWithoutStoryInput
 }
 
@@ -751,6 +1061,11 @@ export type StoryUncheckedCreateWithoutAudioTracksInput = {
   sourceUrl: string
   rightsNote: string
   status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedTrackId?: string | null
+  publishedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.StoryCategoryUncheckedCreateNestedManyWithoutStoryInput
@@ -759,6 +1074,58 @@ export type StoryUncheckedCreateWithoutAudioTracksInput = {
 export type StoryCreateOrConnectWithoutAudioTracksInput = {
   where: Prisma.StoryWhereUniqueInput
   create: Prisma.XOR<Prisma.StoryCreateWithoutAudioTracksInput, Prisma.StoryUncheckedCreateWithoutAudioTracksInput>
+}
+
+export type StoryCreateWithoutPublishedTrackInput = {
+  id?: string
+  title: string
+  synopsis: string
+  author: string
+  language: string
+  textContent?: string | null
+  sourceUrl: string
+  rightsNote: string
+  status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserProfileCreateNestedOneWithoutStoriesInput
+  reviewedBy?: Prisma.UserProfileCreateNestedOneWithoutReviewedStoriesInput
+  categories?: Prisma.StoryCategoryCreateNestedManyWithoutStoryInput
+  audioTracks?: Prisma.AudioTrackCreateNestedManyWithoutStoryInput
+}
+
+export type StoryUncheckedCreateWithoutPublishedTrackInput = {
+  id?: string
+  ownerId: string
+  title: string
+  synopsis: string
+  author: string
+  language: string
+  textContent?: string | null
+  sourceUrl: string
+  rightsNote: string
+  status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categories?: Prisma.StoryCategoryUncheckedCreateNestedManyWithoutStoryInput
+  audioTracks?: Prisma.AudioTrackUncheckedCreateNestedManyWithoutStoryInput
+}
+
+export type StoryCreateOrConnectWithoutPublishedTrackInput = {
+  where: Prisma.StoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.StoryCreateWithoutPublishedTrackInput, Prisma.StoryUncheckedCreateWithoutPublishedTrackInput>
+}
+
+export type StoryCreateManyPublishedTrackInputEnvelope = {
+  data: Prisma.StoryCreateManyPublishedTrackInput | Prisma.StoryCreateManyPublishedTrackInput[]
+  skipDuplicates?: boolean
 }
 
 export type StoryUpsertWithoutAudioTracksInput = {
@@ -782,9 +1149,14 @@ export type StoryUpdateWithoutAudioTracksInput = {
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserProfileUpdateOneRequiredWithoutStoriesNestedInput
+  publishedTrack?: Prisma.AudioTrackUpdateOneWithoutSelectedByStoriesNestedInput
+  reviewedBy?: Prisma.UserProfileUpdateOneWithoutReviewedStoriesNestedInput
   categories?: Prisma.StoryCategoryUpdateManyWithoutStoryNestedInput
 }
 
@@ -799,9 +1171,30 @@ export type StoryUncheckedUpdateWithoutAudioTracksInput = {
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedTrackId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.StoryCategoryUncheckedUpdateManyWithoutStoryNestedInput
+}
+
+export type StoryUpsertWithWhereUniqueWithoutPublishedTrackInput = {
+  where: Prisma.StoryWhereUniqueInput
+  update: Prisma.XOR<Prisma.StoryUpdateWithoutPublishedTrackInput, Prisma.StoryUncheckedUpdateWithoutPublishedTrackInput>
+  create: Prisma.XOR<Prisma.StoryCreateWithoutPublishedTrackInput, Prisma.StoryUncheckedCreateWithoutPublishedTrackInput>
+}
+
+export type StoryUpdateWithWhereUniqueWithoutPublishedTrackInput = {
+  where: Prisma.StoryWhereUniqueInput
+  data: Prisma.XOR<Prisma.StoryUpdateWithoutPublishedTrackInput, Prisma.StoryUncheckedUpdateWithoutPublishedTrackInput>
+}
+
+export type StoryUpdateManyWithWhereWithoutPublishedTrackInput = {
+  where: Prisma.StoryScalarWhereInput
+  data: Prisma.XOR<Prisma.StoryUpdateManyMutationInput, Prisma.StoryUncheckedUpdateManyWithoutPublishedTrackInput>
 }
 
 export type StoryCreateManyOwnerInput = {
@@ -814,6 +1207,30 @@ export type StoryCreateManyOwnerInput = {
   sourceUrl: string
   rightsNote: string
   status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedTrackId?: string | null
+  publishedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type StoryCreateManyReviewedByInput = {
+  id?: string
+  ownerId: string
+  title: string
+  synopsis: string
+  author: string
+  language: string
+  textContent?: string | null
+  sourceUrl: string
+  rightsNote: string
+  status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedTrackId?: string | null
+  publishedAt?: Date | string | null
+  reviewedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -828,8 +1245,13 @@ export type StoryUpdateWithoutOwnerInput = {
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedTrack?: Prisma.AudioTrackUpdateOneWithoutSelectedByStoriesNestedInput
+  reviewedBy?: Prisma.UserProfileUpdateOneWithoutReviewedStoriesNestedInput
   categories?: Prisma.StoryCategoryUpdateManyWithoutStoryNestedInput
   audioTracks?: Prisma.AudioTrackUpdateManyWithoutStoryNestedInput
 }
@@ -844,6 +1266,11 @@ export type StoryUncheckedUpdateWithoutOwnerInput = {
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedTrackId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.StoryCategoryUncheckedUpdateManyWithoutStoryNestedInput
@@ -860,6 +1287,152 @@ export type StoryUncheckedUpdateManyWithoutOwnerInput = {
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
   rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedTrackId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type StoryUpdateWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  synopsis?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  textContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserProfileUpdateOneRequiredWithoutStoriesNestedInput
+  publishedTrack?: Prisma.AudioTrackUpdateOneWithoutSelectedByStoriesNestedInput
+  categories?: Prisma.StoryCategoryUpdateManyWithoutStoryNestedInput
+  audioTracks?: Prisma.AudioTrackUpdateManyWithoutStoryNestedInput
+}
+
+export type StoryUncheckedUpdateWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  synopsis?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  textContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedTrackId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categories?: Prisma.StoryCategoryUncheckedUpdateManyWithoutStoryNestedInput
+  audioTracks?: Prisma.AudioTrackUncheckedUpdateManyWithoutStoryNestedInput
+}
+
+export type StoryUncheckedUpdateManyWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  synopsis?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  textContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedTrackId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type StoryCreateManyPublishedTrackInput = {
+  id?: string
+  ownerId: string
+  title: string
+  synopsis: string
+  author: string
+  language: string
+  textContent?: string | null
+  sourceUrl: string
+  rightsNote: string
+  status?: $Enums.StoryStatus
+  importKey?: string | null
+  publishedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type StoryUpdateWithoutPublishedTrackInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  synopsis?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  textContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserProfileUpdateOneRequiredWithoutStoriesNestedInput
+  reviewedBy?: Prisma.UserProfileUpdateOneWithoutReviewedStoriesNestedInput
+  categories?: Prisma.StoryCategoryUpdateManyWithoutStoryNestedInput
+  audioTracks?: Prisma.AudioTrackUpdateManyWithoutStoryNestedInput
+}
+
+export type StoryUncheckedUpdateWithoutPublishedTrackInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  synopsis?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  textContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categories?: Prisma.StoryCategoryUncheckedUpdateManyWithoutStoryNestedInput
+  audioTracks?: Prisma.AudioTrackUncheckedUpdateManyWithoutStoryNestedInput
+}
+
+export type StoryUncheckedUpdateManyWithoutPublishedTrackInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  synopsis?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  textContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  rightsNote?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStoryStatusFieldUpdateOperationsInput | $Enums.StoryStatus
+  importKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -915,9 +1488,16 @@ export type StorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   sourceUrl?: boolean
   rightsNote?: boolean
   status?: boolean
+  importKey?: boolean
+  publishedTrackId?: boolean
+  publishedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserProfileDefaultArgs<ExtArgs>
+  publishedTrack?: boolean | Prisma.Story$publishedTrackArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Story$reviewedByArgs<ExtArgs>
   categories?: boolean | Prisma.Story$categoriesArgs<ExtArgs>
   audioTracks?: boolean | Prisma.Story$audioTracksArgs<ExtArgs>
   _count?: boolean | Prisma.StoryCountOutputTypeDefaultArgs<ExtArgs>
@@ -934,9 +1514,16 @@ export type StorySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   sourceUrl?: boolean
   rightsNote?: boolean
   status?: boolean
+  importKey?: boolean
+  publishedTrackId?: boolean
+  publishedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserProfileDefaultArgs<ExtArgs>
+  publishedTrack?: boolean | Prisma.Story$publishedTrackArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Story$reviewedByArgs<ExtArgs>
 }, ExtArgs["result"]["story"]>
 
 export type StorySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -950,9 +1537,16 @@ export type StorySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   sourceUrl?: boolean
   rightsNote?: boolean
   status?: boolean
+  importKey?: boolean
+  publishedTrackId?: boolean
+  publishedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserProfileDefaultArgs<ExtArgs>
+  publishedTrack?: boolean | Prisma.Story$publishedTrackArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Story$reviewedByArgs<ExtArgs>
 }, ExtArgs["result"]["story"]>
 
 export type StorySelectScalar = {
@@ -966,28 +1560,41 @@ export type StorySelectScalar = {
   sourceUrl?: boolean
   rightsNote?: boolean
   status?: boolean
+  importKey?: boolean
+  publishedTrackId?: boolean
+  publishedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type StoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "title" | "synopsis" | "author" | "language" | "textContent" | "sourceUrl" | "rightsNote" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["story"]>
+export type StoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "title" | "synopsis" | "author" | "language" | "textContent" | "sourceUrl" | "rightsNote" | "status" | "importKey" | "publishedTrackId" | "publishedAt" | "reviewedById" | "reviewedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["story"]>
 export type StoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserProfileDefaultArgs<ExtArgs>
+  publishedTrack?: boolean | Prisma.Story$publishedTrackArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Story$reviewedByArgs<ExtArgs>
   categories?: boolean | Prisma.Story$categoriesArgs<ExtArgs>
   audioTracks?: boolean | Prisma.Story$audioTracksArgs<ExtArgs>
   _count?: boolean | Prisma.StoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserProfileDefaultArgs<ExtArgs>
+  publishedTrack?: boolean | Prisma.Story$publishedTrackArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Story$reviewedByArgs<ExtArgs>
 }
 export type StoryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserProfileDefaultArgs<ExtArgs>
+  publishedTrack?: boolean | Prisma.Story$publishedTrackArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.Story$reviewedByArgs<ExtArgs>
 }
 
 export type $StoryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Story"
   objects: {
     owner: Prisma.$UserProfilePayload<ExtArgs>
+    publishedTrack: Prisma.$AudioTrackPayload<ExtArgs> | null
+    reviewedBy: Prisma.$UserProfilePayload<ExtArgs> | null
     categories: Prisma.$StoryCategoryPayload<ExtArgs>[]
     audioTracks: Prisma.$AudioTrackPayload<ExtArgs>[]
   }
@@ -1002,6 +1609,11 @@ export type $StoryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     sourceUrl: string
     rightsNote: string
     status: $Enums.StoryStatus
+    importKey: string | null
+    publishedTrackId: string | null
+    publishedAt: Date | null
+    reviewedById: string | null
+    reviewedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["story"]>
@@ -1399,6 +2011,8 @@ readonly fields: StoryFieldRefs;
 export interface Prisma__StoryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   owner<T extends Prisma.UserProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__UserProfileClient<runtime.Types.Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  publishedTrack<T extends Prisma.Story$publishedTrackArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Story$publishedTrackArgs<ExtArgs>>): Prisma.Prisma__AudioTrackClient<runtime.Types.Result.GetResult<Prisma.$AudioTrackPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reviewedBy<T extends Prisma.Story$reviewedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Story$reviewedByArgs<ExtArgs>>): Prisma.Prisma__UserProfileClient<runtime.Types.Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   categories<T extends Prisma.Story$categoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Story$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoryCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   audioTracks<T extends Prisma.Story$audioTracksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Story$audioTracksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AudioTrackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1440,6 +2054,11 @@ export interface StoryFieldRefs {
   readonly sourceUrl: Prisma.FieldRef<"Story", 'String'>
   readonly rightsNote: Prisma.FieldRef<"Story", 'String'>
   readonly status: Prisma.FieldRef<"Story", 'StoryStatus'>
+  readonly importKey: Prisma.FieldRef<"Story", 'String'>
+  readonly publishedTrackId: Prisma.FieldRef<"Story", 'String'>
+  readonly publishedAt: Prisma.FieldRef<"Story", 'DateTime'>
+  readonly reviewedById: Prisma.FieldRef<"Story", 'String'>
+  readonly reviewedAt: Prisma.FieldRef<"Story", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Story", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Story", 'DateTime'>
 }
@@ -1840,6 +2459,44 @@ export type StoryDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Stories to delete.
    */
   limit?: number
+}
+
+/**
+ * Story.publishedTrack
+ */
+export type Story$publishedTrackArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AudioTrack
+   */
+  select?: Prisma.AudioTrackSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AudioTrack
+   */
+  omit?: Prisma.AudioTrackOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AudioTrackInclude<ExtArgs> | null
+  where?: Prisma.AudioTrackWhereInput
+}
+
+/**
+ * Story.reviewedBy
+ */
+export type Story$reviewedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserProfile
+   */
+  select?: Prisma.UserProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserProfile
+   */
+  omit?: Prisma.UserProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserProfileInclude<ExtArgs> | null
+  where?: Prisma.UserProfileWhereInput
 }
 
 /**

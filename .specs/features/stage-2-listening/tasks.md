@@ -216,6 +216,8 @@ T17 -> T18
 
 ### T11: Stream selected public final audio
 
+**Status:** Complete for public GET/HEAD and single-range streaming with private-track denial.
+
 **What:** Add Audio-owned GET/HEAD content service, bounded AudioStorage reads, and single-range HTTP controller.
 **Where:** `apps/backend/src/audio/streaming`
 **Depends on:** T10

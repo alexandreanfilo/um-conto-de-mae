@@ -19,7 +19,7 @@ interface FileMetadata {
 }
 
 export interface NodeStorageOperations {
-  createReadStream(path: string): Readable;
+  createReadStream(path: string, options?: { start: number; end: number }): Readable;
   createWriteStream(path: string, options: { flags: string }): Writable;
   lstat(path: string): Promise<FileMetadata>;
   mkdir(path: string, options: { recursive: true }): Promise<unknown>;
@@ -80,11 +80,12 @@ export class NodeStorageFileSystem implements StorageFileSystem {
     await this.operations.rm(this.resolveKey(key), { force: true });
   }
 
-  public async createReadStream(key: string): Promise<Readable> {
+  public async createReadStream(key: string, range?: { start: number; end: number }): Promise<Readable> {
     const path = this.resolveKey(key);
     await this.assertRootIsSafe();
     await this.assertExistingSafePath(path);
-    return this.operations.createReadStream(path);
+    return range === undefined ? this.operations.createReadStream(path) :
+      this.operations.createReadStream(path, range);
   }
 
   public async stat(key: string): Promise<AudioObjectStat> {

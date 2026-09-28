@@ -30,8 +30,8 @@ export class LocalAudioStorage implements AudioStorage {
     }
   }
 
-  public read(key: string): Promise<Readable> {
-    return this.fileSystem.createReadStream(key);
+  public read(key: string, range?: { start: number; end: number }): Promise<Readable> {
+    return this.fileSystem.createReadStream(key, range);
   }
 
   public stat(key: string): Promise<AudioObjectStat> {

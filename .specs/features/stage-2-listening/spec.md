@@ -142,10 +142,10 @@ The foundation supports adult authentication and private storage, but families c
 | LISTEN-08 | Safe starter catalog | Catalog | Page, pageSize, and dimension validation with HTTP 400 in T9 |
 | LISTEN-09 | Safe starter catalog | Catalog | Contract in T2; credits, categories, duration, and selected media detail in T10 |
 | LISTEN-10 | Safe starter catalog | Catalog | Uniform 404 for drafts, archives, invalid selected media, and unknown IDs in T10 |
-| LISTEN-11 | Public final-media streaming | Media | Selected-track schema in T3; endpoint pending |
-| LISTEN-12 | Public final-media streaming | Media | In Tasks |
-| LISTEN-13 | Public final-media streaming | Media | In Tasks |
-| LISTEN-14 | Public final-media streaming | Media | Selected-track schema in T3; Audio import failures private in T5; access check pending |
+| LISTEN-11 | Public final-media streaming | Media | Selected-track schema in T3; exact full GET/HEAD headers and bytes in T11 |
+| LISTEN-12 | Public final-media streaming | Media | Bounded single-range 206 responses and byte-exact storage reads in T11 |
+| LISTEN-13 | Public final-media streaming | Media | Unsatisfiable and multipart 416 with total-size header in T11 |
+| LISTEN-14 | Public final-media streaming | Media | Audio import failures private in T5; selected-public FINAL gate, missing-byte and private denials in T11 |
 | LISTEN-15 | First listening experience | App | In Tasks |
 | LISTEN-16 | First listening experience | App | In Tasks |
 | LISTEN-17 | First listening experience | App | In Tasks |

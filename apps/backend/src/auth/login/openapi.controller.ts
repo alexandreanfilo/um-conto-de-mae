@@ -34,6 +34,15 @@ export class OpenApiController {
               '404': { description: 'Story not found' }, '500': { description: 'Internal error' } },
           },
         },
+        '/api/v1/audio/{id}/content': {
+          get: { parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } },
+            { name: 'Range', in: 'header', schema: { type: 'string' } }],
+            responses: { '200': { description: 'Full final audio' }, '206': { description: 'Single byte range' },
+              '404': { description: 'Audio not found' }, '416': { description: 'Unsatisfiable range' } } },
+          head: { responses: { '200': { description: 'Full final audio metadata' },
+            '206': { description: 'Single byte range metadata' }, '404': { description: 'Audio not found' },
+            '416': { description: 'Unsatisfiable range' } } },
+        },
         '/api/v1/auth/login': {
           post: {
             responses: {

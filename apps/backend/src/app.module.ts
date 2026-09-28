@@ -2,6 +2,7 @@ import { DynamicModule, Module } from '@nestjs/common';
 
 import { AuthModule } from './auth/auth.module';
 import { AudioReadModule } from './audio/readiness/audio-read.module';
+import { AudioStreamingModule } from './audio/streaming/audio-streaming.module';
 import { OpenApiController } from './auth/login/openapi.controller';
 import { CatalogModule } from './catalog/catalog.module';
 import { AppConfig } from './config/app-config';
@@ -23,6 +24,7 @@ export class AppModule {
         AuthModule.forRoot(database, config.jwtSecret),
         audioRead,
         CatalogModule.forRoot(database, audioRead),
+        AudioStreamingModule.forRoot(database, audioRead, storage),
         HealthModule.forRoot(database, storage),
       ],
       controllers: [OpenApiController],

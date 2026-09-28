@@ -3,7 +3,7 @@ import { Readable, Writable } from 'node:stream';
 import { AudioObjectStat } from './audio-storage';
 
 export interface StorageFileSystem {
-  createReadStream(key: string): Promise<Readable>;
+  createReadStream(key: string, range?: { start: number; end: number }): Promise<Readable>;
   createWriteStream(key: string): Promise<Writable>;
   delete(key: string): Promise<void>;
   prepareWrite(finalKey: string, temporaryKey: string): Promise<void>;

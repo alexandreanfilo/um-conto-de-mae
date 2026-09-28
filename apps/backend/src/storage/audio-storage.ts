@@ -6,7 +6,7 @@ export interface AudioObjectStat {
 
 export interface AudioStorage {
   delete(key: string): Promise<void>;
-  read(key: string): Promise<Readable>;
+  read(key: string, range?: { start: number; end: number }): Promise<Readable>;
   stat(key: string): Promise<AudioObjectStat>;
   write(source: Readable): Promise<string>;
 }

@@ -39,6 +39,11 @@ describe('local audio storage', () => {
     });
   });
 
+  it('reads an exact bounded inclusive byte range without returning the rest of the file', async () => {
+    const key = await storage.write(Readable.from(Buffer.from([0, 1, 2, 3, 4, 5])));
+    expect(await streamToBuffer(await storage.read(key, { start: 2, end: 4 }))).toEqual(Buffer.from([2, 3, 4]));
+  });
+
   it.each(['/outside.mp3', '../outside.mp3', 'objects/../../outside.mp3'])(
     'rejects the unsafe key %s without changing an outside file',
     async (key) => {

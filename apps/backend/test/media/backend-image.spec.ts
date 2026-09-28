@@ -42,6 +42,11 @@ describe('backend container image', () => {
     ).toContain('ffprobe version');
   });
 
+  it('contains the private starter manifest and synthetic development assets', () => {
+    expect(docker(['run', '--rm', '--entrypoint', 'sh', imageName, '-c',
+      'test -s /app/assets/catalog/manifest.json && test -s /app/assets/catalog/synthetic-tone.wav && test -s /app/assets/catalog/synthetic-art.svg && printf present'])).toBe('present');
+  });
+
   it('can write the private audio volume as its runtime user', () => {
     expect(
       docker([

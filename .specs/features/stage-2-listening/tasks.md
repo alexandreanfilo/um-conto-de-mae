@@ -160,6 +160,8 @@ T17 -> T18
 
 ### T7: Orchestrate repeatable starter import
 
+**Status:** Complete for local import and isolated development preview; rights-cleared public collection acceptance remains pending.
+
 **What:** Add the local command that validates the manifest and ADMIN identity, then calls Catalog draft, Audio import, and Catalog publication capabilities in order.
 **Where:** `apps/backend/src/import`
 **Depends on:** T6

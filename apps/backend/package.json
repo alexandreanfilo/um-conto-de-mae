@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "account:provision": "pnpm build && node dist/auth/provisioning/provision-account.js",
+    "catalog:import": "pnpm build && node dist/import/import-starter.js",
     "build": "tsc -p tsconfig.build.json",
     "db:migrate": "prisma migrate deploy --config prisma.config.ts",
     "db:seed": "pnpm build && node dist/catalog/seeding/seed.js",

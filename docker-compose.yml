@@ -42,6 +42,7 @@ services:
       dockerfile: apps/backend/Dockerfile
       target: runtime
     environment:
+      NODE_ENV: ${NODE_ENV:-production}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8081}
       DATABASE_URL: postgresql://story_app:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/story
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}

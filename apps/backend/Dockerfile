@@ -23,6 +23,7 @@ RUN apt-get update \
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build --chown=story:story /app /app
+COPY --from=build --chown=story:story /workspace/apps/backend/assets/catalog /app/assets/catalog
 
 USER story
 VOLUME ["/data/audio"]

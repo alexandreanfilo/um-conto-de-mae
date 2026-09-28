@@ -146,10 +146,10 @@ The foundation supports adult authentication and private storage, but families c
 | LISTEN-12 | Public final-media streaming | Media | Bounded single-range 206 responses and byte-exact storage reads in T11 |
 | LISTEN-13 | Public final-media streaming | Media | Unsatisfiable and multipart 416 with total-size header in T11 |
 | LISTEN-14 | Public final-media streaming | Media | Audio import failures private in T5; selected-public FINAL gate, missing-byte and private denials in T11 |
-| LISTEN-15 | First listening experience | App | In Tasks |
-| LISTEN-16 | First listening experience | App | In Tasks |
-| LISTEN-17 | First listening experience | App | In Tasks |
-| LISTEN-18 | First listening experience | App | In Tasks |
+| LISTEN-15 | First listening experience | App | Typed login boundary in T12; login screen and storage pending T13 |
+| LISTEN-16 | First listening experience | App | Real category-request failure and retry in T12; login and catalog errors pending T13–T14 |
+| LISTEN-17 | First listening experience | App | Category load and retry in T12; story list and filters pending T14 |
+| LISTEN-18 | First listening experience | App | Typed story-detail boundary in T12; detail screen pending T15 |
 | LISTEN-19 | First listening experience | App | In Tasks |
 | LISTEN-20 | First listening experience | App | In Tasks |
 | LISTEN-21 | First listening experience | App | In Tasks |

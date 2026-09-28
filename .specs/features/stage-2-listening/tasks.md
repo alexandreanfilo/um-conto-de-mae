@@ -230,8 +230,10 @@ T17 -> T18
 
 ### T12: Add typed mobile API client
 
+**Status:** Complete. The Expo web entry exercised the typed category request, real API failure, and retry through Playwright MCP.
+
 **What:** Add one configured HTTP boundary for login, categories, stories, and media URL construction.
-**Where:** `apps/mobile/src/services/api`
+**Where:** `apps/mobile/src/services/api`, `apps/mobile/src/App.tsx`, `apps/mobile/src/locales/pt-BR.ts`, `apps/mobile/package.json`, `pnpm-lock.yaml`, `docs/validation/stage-2-frontend.md`
 **Depends on:** T11
 **Requirement:** LISTEN-15, LISTEN-16, LISTEN-17, LISTEN-18
 **Tools:** Playwright MCP and running API; Skill: `tlc-spec-driven`.

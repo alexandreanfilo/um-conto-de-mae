@@ -1,6 +1,6 @@
 # Stage 2 Web Catalog and Listening Specification
 
-**Status:** Web implementation T1–T17 is committed; integrated web acceptance remains pending. Native device proof and real-content user testing have separate gates.
+**Status:** Web implementation and T19 integrated acceptance evidence are committed. T20 closes the first Verifier's LISTEN-20 gap; independent re-verification remains pending. Native device proof and real-content user testing have separate gates.
 **Scope source:** [ROADMAP.md](../../../ROADMAP.md), stage 2 and deliveries UX/UI, 04, and 05.
 **Engineering rules:** [AGENTS.md](../../../AGENTS.md).
 **Visual reference:** Stitch project `7311711338158675536`, screen `2f55da705c844e2e99d0caa0a352ede8` (desktop night sanctuary and floating player, consulted September 28, 2026).
@@ -151,7 +151,7 @@ The foundation supports adult authentication and private storage, but families n
 | LISTEN-17 | First listening experience | App | Category load and retry in T12; real published story list, filters, loading, empty, failure/retry, and controlled pagination in T14 |
 | LISTEN-18 | First listening experience | App | Typed story-detail boundary in T12; real detail, credits, listen route, and preserved catalog filter in T15 |
 | LISTEN-19 | First listening experience | App | T16 Expo web: one app-level player, real media playback, controlled 30-second fixture for pause, seek, skips, navigation continuity, and story replacement |
-| LISTEN-20 | First listening experience | App | T16 Expo web: controlled media abort showed localized error without false playing state; retry recovered against real media |
+| LISTEN-20 | First listening experience | App | T16 media abort and retry; T20 Expo web controlled play rejection and seek setter failure each showed localized error, no false playing state, and recovery against real HTTP 206 media |
 | LISTEN-21 | First listening experience | App | T14 catalog and T16 night-player controls have accessible names and at least 44-pixel targets on Expo web |
 
 **Coverage:** 21 web criteria, 21 mapped to planned tasks, 0 unmapped. Native criteria moved to [stage-2-native-listening](../stage-2-native-listening/spec.md).

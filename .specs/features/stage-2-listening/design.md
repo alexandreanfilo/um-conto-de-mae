@@ -1,7 +1,7 @@
 # Stage 2 Web Catalog and Listening Design
 
 **Specification:** [spec.md](./spec.md). **Context:** [context.md](./context.md).
-**Status:** Web implementation exists; integrated web acceptance remains pending. Native runtime and real-content user testing have separate gates.
+**Status:** Web implementation and integrated browser acceptance evidence exist; independent re-verification follows T20. Native runtime and real-content user testing have separate gates.
 
 ## Chosen Architecture
 

@@ -1,11 +1,11 @@
 # Stage 2 Catalog and Listening Tasks
 
-**Status:** T1–T17 committed; former T18 native device proof is deferred to the separate native feature; T19 integrated web acceptance is next.
+**Status:** T1–T17 and T19 are committed; former T18 native device proof is deferred to the separate native feature. T20 closes the LISTEN-20 evidence gap found by the first Verifier.
 **Specification:** [spec.md](./spec.md). **Design:** [design.md](./design.md).
 
 ## Execution Protocol
 
-Execute with the `tlc-spec-driven` skill. For each task, derive tests from its listed acceptance criteria, implement one deliverable, pass its gate, mark the task and traceability before one atomic Conventional Commit, and include those updates in that commit. After T19, run the independent Verifier against the 21 web criteria with a discrimination sensor and completion gate. This plan alone does not authorize remote actions. The user already authorized sequential batch sub-agents for the implementation batches.
+Execute with the `tlc-spec-driven` skill. For each task, derive tests from its listed acceptance criteria, implement one deliverable, pass its gate, mark the task and traceability before one atomic Conventional Commit, and include those updates in that commit. T19 received an independent FAIL verdict for missing LISTEN-20 failure-path evidence. After T20, rerun an independent Verifier against the 21 web criteria with a discrimination sensor and completion gate. This plan alone does not authorize remote actions. The user already authorized sequential batch sub-agents for the implementation batches.
 
 ## Test Coverage Matrix
 
@@ -58,10 +58,10 @@ T5 -> T6 -> T7 -> T8 -> T9 -> T10 -> T11
 T12 -> T13 -> T14 -> T15 -> T16 -> T17
 ```
 
-### Phase 4: Integrated web acceptance
+### Phase 4: Integrated web acceptance and verifier fix
 
 ```text
-T19
+T19 -> T20
 ```
 
 Cross-phase dependencies:
@@ -326,6 +326,20 @@ T17 -> T19
 **Gate:** Build and Frontend. After this task is committed, dispatch the independent web-scope Verifier and run `validate_state.py stage-2-listening` as the feature completion gate.
 **Commit:** `docs(stage-2): record web listening acceptance`
 
+### T20: Verify playback and seek failure recovery
+
+**Status:** Complete; browser evidence recorded before this task commit.
+
+**What:** Close the verifier's LISTEN-20 gap with observable web results for failed play and seek operations, followed by real-media recovery.
+**Where:** `docs/validation/stage-2-delivery.md`, `.specs/features/stage-2-listening/spec.md`, `.specs/features/stage-2-listening/design.md`, `.specs/features/stage-2-listening/tasks.md`
+**Depends on:** T19
+**Requirement:** LISTEN-20
+**Tools:** Playwright MCP with the running Expo web app and real preview API; Skill: `tlc-spec-driven`.
+**Done when:** A controlled `audio.play()` rejection and a controlled `currentTime` setter failure each show a localized recoverable alert, no false playing state, and a retry that resumes real API media after the fault is removed.
+**Tests:** Browser MCP interaction with visible play and skip controls, observable status after each injected failure, retry with HTTP 206 real media, and console/network review.
+**Gate:** Frontend browser evidence and documentation validation; no application code changed.
+**Commit:** `docs(stage-2): verify player failure recovery`
+
 ## Diagram-Definition Cross-Check
 
 | Phase | Task bodies and diagram | Status |
@@ -333,9 +347,9 @@ T17 -> T19
 | 1 | T1→T2→T3→T4 | Match |
 | 2 | T5→T6→T7→T8→T9→T10→T11 | Match |
 | 3 | T12→T13→T14→T15→T16→T17 | Match |
-| 4 | T19 has only a backward-phase dependency | Match |
+| 4 | T19→T20 | Match |
 
-Cross-phase dependencies are T4→T5, T11→T12, and T17→T19; all point backward in phase order.
+Cross-phase dependencies are T4→T5, T11→T12, and T17→T19; all point backward in phase order. T20 follows T19 within phase 4.
 
 ## Task Granularity Check
 
@@ -345,6 +359,7 @@ Cross-phase dependencies are T4→T5, T11→T12, and T17→T19; all point backwa
 | T5–T11 | One domain capability or endpoint per task, with co-located tests | Granular |
 | T12–T17 | One API boundary, screen, player, or native configuration per task | Granular |
 | T19 | One integrated web acceptance report | Granular |
+| T20 | One verifier-gap browser evidence update | Granular |
 
 ## Test Co-location Validation
 
@@ -358,3 +373,4 @@ Cross-phase dependencies are T4→T5, T11→T12, and T17→T19; all point backwa
 | T12–T16 | Expo app | Playwright MCP + build | Real API MCP and controlled failure checks | Match |
 | T17 | Native audio configuration + browser-compatible controls | Config introspection + MCP | Config + MCP | Match |
 | T19 | Integrated web acceptance | Backend, contract, build, frontend MCP; independent Verifier after commit | Full web gate, report, then feature completion check | Match |
+| T20 | Player failure recovery evidence | Controlled browser faults and real-media retry | MCP observations and report, then independent re-verification | Match |

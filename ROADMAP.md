@@ -9,7 +9,7 @@ Este é o documento único de planejamento do produto: reúne escopo, arquitetur
 
 O objetivo é construir um MVP funcional local para validar a experiência de contação de histórias infantis sem necessidade de interação com a tela (*screen-free*), com acervo de domínio público, tratamento de voz pela ElevenLabs e mixagem de sonoplastia.
 
-A etapa 1 está implementada e validada. Na etapa 2, catálogo, API de mídia e experiência web de escuta estão implementados com fixtures de desenvolvimento; o aceite integrado web ainda precisa ser fechado. A prova nativa em Android e iPhone fica em uma trilha posterior.
+A etapa 1 está implementada e validada. Na etapa 2, catálogo, API de mídia e experiência web de escuta estão implementados com fixtures de desenvolvimento; o aceite integrado web passou em 21/21 critérios por verificação independente. A prova nativa em Android e iPhone fica em uma trilha posterior.
 
 O primeiro marco de produto será navegar no catálogo e ouvir uma história completamente na web. A escuta com a tela bloqueada permanece necessária para a experiência nativa e para a definição final do MVP, mas não bloqueia o aceite do marco web. O MVP estará concluído quando também for possível enviar uma gravação, acompanhar seu processamento pela ElevenLabs e pelo FFmpeg, revisar o resultado, publicá-lo no catálogo e consumi-lo pelo feed RSS local.
 
@@ -273,4 +273,4 @@ Antes de ampliar geração automática ou distribuição pública, antecipar os 
 - O código e os contratos usam terminologia exclusivamente em inglês e respeitam as fronteiras dos domínios.
 - Os checks relevantes passam e as limitações/pendências externas estão registradas. Funcionalidade dependente de credencial ou aparelho ainda não testado não é marcada como concluída.
 
-O próximo trabalho executável é fechar o aceite técnico da experiência web da etapa 2 com as fixtures de desenvolvimento. Histórias e áudios reais entram na preparação dos testes com usuários; a prova nativa permanece pendente até haver development builds Android e iPhone.
+O aceite técnico da experiência web da etapa 2 está concluído com fixtures de desenvolvimento. Histórias e áudios reais entram na preparação dos testes com usuários; a prova nativa permanece pendente até haver development builds Android e iPhone. As etapas seguintes do MVP seguem a ordem e as dependências definidas acima.

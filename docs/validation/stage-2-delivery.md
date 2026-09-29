@@ -1,6 +1,6 @@
 # Stage 2 web listening acceptance
 
-**T19 verdict: PASS for the integrated web gate on September 29, 2026.** The independent 21-criterion Verifier and `validate_state.py stage-2-listening` remain the feature completion gate. Native device behavior and real-content user testing have separate acceptance tracks.
+**Web verdict: PASS on September 29, 2026.** T19 passed the integrated web gate; T20 closed the playback and seek failure evidence gap. The independent [Verifier](../../.specs/features/stage-2-listening/validation.md) passed all 21 web criteria, and `validate_state.py stage-2-listening` passed. Native device behavior and real-content user testing have separate acceptance tracks.
 
 ## Environment and fixture scope
 
@@ -54,8 +54,8 @@ The controlled faults produced no unexpected browser console errors. The existin
 
 The browser request log showed the expected 401 for invalid login, 200 for successful login, categories, filtered list and detail, and 206 for real media. Console review found no unexpected error: the only error was the deliberate 401. The web slider dependency emitted a `props.pointerEvents` deprecation warning; it did not affect the tested controls. Earlier T12–T17 MCP evidence for loading, pagination, catalog failure/retry, and other responsive states remains in [stage-2-frontend.md](stage-2-frontend.md).
 
-## Remaining acceptance
+## Separate follow-up
 
-- Re-dispatch a fresh independent Verifier for LISTEN-01 through LISTEN-21 after the T20 evidence commit, including the spec-anchored evidence check and discrimination sensor. The feature is complete only after its `validation.md` reports PASS and `validate_state.py stage-2-listening` passes.
+- The independent Verifier passed LISTEN-01 through LISTEN-21 after T20, killed two behavior mutants, and recorded minor evidence limits in [validation.md](../../.specs/features/stage-2-listening/validation.md). The feature completion gate passed.
 - Android and iPhone development builds were unavailable. Background endurance, lock-screen controls, competing audio, headphone disconnect, native secure storage, and interruptions remain unverified under [stage-2-native-listening](../../.specs/features/stage-2-native-listening/spec.md).
 - Real stories and audio will enter during user-test preparation. Source, rights, credits, editorial review, and media validation are required before publication. The synthetic preview cannot establish production publication acceptance; artwork may remain a placeholder until authorized art is available.

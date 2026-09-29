@@ -1,6 +1,6 @@
 # Stage 2 Web Catalog and Listening Specification
 
-**Status:** Web implementation and T19 integrated acceptance evidence are committed. T20 closes the first Verifier's LISTEN-20 gap; independent re-verification remains pending. Native device proof and real-content user testing have separate gates.
+**Status:** Web scope complete: the independent [validation](validation.md) passed all 21 criteria after T19 and T20, and the feature completion gate passed. Native device proof and real-content user testing have separate gates.
 **Scope source:** [ROADMAP.md](../../../ROADMAP.md), stage 2 and deliveries UX/UI, 04, and 05.
 **Engineering rules:** [AGENTS.md](../../../AGENTS.md).
 **Visual reference:** Stitch project `7311711338158675536`, screen `2f55da705c844e2e99d0caa0a352ede8` (desktop night sanctuary and floating player, consulted September 28, 2026).
@@ -11,9 +11,9 @@ The foundation supports adult authentication and private storage, but families n
 
 ## Goals
 
-- [ ] Document the target audience, adult and child responsibilities, navigation flows, four wireframes, and visual system before screen implementation.
-- [ ] Import a repeatable starter catalog with rights/source checks and expose only eligible stories and their selected valid final audio; use synthetic preview items for local web acceptance.
-- [ ] Complete login, discovery, story detail, and listening on Expo web against the real local API, including errors, navigation continuity, and one player.
+- [x] Document the target audience, adult and child responsibilities, navigation flows, four wireframes, and visual system before screen implementation.
+- [x] Import a repeatable starter catalog with rights/source checks and expose only eligible stories and their selected valid final audio; use synthetic preview items for local web acceptance.
+- [x] Complete login, discovery, story detail, and listening on Expo web against the real local API, including errors, navigation continuity, and one player.
 
 ## Out of Scope
 
@@ -158,9 +158,9 @@ The foundation supports adult authentication and private storage, but families n
 
 ## Success Criteria
 
-- [ ] An approved UX/UI plan covers both audiences, all four screens, and the requested Stitch adaptation before app implementation.
-- [ ] The starter import is repeatable with development fixtures, rejects incomplete rights/source or invalid media, and exposes only eligible selected final tracks in the local preview.
-- [ ] Expo web completes the real login-to-listening flow through the backend, verified with Playwright MCP.
-- [ ] The independent Verifier confirms the 21 web criteria and the feature completion gate passes for this web scope.
+- [x] An approved UX/UI plan covers both audiences, all four screens, and the requested Stitch adaptation before app implementation.
+- [x] The starter import is repeatable with development fixtures, rejects incomplete rights/source or invalid media, and exposes only eligible selected final tracks in the local preview.
+- [x] Expo web completes the real login-to-listening flow through the backend, verified with Playwright MCP.
+- [x] The independent Verifier confirms the 21 web criteria and the feature completion gate passes for this web scope.
 
 Real stories and audio supplied for user testing require a separate content review before publication. Android and iPhone device behavior is accepted under the native feature, not this web completion gate.

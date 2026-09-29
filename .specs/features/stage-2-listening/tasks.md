@@ -1,6 +1,6 @@
 # Stage 2 Catalog and Listening Tasks
 
-**Status:** T1–T17 and T19 are committed; former T18 native device proof is deferred to the separate native feature. T20 closes the LISTEN-20 evidence gap found by the first Verifier.
+**Status:** T1–T17, T19, and T20 are committed; the independent Verifier passed all 21 web criteria. Former T18 native device proof is deferred to the separate native feature.
 **Specification:** [spec.md](./spec.md). **Design:** [design.md](./design.md).
 
 ## Execution Protocol

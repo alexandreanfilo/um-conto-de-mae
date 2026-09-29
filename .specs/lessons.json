@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 16,
+  "next_id": 17,
   "lessons": [
     {
       "id": "L-001",
@@ -274,6 +274,24 @@
       ],
       "created": "2026-09-26T03:23:40Z",
       "last_seen": "2026-09-26T03:23:40Z"
+    },
+    {
+      "id": "L-016",
+      "key": "ac_gap::for the expo web player exercise media load play and seek failures separately and verify each retry against the real api",
+      "text": "For the Expo web player, exercise media load, play, and seek failures separately and verify each retry against the real API.",
+      "signal": "ac_gap",
+      "scope": "apps/mobile/src/features/player",
+      "status": "candidate",
+      "features": [
+        "stage-2-listening"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "LISTEN-20 (apps/mobile/src/features/player)"
+      ],
+      "created": "2026-09-29T20:53:19Z",
+      "last_seen": "2026-09-29T20:53:19Z"
     }
   ]
 }

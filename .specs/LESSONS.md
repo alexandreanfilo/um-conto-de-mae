@@ -104,6 +104,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: M3 (backend-tests)
 - last seen: 2026-09-26T03:23:40Z
 
+### L-016 - For the Expo web player, exercise media load, play, and seek failures separately and verify each retry against the real API.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `apps/mobile/src/features/player` · harmful: 0
+- features: stage-2-listening
+- evidence: LISTEN-20 (apps/mobile/src/features/player)
+- last seen: 2026-09-29T20:53:19Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

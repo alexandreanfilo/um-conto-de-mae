@@ -1,6 +1,6 @@
 # Stage 2 frontend verification
 
-**Status:** T12–T16 verified on Expo web with development-only fixtures. T17 native configuration is prepared; T19 web acceptance and the separate native device proof remain pending.
+**Status:** T12–T16 and T19–T20 verified on Expo web with development-only fixtures; the independent web verdict passed 21/21 criteria. T17 native configuration is prepared; device proof remains pending.
 
 ## Environment and completed checks
 
@@ -19,7 +19,7 @@ The configured MCP server first failed because system Chrome was absent. A fresh
 - During a controlled API outage, the app showed the localized category error and a retry button. After restarting the API, MCP clicked retry and the ready state returned. The connection-refused console entry during the outage was expected. This was a real backend failure, not a mocked response.
 - The three imported stories are synthetic development previews. No public-content or native-device acceptance is claimed.
 
-T19 integrated web acceptance has not been independently verified. Android and iOS development builds are unavailable; native proof is tracked in the separate native feature.
+T19 integrated web acceptance and T20 failure recovery passed [independent verification](../../.specs/features/stage-2-listening/validation.md). Android and iOS development builds are unavailable; native proof is tracked in the separate native feature.
 
 ## T13 adult login
 

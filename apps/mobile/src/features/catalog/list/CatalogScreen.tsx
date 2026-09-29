@@ -33,11 +33,13 @@ const emptyFilters: Filters = {
 
 interface CatalogScreenProps {
   onAdultAccount: () => void;
+  onOpenStory: (id: string) => void;
   signedIn: boolean;
 }
 
 export function CatalogScreen({
   onAdultAccount,
+  onOpenStory,
   signedIn,
 }: CatalogScreenProps) {
   const { width } = useWindowDimensions();
@@ -181,7 +183,12 @@ export function CatalogScreen({
         <>
           <View style={styles.cards}>
             {result.items.map((story) => (
-              <StoryCard key={story.id} story={story} wide={width >= 720} />
+              <StoryCard
+                key={story.id}
+                onPress={() => onOpenStory(story.id)}
+                story={story}
+                wide={width >= 720}
+              />
             ))}
           </View>
           <View style={styles.pagination}>
@@ -203,9 +210,22 @@ export function CatalogScreen({
   );
 }
 
-function StoryCard({ story, wide }: { story: StorySummary; wide: boolean }) {
+function StoryCard({
+  story,
+  wide,
+  onPress,
+}: {
+  story: StorySummary;
+  wide: boolean;
+  onPress: () => void;
+}) {
   return (
-    <View style={[styles.card, wide && styles.wideCard]}>
+    <Pressable
+      accessibilityLabel={ptBR.openStory(story.title)}
+      accessibilityRole="button"
+      onPress={onPress}
+      style={[styles.card, wide && styles.wideCard]}
+    >
       {story.artworkUrl ? (
         <Image
           accessibilityLabel={ptBR.artworkFor(story.title)}
@@ -223,7 +243,7 @@ function StoryCard({ story, wide }: { story: StorySummary; wide: boolean }) {
       <Text style={styles.cardTitle}>{story.title}</Text>
       <Text>{story.author}</Text>
       <Text>{ptBR.durationMinutes(Math.ceil(story.durationMs / 60_000))}</Text>
-    </View>
+    </Pressable>
   );
 }
 

@@ -272,8 +272,10 @@ T17 -> T18
 
 ### T15: Implement story detail screen
 
+**Status:** Complete for Expo web. The listen action selects the API-provided final media and enters the player route; playback controls follow in T16.
+
 **What:** Add story detail with metadata, source credit, listen action, and preserved catalog return state.
-**Where:** `apps/mobile/src/features/catalog/detail`
+**Where:** `apps/mobile/src/features/catalog/detail`, `apps/mobile/src/features/catalog/list`, `apps/mobile/src/App.tsx`, `apps/mobile/src/locales/pt-BR.ts`, `docs/validation/stage-2-frontend.md`
 **Depends on:** T14
 **Requirement:** LISTEN-18, LISTEN-21
 **Tools:** Playwright MCP; Skill: `tlc-spec-driven`.

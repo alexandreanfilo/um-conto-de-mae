@@ -19,7 +19,7 @@ The configured MCP server first failed because system Chrome was absent. A fresh
 - During a controlled API outage, the app showed the localized category error and a retry button. After restarting the API, MCP clicked retry and the ready state returned. The connection-refused console entry during the outage was expected. This was a real backend failure, not a mocked response.
 - The three imported stories are synthetic development previews. No public-content or native-device acceptance is claimed.
 
-T15–T18 have not been verified. Android and iOS development builds are unavailable.
+T16–T18 have not been verified. Android and iOS development builds are unavailable.
 
 ## T13 adult login
 
@@ -39,3 +39,9 @@ The Playwright MCP session opened the running Expo web app against the real deve
 A controlled request abort produced the localized catalog error. After removing that route control, MCP clicked retry and the three real cards returned. A separate controlled 13-item list response exercised next and previous page controls: page 2 showed item 13 and disabled Next; Previous restored page 1. These controlled responses supplement the real backend requests because the development manifest has only three items.
 
 MCP inspected 390 × 844 and 1280 × 800 rendered layouts. The phone showed one card column and wrapped filters; desktop showed two card columns. Cards use a decorative placeholder when the API has no artwork URL. The fixture collection has no authorized story-specific art. Network logs showed the expected query parameters and 200 responses; the only browser console error was the intentionally aborted request.
+
+## T15 story detail
+
+With the real API, MCP selected the Calm filter, opened Moonlight One, and observed `GET /api/v1/stories/:id` return 200. Detail displayed synopsis, author, duration, source credit, category, and a labeled listen control. Listen selected that API detail and entered the player route; Back returned to detail, then catalog with the Calm filter and Moonlight One result intact. Playback controls are T16 work; the T15 player route is a selection entry only.
+
+Controlled responses supplemented the real detail request: 404 showed the missing-story state; an aborted request showed the localized failure state; retry after removing the abort restored the real story. A delayed real request exposed loading. MCP inspected phone 390 × 844 and desktop 1280 × 800 layouts, corrected desktop artwork sizing, and confirmed zero console errors on a fresh real-detail navigation. The only errors during controlled checks were the expected 404 and aborted request.

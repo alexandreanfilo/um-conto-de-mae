@@ -314,6 +314,8 @@ T17 -> T19
 
 ### T19: Verify integrated web listening acceptance
 
+**Status:** Complete. The independent feature Verifier follows this task commit.
+
 **What:** Rehearse a clean local preview import and real login-to-listening journey, record evidence, and close the web criteria.
 **Where:** `docs/validation/stage-2-delivery.md`
 **Depends on:** T17

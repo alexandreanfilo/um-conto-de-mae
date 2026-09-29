@@ -135,10 +135,10 @@ The foundation supports adult authentication and private storage, but families n
 | LISTEN-01 | Audience and interaction plan | UX/UI | Documented in T1 |
 | LISTEN-02 | Audience and interaction plan | UX/UI | Documented in T1 |
 | LISTEN-03 | Audience and interaction plan | UX/UI | Documented in T1 |
-| LISTEN-04 | Safe starter catalog | Catalog | Stable IDs in T4–T6; repeatable local orchestration and retry in T7; development-preview import pending T19 rehearsal |
-| LISTEN-05 | Safe starter catalog | Catalog | Validation, Audio decode, ADMIN review, sanitized failures, and private partial import in T4–T7; development-preview import pending T19 rehearsal |
+| LISTEN-04 | Safe starter catalog | Catalog | Stable IDs in T4–T6; repeatable local orchestration and retry in T7; T19 repeated the development-preview import with the same three IDs and count |
+| LISTEN-05 | Safe starter catalog | Catalog | Validation, Audio decode, ADMIN review, sanitized failures, and private partial import in T4–T7; T19 preview import used an authenticated ADMIN and valid synthetic media |
 | LISTEN-06 | Safe starter catalog | Catalog | Contract in T2; grouped public route, empty response, failure mapping, and OpenAPI in T8 |
-| LISTEN-07 | Safe starter catalog | Catalog | Contract in T2, schema in T3, publication in T6, filtered valid FINAL list and stable pagination in T9; development-preview catalog pending T19 rehearsal |
+| LISTEN-07 | Safe starter catalog | Catalog | Contract in T2, schema in T3, publication in T6, filtered valid FINAL list and stable pagination in T9; T19 real preview API returned only imported selected FINAL stories and matching filtered results |
 | LISTEN-08 | Safe starter catalog | Catalog | Page, pageSize, and dimension validation with HTTP 400 in T9 |
 | LISTEN-09 | Safe starter catalog | Catalog | Contract in T2; credits, categories, duration, and selected media detail in T10 |
 | LISTEN-10 | Safe starter catalog | Catalog | Uniform 404 for drafts, archives, invalid selected media, and unknown IDs in T10 |

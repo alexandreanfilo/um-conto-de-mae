@@ -1,6 +1,6 @@
 # Stage 2 frontend verification
 
-**Status:** T12–T16 verified on Expo web with development-only fixtures. Native playback and integrated acceptance remain pending T17–T18.
+**Status:** T12–T16 verified on Expo web with development-only fixtures. T17 native configuration is prepared; device proof and integrated acceptance remain pending T18–T19.
 
 ## Environment and completed checks
 
@@ -19,7 +19,7 @@ The configured MCP server first failed because system Chrome was absent. A fresh
 - During a controlled API outage, the app showed the localized category error and a retry button. After restarting the API, MCP clicked retry and the ready state returned. The connection-refused console entry during the outage was expected. This was a real backend failure, not a mocked response.
 - The three imported stories are synthetic development previews. No public-content or native-device acceptance is claimed.
 
-T17–T18 have not been verified. Android and iOS development builds are unavailable.
+T18–T19 have not been verified. Android and iOS development builds are unavailable.
 
 ## T13 adult login
 
@@ -55,3 +55,9 @@ Playwright MCP entered Moonlight One from the live catalog and detail. The real 
 A controlled media request abort showed the localized alert and unknown-duration marker, with no false Playing state. Removing the route control and using retry loaded the real media and cleared the alert. MCP inspected rendered 390 × 844 and 1280 × 800 screenshots; player controls and timeline remained visible and usable. The live run reported zero console errors and one `pointerEvents` deprecation warning from the web slider dependency. The controlled abort produced the expected browser network error. `build:web`, root lint, and root typecheck passed after this implementation.
 
 The unavailable Android and iOS development builds leave actual native playback, interruption, background behavior, and lock-screen controls unverified. Development fixtures provide no publication rights for production stories or artwork.
+
+## T17 native configuration preparation
+
+The Expo audio plugin explicitly enables background playback and disables recording and microphone permissions. `expo config --type introspect --json` showed iOS `UIBackgroundModes: [audio]`, Android `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, and the `AudioControlsService` with `mediaPlayback` foreground type. No Android `RECORD_AUDIO` permission appeared. The native adapter now configures an exclusive `doNotMix` session with background playback, registers the selected story title and author for lock-screen controls, exposes forward/backward seeking, and clears prior controls when replacing or disposing the player.
+
+Mobile web build, root typecheck, and root lint passed. Playwright MCP reloaded the running Expo web app against the real development API, opened Moonlight Two, and obtained its one-second audio duration with no alert or console errors; the same web slider dependency warning remained. This establishes a browser regression check and generated config review only. Android and iOS execution, sustained background playback, lock-screen controls, interruption behavior, and secure storage still require development builds in T18.

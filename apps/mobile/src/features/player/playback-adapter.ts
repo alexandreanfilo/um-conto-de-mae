@@ -1,4 +1,4 @@
-import { createAudioPlayer } from 'expo-audio';
+import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { Platform } from 'react-native';
 
 export interface PlaybackStatus {
@@ -10,7 +10,7 @@ export interface PlaybackStatus {
 }
 
 export interface PlaybackAdapter {
-  load(url: string): void;
+  load(url: string, metadata: { title: string; artist: string }): void;
   play(): Promise<void>;
   pause(): void;
   seek(position: number): Promise<void>;
@@ -85,6 +85,13 @@ export function createPlaybackAdapter(
   }
 
   const player = createAudioPlayer(null, { updateInterval: 500 });
+  const ready = setAudioModeAsync({
+    playsInSilentMode: true,
+    shouldPlayInBackground: true,
+    interruptionMode: 'doNotMix',
+    allowsRecording: false,
+  });
+  let lockScreenMetadata: { title: string; artist: string } | null = null;
   const subscription = player.addListener('playbackStatusUpdate', (status) => {
     onStatus({
       position: status.currentTime,
@@ -95,11 +102,20 @@ export function createPlaybackAdapter(
     });
   });
   return {
-    load(url) {
+    load(url, metadata) {
       player.pause();
+      player.clearLockScreenControls();
+      lockScreenMetadata = metadata;
       player.replace(url);
     },
     async play() {
+      await ready;
+      if (lockScreenMetadata) {
+        player.setActiveForLockScreen(true, lockScreenMetadata, {
+          showSeekBackward: true,
+          showSeekForward: true,
+        });
+      }
       player.play();
     },
     pause() {
@@ -109,6 +125,7 @@ export function createPlaybackAdapter(
       await player.seekTo(position);
     },
     dispose() {
+      player.clearLockScreenControls();
       subscription.remove();
       player.remove();
     },

@@ -14,6 +14,9 @@ export function usePlayback() {
   const adapter = useRef<PlaybackAdapter | null>(null);
   const selectedId = useRef<string | null>(null);
   const selectedUrl = useRef<string | null>(null);
+  const selectedMetadata = useRef<{ title: string; artist: string } | null>(
+    null,
+  );
   const [status, setStatus] = useState<PlaybackStatus>(initialPlaybackStatus);
 
   const getAdapter = useCallback(() => {
@@ -41,8 +44,9 @@ export function usePlayback() {
       if (selectedId.current !== story.id) {
         selectedId.current = story.id;
         selectedUrl.current = catalogApi.mediaUrl(story.finalMediaId);
+        selectedMetadata.current = { title: story.title, artist: story.author };
         setStatus({ ...initialPlaybackStatus, loading: true });
-        getAdapter().load(selectedUrl.current);
+        getAdapter().load(selectedUrl.current, selectedMetadata.current);
       }
       void play();
     },
@@ -75,9 +79,9 @@ export function usePlayback() {
   );
 
   const retry = useCallback(() => {
-    if (!selectedUrl.current) return;
+    if (!selectedUrl.current || !selectedMetadata.current) return;
     setStatus({ ...initialPlaybackStatus, loading: true });
-    getAdapter().load(selectedUrl.current);
+    getAdapter().load(selectedUrl.current, selectedMetadata.current);
     void play();
   }, [getAdapter, play]);
 

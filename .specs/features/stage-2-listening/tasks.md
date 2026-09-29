@@ -286,8 +286,10 @@ T17 -> T18
 
 ### T16: Implement one shared player and night screen
 
+**Status:** Complete for Expo web with real media and controlled fixtures. Native playback and lock-screen behavior remain pending T17.
+
 **What:** Add app-level playback owner, platform adapters, and the Stitch-inspired night player.
-**Where:** `apps/mobile/src/features/player`
+**Where:** `apps/mobile/src/features/player`, `apps/mobile/src/App.tsx`, `apps/mobile/src/locales/pt-BR.ts`, `apps/mobile/app.json`, `apps/mobile/package.json`, `pnpm-lock.yaml`, `docs/validation/stage-2-frontend.md`
 **Depends on:** T15
 **Requirement:** LISTEN-19, LISTEN-20, LISTEN-21
 **Tools:** Playwright MCP and running media route; Skill: `tlc-spec-driven`.

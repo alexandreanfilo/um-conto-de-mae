@@ -150,9 +150,9 @@ The foundation supports adult authentication and private storage, but families c
 | LISTEN-16 | First listening experience | App | Real category-request failure and retry in T12; login failure and retry in T13; catalog errors pending T14 |
 | LISTEN-17 | First listening experience | App | Category load and retry in T12; real published story list, filters, loading, empty, failure/retry, and controlled pagination in T14 |
 | LISTEN-18 | First listening experience | App | Typed story-detail boundary in T12; real detail, credits, listen route, and preserved catalog filter in T15 |
-| LISTEN-19 | First listening experience | App | In Tasks |
-| LISTEN-20 | First listening experience | App | In Tasks |
-| LISTEN-21 | First listening experience | App | T14 catalog filter and paging controls have accessible names and 44-pixel targets; night-player controls pending T16 |
+| LISTEN-19 | First listening experience | App | T16 Expo web: one app-level player, real media playback, controlled 30-second fixture for pause, seek, skips, navigation continuity, and story replacement; native pending T17 |
+| LISTEN-20 | First listening experience | App | T16 Expo web: controlled media abort showed localized error without false playing state; retry recovered against real media; native pending T17 |
+| LISTEN-21 | First listening experience | App | T14 catalog and T16 night-player controls have accessible names and at least 44-pixel targets on Expo web; native pending T17 |
 | LISTEN-22 | First listening experience | Native | In Tasks |
 | LISTEN-23 | First listening experience | Native | In Tasks |
 

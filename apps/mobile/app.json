@@ -9,6 +9,9 @@
       "bundler": "metro",
       "output": "single"
     },
-    "plugins": ["expo-secure-store"]
+    "plugins": [
+      "expo-secure-store",
+      "expo-audio"
+    ]
   }
 }

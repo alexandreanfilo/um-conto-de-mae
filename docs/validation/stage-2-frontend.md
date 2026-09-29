@@ -1,6 +1,6 @@
 # Stage 2 frontend verification
 
-**Status:** T12 verified on Expo web. T13 and later frontend tasks remain pending.
+**Status:** T12–T16 verified on Expo web with development-only fixtures. Native playback and integrated acceptance remain pending T17–T18.
 
 ## Environment and completed checks
 
@@ -19,7 +19,7 @@ The configured MCP server first failed because system Chrome was absent. A fresh
 - During a controlled API outage, the app showed the localized category error and a retry button. After restarting the API, MCP clicked retry and the ready state returned. The connection-refused console entry during the outage was expected. This was a real backend failure, not a mocked response.
 - The three imported stories are synthetic development previews. No public-content or native-device acceptance is claimed.
 
-T16–T18 have not been verified. Android and iOS development builds are unavailable.
+T17–T18 have not been verified. Android and iOS development builds are unavailable.
 
 ## T13 adult login
 
@@ -45,3 +45,13 @@ MCP inspected 390 × 844 and 1280 × 800 rendered layouts. The phone showed one 
 With the real API, MCP selected the Calm filter, opened Moonlight One, and observed `GET /api/v1/stories/:id` return 200. Detail displayed synopsis, author, duration, source credit, category, and a labeled listen control. Listen selected that API detail and entered the player route; Back returned to detail, then catalog with the Calm filter and Moonlight One result intact. Playback controls are T16 work; the T15 player route is a selection entry only.
 
 Controlled responses supplemented the real detail request: 404 showed the missing-story state; an aborted request showed the localized failure state; retry after removing the abort restored the real story. A delayed real request exposed loading. MCP inspected phone 390 × 844 and desktop 1280 × 800 layouts, corrected desktop artwork sizing, and confirmed zero console errors on a fresh real-detail navigation. The only errors during controlled checks were the expected 404 and aborted request.
+
+## T16 night player
+
+The app now owns one playback adapter above navigation. The web adapter uses one HTML audio element, and the native adapter uses one `expo-audio` player. The latter compiled but has not run on a device. The night screen offers labeled play/pause, 15-second skips, seek, elapsed and total time, an unknown-duration marker, state text, back navigation, and retry.
+
+Playwright MCP entered Moonlight One from the live catalog and detail. The real audio endpoint returned `206 Partial Content`; the synthetic one-second WAV played to completion, and the UI returned to Paused at 0:01. A controlled 30-second WAV with Range responses supplemented the short real file: Playwright observed pause, skip from 0:00 to 0:15 and back, timeline seek to 0:18, and resumed playback at the same position after navigating to detail and back. Opening Moonlight Two replaced the title and reset the timeline to 0:00 with one visible player. These checks used the real catalog/detail API; the long media response was a controlled fixture.
+
+A controlled media request abort showed the localized alert and unknown-duration marker, with no false Playing state. Removing the route control and using retry loaded the real media and cleared the alert. MCP inspected rendered 390 × 844 and 1280 × 800 screenshots; player controls and timeline remained visible and usable. The live run reported zero console errors and one `pointerEvents` deprecation warning from the web slider dependency. The controlled abort produced the expected browser network error. `build:web`, root lint, and root typecheck passed after this implementation.
+
+The unavailable Android and iOS development builds leave actual native playback, interruption, background behavior, and lock-screen controls unverified. Development fixtures provide no publication rights for production stories or artwork.

@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, StyleSheet, View } from 'react-native';
 
 import type { StoryDetailResponse } from '@story/contracts';
 
 import { LoginScreen } from './features/auth/LoginScreen';
 import { StoryDetailScreen } from './features/catalog/detail/StoryDetailScreen';
 import { CatalogScreen } from './features/catalog/list/CatalogScreen';
-import { ptBR } from './locales/pt-BR';
+import { PlayerScreen } from './features/player/PlayerScreen';
+import { usePlayback } from './features/player/usePlayback';
 
 export function App() {
   const [screen, setScreen] = useState<
@@ -16,6 +17,7 @@ export function App() {
   const [selectedStoryId, setSelectedStoryId] = useState<string | null>(null);
   const [selectedStory, setSelectedStory] =
     useState<StoryDetailResponse | null>(null);
+  const playback = usePlayback();
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -44,24 +46,21 @@ export function App() {
           onBack={() => setScreen('catalog')}
           onListen={(story) => {
             setSelectedStory(story);
+            playback.select(story);
             setScreen('player');
           }}
         />
       )}
       {screen === 'player' && selectedStory && (
-        <View style={styles.playerEntry}>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => setScreen('detail')}
-            style={styles.playerBack}
-          >
-            <Text style={styles.playerText}>{ptBR.backToStory}</Text>
-          </Pressable>
-          <Text accessibilityRole="header" style={styles.playerTitle}>
-            {selectedStory.title}
-          </Text>
-          <Text style={styles.playerText}>{ptBR.storySelected}</Text>
-        </View>
+        <PlayerScreen
+          story={selectedStory}
+          status={playback.status}
+          onBack={() => setScreen('detail')}
+          onPlay={() => void playback.play()}
+          onPause={playback.pause}
+          onSeek={(position) => void playback.seek(position)}
+          onRetry={playback.retry}
+        />
       )}
     </SafeAreaView>
   );
@@ -69,10 +68,6 @@ export function App() {
 
 const styles = StyleSheet.create({
   hidden: { display: 'none' },
-  playerBack: { justifyContent: 'center', minHeight: 44 },
-  playerEntry: { backgroundColor: '#0A0F1D', flex: 1, gap: 24, padding: 24 },
-  playerText: { color: '#E2E8F0', fontSize: 16 },
-  playerTitle: { color: '#E2E8F0', fontSize: 30, fontWeight: '700' },
   safeArea: { backgroundColor: '#FAF7F2', flex: 1 },
   visible: { flex: 1 },
 });

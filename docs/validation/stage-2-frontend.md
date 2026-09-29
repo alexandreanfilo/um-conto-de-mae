@@ -19,4 +19,15 @@ The configured MCP server first failed because system Chrome was absent. A fresh
 - During a controlled API outage, the app showed the localized category error and a retry button. After restarting the API, MCP clicked retry and the ready state returned. The connection-refused console entry during the outage was expected. This was a real backend failure, not a mocked response.
 - The three imported stories are synthetic development previews. No public-content or native-device acceptance is claimed.
 
-T13–T18 have not been verified. Android and iOS development builds are unavailable.
+T14–T18 have not been verified. Android and iOS development builds are unavailable.
+
+## T13 adult login
+
+The same containerized Playwright MCP session exercised the live Expo web app and Compose API at 390 × 844 and 1280 × 800. The form remained legible and its controls were visible at both widths.
+
+- Entered the adult screen from public catalog, then returned through both `Voltar ao catálogo` and `Explorar sem entrar`.
+- Submitted invalid credentials. `POST /api/v1/auth/login` returned 401 and the form kept its values while showing a localized alert. Retrying with the provisioned development ADMIN returned 200 and the catalog showed `Acesso do responsável ativo`.
+- During a controlled 1.2-second request delay, the loading label was visible and submit was disabled. A controlled request abort showed a recoverable localized error while keeping the login screen. These route controls supplemented the real 401/200 integration.
+- Browser `localStorage` and `sessionStorage` had no keys after successful login. A page reload cleared the signed-in state, while the public catalog remained available. The sole console error in the real login run was the expected 401 response; the controlled abort produced an expected network error.
+
+Expo SecureStore `~57.0.4` was installed using the Expo 57 version resolver. The native branch is typechecked, but storage and session behavior on Android and iOS have not been exercised in a development build. No native claim is made.

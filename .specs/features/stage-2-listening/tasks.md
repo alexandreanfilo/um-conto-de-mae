@@ -244,14 +244,16 @@ T17 -> T18
 
 ### T13: Implement adult login screen and credential adapter
 
+**Status:** Complete for Expo web. Native secure-storage runtime behavior remains pending with T17 and the device acceptance gate.
+
 **What:** Add adult sign-in UI with native secure token storage and web memory session.
-**Where:** `apps/mobile/src/features/auth`
+**Where:** `apps/mobile/src/features/auth`, `apps/mobile/src/App.tsx`, `apps/mobile/src/locales/pt-BR.ts`, `apps/mobile/app.json`, `apps/mobile/package.json`, `pnpm-lock.yaml`, `docs/validation/stage-2-frontend.md`
 **Depends on:** T12
 **Requirement:** LISTEN-15, LISTEN-16
 **Tools:** Playwright MCP; Skill: `tlc-spec-driven`.
-**Done when:** Valid/invalid login, retry, loading, public browse, and back navigation work against the real API; native token adapter is typechecked.
-**Tests:** Playwright MCP real login flow and controlled failure; native secure-storage behavior checked in development build when available.
-**Gate:** Frontend plus Native for native storage claim.
+**Done when:** Valid/invalid login, retry, loading, public browse, and back navigation work against the real API on Expo web; the native secure-storage adapter typechecks. Native runtime behavior is accepted only after a device development-build check in T17.
+**Tests:** Playwright MCP real login flow and controlled failure; native secure-storage behavior remains pending until a development build is available.
+**Gate:** Frontend. Native runtime claim remains pending T17.
 **Commit:** `feat(mobile): add adult sign-in flow`
 
 ### T14: Implement public catalog screen

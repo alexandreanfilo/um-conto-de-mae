@@ -19,7 +19,7 @@ The configured MCP server first failed because system Chrome was absent. A fresh
 - During a controlled API outage, the app showed the localized category error and a retry button. After restarting the API, MCP clicked retry and the ready state returned. The connection-refused console entry during the outage was expected. This was a real backend failure, not a mocked response.
 - The three imported stories are synthetic development previews. No public-content or native-device acceptance is claimed.
 
-T14–T18 have not been verified. Android and iOS development builds are unavailable.
+T15–T18 have not been verified. Android and iOS development builds are unavailable.
 
 ## T13 adult login
 
@@ -31,3 +31,11 @@ The same containerized Playwright MCP session exercised the live Expo web app an
 - Browser `localStorage` and `sessionStorage` had no keys after successful login. A page reload cleared the signed-in state, while the public catalog remained available. The sole console error in the real login run was the expected 401 response; the controlled abort produced an expected network error.
 
 Expo SecureStore `~57.0.4` was installed using the Expo 57 version resolver. The native branch is typechecked, but storage and session behavior on Android and iOS have not been exercised in a development build. No native claim is made.
+
+## T14 public catalog
+
+The Playwright MCP session opened the running Expo web app against the real development-preview API. The initial `GET /api/v1/categories` and `GET /api/v1/stories?page=1` returned 200 and displayed three synthetic cards. Each filter dimension was exercised against the real API: `emotion=calm` showed Moonlight One, `timeOfDay=night` showed Moonlight Two, and `classicCharacter=fox` showed Moonlight Three. Combining calm and night showed an explicit empty result; its clear action restored all three cards. A delayed real request exposed the loading state.
+
+A controlled request abort produced the localized catalog error. After removing that route control, MCP clicked retry and the three real cards returned. A separate controlled 13-item list response exercised next and previous page controls: page 2 showed item 13 and disabled Next; Previous restored page 1. These controlled responses supplement the real backend requests because the development manifest has only three items.
+
+MCP inspected 390 × 844 and 1280 × 800 rendered layouts. The phone showed one card column and wrapped filters; desktop showed two card columns. Cards use a decorative placeholder when the API has no artwork URL. The fixture collection has no authorized story-specific art. Network logs showed the expected query parameters and 200 responses; the only browser console error was the intentionally aborted request.

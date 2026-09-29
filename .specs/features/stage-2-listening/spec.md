@@ -148,11 +148,11 @@ The foundation supports adult authentication and private storage, but families c
 | LISTEN-14 | Public final-media streaming | Media | Audio import failures private in T5; selected-public FINAL gate, missing-byte and private denials in T11 |
 | LISTEN-15 | First listening experience | App | Typed login boundary in T12; real Expo web login and in-memory session in T13; native secure-storage runtime pending device gate |
 | LISTEN-16 | First listening experience | App | Real category-request failure and retry in T12; login failure and retry in T13; catalog errors pending T14 |
-| LISTEN-17 | First listening experience | App | Category load and retry in T12; story list and filters pending T14 |
+| LISTEN-17 | First listening experience | App | Category load and retry in T12; real published story list, filters, loading, empty, failure/retry, and controlled pagination in T14 |
 | LISTEN-18 | First listening experience | App | Typed story-detail boundary in T12; detail screen pending T15 |
 | LISTEN-19 | First listening experience | App | In Tasks |
 | LISTEN-20 | First listening experience | App | In Tasks |
-| LISTEN-21 | First listening experience | App | In Tasks |
+| LISTEN-21 | First listening experience | App | T14 catalog filter and paging controls have accessible names and 44-pixel targets; night-player controls pending T16 |
 | LISTEN-22 | First listening experience | Native | In Tasks |
 | LISTEN-23 | First listening experience | Native | In Tasks |
 

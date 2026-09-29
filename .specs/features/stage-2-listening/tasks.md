@@ -258,8 +258,10 @@ T17 -> T18
 
 ### T14: Implement public catalog screen
 
+**Status:** Complete for Expo web with development-preview fixtures. Story-card navigation begins in T15; rights-cleared artwork remains pending.
+
 **What:** Add responsive illustrated catalog cards, category filters, paging, and explicit states.
-**Where:** `apps/mobile/src/features/catalog/list`
+**Where:** `apps/mobile/src/features/catalog/list`, `apps/mobile/src/App.tsx`, `apps/mobile/src/locales/pt-BR.ts`, `docs/validation/stage-2-frontend.md`
 **Depends on:** T13
 **Requirement:** LISTEN-17, LISTEN-21
 **Tools:** Playwright MCP; Skill: `tlc-spec-driven`.

@@ -1,15 +1,15 @@
 # Stage 2 Catalog and Listening Tasks
 
-**Status:** In execution; T1 complete.
+**Status:** T1–T17 committed; former T18 native device proof is deferred to the separate native feature; T19 integrated web acceptance is next.
 **Specification:** [spec.md](./spec.md). **Design:** [design.md](./design.md).
 
 ## Execution Protocol
 
-Execute with the `tlc-spec-driven` skill. For each task, derive tests from its listed acceptance criteria, implement one deliverable, pass its gate, mark the task and traceability before one atomic Conventional Commit, and include those updates in that commit. After the last task, run the independent Verifier with a discrimination sensor and completion gate. This plan alone does not authorize remote actions. Eighteen tasks exceed a single task-budgeted batch, so offer batch sub-agents before Execute; dispatch only if the user accepts.
+Execute with the `tlc-spec-driven` skill. For each task, derive tests from its listed acceptance criteria, implement one deliverable, pass its gate, mark the task and traceability before one atomic Conventional Commit, and include those updates in that commit. After T19, run the independent Verifier against the 21 web criteria with a discrimination sensor and completion gate. This plan alone does not authorize remote actions. The user already authorized sequential batch sub-agents for the implementation batches.
 
 ## Test Coverage Matrix
 
-Provenance: `AGENTS.md`, `ROADMAP.md` section 7, existing `apps/backend/src/**/*.spec.ts`, `apps/backend/test/**/*.integration-spec.ts`, `apps/backend/package.json`, `apps/mobile/package.json`, and `docs/validation/stage-1-frontend.md`. Frontend interaction requires an actual Playwright MCP session with the running Expo web app and backend; native behavior requires a development build on the affected platform.
+Provenance: `AGENTS.md`, `ROADMAP.md` section 7, existing `apps/backend/src/**/*.spec.ts`, `apps/backend/test/**/*.integration-spec.ts`, `apps/backend/package.json`, `apps/mobile/package.json`, and `docs/validation/stage-1-frontend.md`. Frontend interaction requires an actual Playwright MCP session with the running Expo web app and backend. Native behavior belongs to [stage-2-native-listening](../stage-2-native-listening/spec.md).
 
 | Code Layer | Required Test Type | Coverage Expectation | Location Pattern | Run Command |
 | --- | --- | --- | --- | --- |
@@ -18,9 +18,9 @@ Provenance: `AGENTS.md`, `ROADMAP.md` section 7, existing `apps/backend/src/**/*
 | Prisma, import, HTTP, storage, streaming | Integration plus unit | Real migration/import, all public route happy/empty/error paths, byte-exact Range, private denial | `apps/backend/test/**/*.integration-spec.ts` | `pnpm --filter @story/backend test:integration`; schema test when migrating |
 | Transport contracts | Contract/type/build | Public DTO shape and no server imports | `packages/contracts/test`, `packages/contracts/scripts` | `pnpm --filter @story/contracts build` and `pnpm --filter @story/contracts check:imports` |
 | Expo screens and shared state | Playwright MCP plus build/type/lint | Entry, forward/back, inputs, filters, playback, loading/empty/failure, real API, responsive and console/network checks | `docs/validation/stage-2-frontend.md` | Expo web and backend + Playwright MCP; `pnpm --filter @story/mobile build:web` |
-| Native audio | Device development-build evidence | 15-minute/whole-story playback, lock controls, interruption, headphone disconnect on each affected platform | `docs/validation/stage-2-native.md` | Android/iOS device procedure; no browser substitute |
+| Native audio preparation | Configuration introspection plus browser regression | Generated iOS/Android audio capabilities and unchanged web playback; device behavior accepted separately | `apps/mobile/app.json`, `docs/validation/stage-2-frontend.md` | Expo config introspection and Playwright MCP |
 
-Tests live with modified backend units. Integration tests supplement them. A frontend task is complete only after its changed flow is exercised with Playwright MCP; a native feature remains pending until its platform proof passes.
+Tests live with modified backend units. Integration tests supplement them. A frontend task is complete only after its changed flow is exercised with Playwright MCP. A native feature remains pending until its platform proof passes; that does not hold the web completion gate open.
 
 ## Gate Check Commands
 
@@ -31,7 +31,7 @@ Tests live with modified backend units. Integration tests supplement them. A fro
 | Full | Real DB, storage, routes, import | Quick + `pnpm --filter @story/backend test:integration`; use `test:schema` for schema change |
 | Contracts | DTO changes | `pnpm --filter @story/contracts build` and `pnpm --filter @story/contracts check:imports` |
 | Frontend | Every frontend change | `pnpm --filter @story/mobile build:web`; `pnpm lint`; `pnpm typecheck`; real Expo web/API Playwright MCP session recorded under `docs/validation/` |
-| Native | Background/lock/interruption behavior | Development-build device procedure on Android and iOS, with evidence per platform |
+| Native | Background/lock/interruption behavior in the separate native feature | Development-build device procedure on Android and iOS, with evidence per platform |
 | Build | Phase end and final delivery | `pnpm lint`, `pnpm typecheck`, `pnpm build`, backend `test:unit`, applicable integration/schema checks, contracts check |
 
 Use the repository's actual scripts and record exact commands and test counts during implementation.
@@ -52,13 +52,13 @@ T1 -> T2 -> T3 -> T4
 T5 -> T6 -> T7 -> T8 -> T9 -> T10 -> T11
 ```
 
-### Phase 3: App and native listening
+### Phase 3: Web app and native configuration preparation
 
 ```text
-T12 -> T13 -> T14 -> T15 -> T16 -> T17 -> T18
+T12 -> T13 -> T14 -> T15 -> T16 -> T17
 ```
 
-### Phase 4: Integrated acceptance
+### Phase 4: Integrated web acceptance
 
 ```text
 T19
@@ -69,7 +69,7 @@ Cross-phase dependencies:
 ```text
 T4 -> T5
 T11 -> T12
-T18 -> T19
+T17 -> T19
 ```
 
 ## Task Breakdown
@@ -244,16 +244,16 @@ T18 -> T19
 
 ### T13: Implement adult login screen and credential adapter
 
-**Status:** Complete for Expo web. Native secure-storage runtime behavior remains pending with T18 and the device acceptance gate.
+**Status:** Complete for Expo web. Native secure-storage runtime behavior belongs to the deferred native feature.
 
 **What:** Add adult sign-in UI with native secure token storage and web memory session.
 **Where:** `apps/mobile/src/features/auth`, `apps/mobile/src/App.tsx`, `apps/mobile/src/locales/pt-BR.ts`, `apps/mobile/app.json`, `apps/mobile/package.json`, `pnpm-lock.yaml`, `docs/validation/stage-2-frontend.md`
 **Depends on:** T12
 **Requirement:** LISTEN-15, LISTEN-16
 **Tools:** Playwright MCP; Skill: `tlc-spec-driven`.
-**Done when:** Valid/invalid login, retry, loading, public browse, and back navigation work against the real API on Expo web; the native secure-storage adapter typechecks. Native runtime behavior is accepted only after a device development-build check in T18.
+**Done when:** Valid/invalid login, retry, loading, public browse, and back navigation work against the real API on Expo web; the native secure-storage adapter typechecks. Native runtime behavior is accepted only under the separate native feature.
 **Tests:** Playwright MCP real login flow and controlled failure; native secure-storage behavior remains pending until a development build is available.
-**Gate:** Frontend. Native runtime claim remains pending T18.
+**Gate:** Frontend. Native runtime claim is outside this web gate.
 **Commit:** `feat(mobile): add adult sign-in flow`
 
 ### T14: Implement public catalog screen
@@ -286,7 +286,7 @@ T18 -> T19
 
 ### T16: Implement one shared player and night screen
 
-**Status:** Complete for Expo web with real media and controlled fixtures. Native playback and lock-screen behavior remain pending T18.
+**Status:** Complete for Expo web with real media and controlled fixtures. Native playback and lock-screen behavior belong to the deferred native feature.
 
 **What:** Add app-level playback owner, platform adapters, and the Stitch-inspired night player.
 **Where:** `apps/mobile/src/features/player`, `apps/mobile/src/App.tsx`, `apps/mobile/src/locales/pt-BR.ts`, `apps/mobile/app.json`, `apps/mobile/package.json`, `pnpm-lock.yaml`, `docs/validation/stage-2-frontend.md`
@@ -300,41 +300,29 @@ T18 -> T19
 
 ### T17: Configure native background playback
 
-**Status:** Complete as native configuration preparation. Device behavior remains pending T18.
+**Status:** Complete as native configuration preparation. Device behavior remains pending in the separate native feature; T19 web acceptance does not claim it.
 
 **What:** Configure Expo background playback, an exclusive audio session, lock-screen metadata and controls, and disable recording permissions.
 **Where:** `apps/mobile/app.json`, `apps/mobile/src/features/player`, `docs/validation/stage-2-frontend.md`
 **Depends on:** T16
-**Requirement:** LISTEN-22, LISTEN-23
+**Requirement:** NATIVE-04, NATIVE-05, NATIVE-06 in [stage-2-native-listening](../stage-2-native-listening/spec.md)
 **Tools:** Expo config introspection and Playwright MCP; Skill: `tlc-spec-driven`.
 **Done when:** The generated native configuration includes iOS audio background mode and Android media playback service and permissions without recording permission; the app configures its audio session and one active lock-screen player; the affected web flow still works.
-**Tests:** Expo config introspection, typecheck, lint, web build, and Playwright MCP browser regression. Actual native behavior is T18.
+**Tests:** Expo config introspection, typecheck, lint, web build, and Playwright MCP browser regression. Actual native behavior is deferred.
 **Gate:** Config, Build, and Frontend.
 **Commit:** `feat(mobile): configure native background audio`
 
-### T18: Prove native background playback
+### T19: Verify integrated web listening acceptance
 
-**What:** Run the listening device procedure separately on Android and iOS and correct any platform behavior found.
-**Where:** `docs/validation/stage-2-native.md`, `apps/mobile/src/features/player`
-**Depends on:** T17
-**Requirement:** LISTEN-15, LISTEN-19 through LISTEN-23
-**Tools:** Android/iOS development builds; Skill: `tlc-spec-driven`.
-**Done when:** At least 15 minutes or a longer story to its end, lock-screen pause/resume/seek, competing audio, headphone disconnect, secure credential storage, and single-player behavior are evidenced separately on Android and iOS; any unavailable platform stays pending.
-**Tests:** Native device evidence per platform; Playwright MCP for any changed browser-compatible controls.
-**Gate:** Native plus Frontend.
-**Commit:** `test(mobile): prove native lock-screen listening`
-
-### T19: Verify integrated stage 2 acceptance
-
-**What:** Rehearse a clean local import and real login-to-listening journey, record evidence, and close only passing criteria.
+**What:** Rehearse a clean local preview import and real login-to-listening journey, record evidence, and close the web criteria.
 **Where:** `docs/validation/stage-2-delivery.md`
-**Depends on:** T18
-**Requirement:** LISTEN-01 through LISTEN-23
-**Tools:** Playwright MCP, Compose, devices, test runners; Skill: `tlc-spec-driven`.
-**Done when:** Full backend unit suite and applicable integration/schema tests pass; Expo browser path passes; native results and rights-cleared asset provenance are explicit; the independent Verifier report passes before completion is claimed.
-**Tests:** Existing full backend, contract, frontend MCP, and native acceptance evidence; no deferred test is called passing.
-**Gate:** Build, Frontend, Native, and independent verifier.
-**Commit:** `docs(stage-2): record integrated listening validation`
+**Depends on:** T17
+**Requirement:** LISTEN-01 through LISTEN-21
+**Tools:** Playwright MCP, Compose, test runners; Skill: `tlc-spec-driven`.
+**Done when:** A fresh local development-preview import is repeatable, backend unit/integration/schema/image suites and relevant contracts/build gates pass, and Expo web login, filters, detail, playback, errors, retry, and back navigation pass against the real API through Playwright MCP. The delivery report records the evidence and explicitly separates native device behavior and real-content user testing.
+**Tests:** Existing full backend and contract suites plus actual Expo web/API Playwright MCP journeys; controlled fixtures may supplement failure and long-media checks.
+**Gate:** Build and Frontend. After this task is committed, dispatch the independent web-scope Verifier and run `validate_state.py stage-2-listening` as the feature completion gate.
+**Commit:** `docs(stage-2): record web listening acceptance`
 
 ## Diagram-Definition Cross-Check
 
@@ -342,10 +330,10 @@ T18 -> T19
 | --- | --- | --- |
 | 1 | T1→T2→T3→T4 | Match |
 | 2 | T5→T6→T7→T8→T9→T10→T11 | Match |
-| 3 | T12→T13→T14→T15→T16→T17→T18 | Match |
+| 3 | T12→T13→T14→T15→T16→T17 | Match |
 | 4 | T19 has only a backward-phase dependency | Match |
 
-Cross-phase dependencies are T4→T5, T11→T12, and T18→T19; all point backward in phase order.
+Cross-phase dependencies are T4→T5, T11→T12, and T17→T19; all point backward in phase order.
 
 ## Task Granularity Check
 
@@ -353,8 +341,8 @@ Cross-phase dependencies are T4→T5, T11→T12, and T18→T19; all point backwa
 | --- | --- | --- |
 | T1–T4 | One plan, contract, migration, or manifest per task | Granular |
 | T5–T11 | One domain capability or endpoint per task, with co-located tests | Granular |
-| T12–T18 | One API boundary, screen, player, native configuration, or device proof per task | Granular |
-| T19 | One integrated acceptance report | Granular |
+| T12–T17 | One API boundary, screen, player, or native configuration per task | Granular |
+| T19 | One integrated web acceptance report | Granular |
 
 ## Test Co-location Validation
 
@@ -367,5 +355,4 @@ Cross-phase dependencies are T4→T5, T11→T12, and T18→T19; all point backwa
 | T5–T11 | Backend behavior and boundaries | Unit + integration | Co-located unit + integration | Match |
 | T12–T16 | Expo app | Playwright MCP + build | Real API MCP and controlled failure checks | Match |
 | T17 | Native audio configuration + browser-compatible controls | Config introspection + MCP | Config + MCP | Match |
-| T18 | Native playback | Native device + MCP for browser changes | Native + MCP | Match |
-| T19 | Integrated acceptance | All relevant gates | Full gate and evidence | Match |
+| T19 | Integrated web acceptance | Backend, contract, build, frontend MCP; independent Verifier after commit | Full web gate, report, then feature completion check | Match |

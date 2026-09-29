@@ -1,7 +1,7 @@
-# Stage 2 Catalog and Listening Design
+# Stage 2 Web Catalog and Listening Design
 
 **Specification:** [spec.md](./spec.md). **Context:** [context.md](./context.md).
-**Status:** UX plan confirmed for implementation. Public collection acceptance remains pending rights-cleared assets.
+**Status:** Web implementation exists; integrated web acceptance remains pending. Native runtime and real-content user testing have separate gates.
 
 ## Chosen Architecture
 
@@ -182,24 +182,24 @@ Add nullable `import_key`, `published_track_id`, `published_at`, `reviewed_by_id
 
 The orchestrator validates the manifest and ADMIN actor, upserts a private Catalog draft, asks Audio to validate/store an AudioTrack for that Story ID, then asks Catalog to select/publish it after checking Audio readiness and the review record. A failure before the last step leaves the Story private. On retry, each domain locates its own row by `import_key` and verifies the source checksum before writing new bytes; changing a published item requires another review. The command accepts a masked admin credential or a documented local authenticated actor flow and never accepts an unchecked role flag. The importer's command output includes manifest IDs and sanitized outcomes only.
 
-The synthetic manifest stays private on normal import. An explicit `--development-preview` run in a local `NODE_ENV=development` environment authenticates an ADMIN and records the preview review. Public queries include `DEVELOPMENT_ONLY` rows only when `NODE_ENV` is not production and `STORY_DEVELOPMENT_PREVIEW_CATALOG=true`. This local preview supplies real API responses for browser verification and does not satisfy the rights-cleared public collection criterion.
+The synthetic manifest stays private on normal import. An explicit `--development-preview` run in a local `NODE_ENV=development` environment authenticates an ADMIN and records the preview review. Public queries include `DEVELOPMENT_ONLY` rows only when `NODE_ENV` is not production and `STORY_DEVELOPMENT_PREVIEW_CATALOG=true`. This local preview supplies real API responses for browser verification and supports the technical web milestone. It does not satisfy real-content user testing or production publication approval. Real stories and audio will enter during user-test preparation with item-level origin, rights, credits, editorial review, and valid final media; artwork may use the existing placeholder until authorized art is supplied.
 
 `GET /api/v1/stories`: `page` starts at 1, `pageSize` defaults to 12 and is 1–50; one slug per category dimension; order by `publishedAt DESC, id ASC`; response `{ items, page, pageSize, total }`. A filter value not in the category table gives an empty result; malformed input gives 400. `GET /api/v1/stories/:id` uses UUID path IDs. Category response groups categories by English dimension keys. Only transport DTOs enter `packages/contracts`.
 
 Media supports full GET/HEAD and one `bytes=start-end`, `bytes=start-`, or `bytes=-suffix` request. No multipart ranges. Send `Cache-Control` appropriate to immutable selected media, `Content-Type`, `Content-Length`, `Accept-Ranges`, and `Content-Range` for 206/416. Extend the `AudioStorage` interface and local adapter with bounded range reads, so the Audio service never reaches into filesystem paths or buffers a complete file. Missing storage bytes fail closed and do not expose storage keys. Public media IDs are opaque UUIDs, never paths.
 
-Use `expo-audio` after confirming the installed Expo 57 API. Configure background playback and lock-screen metadata/controls in a development build; Android sustained background audio needs active lock-screen controls according to Expo documentation. Disable microphone/recording permissions. Web runs an explicit browser adapter for compatible playback, and its browser result does not count as native proof. On interruption or headphone disconnect, pause and require a user resume unless platform behavior forces a stronger policy; record the observed native behavior separately. Replace the current track in the same player owner instead of mounting a new player per screen.
+Use `expo-audio` after confirming the installed Expo 57 API. Background playback and lock-screen metadata/controls are configured, but their runtime acceptance belongs to [stage-2-native-listening](../stage-2-native-listening/spec.md) when development builds are available. Disable microphone/recording permissions. Web runs an explicit browser adapter for compatible playback, and its browser result does not count as native proof. On interruption or headphone disconnect, pause and require a user resume unless platform behavior forces a stronger policy; record the observed native behavior separately. Replace the current track in the same player owner instead of mounting a new player per screen.
 
 ## Verification and Risks & Concerns
 
 | Concern | Mitigation / evidence gate |
 | --- | --- |
-| No rights-cleared starter media or artwork is currently in the repository | Use synthetic fixtures for deterministic development, require a real manifest with source/rights credits before declaring the public collection complete. |
+| No rights-cleared starter media or artwork is currently in the repository | Use synthetic fixtures for deterministic web acceptance. Add real stories and audio with source/rights credits during user-test preparation; keep production publication approval separate. |
 | Existing Story has no selected published track field | Add the migration before public queries; test that unselected/private tracks never stream. |
 | Existing AudioStorage is private-only infrastructure | Add an Audio-owned visibility gate and Range integration tests; never make raw storage keys routable. |
 | Expo app is a single scaffold screen and has no navigation/player or mobile test harness | Build feature modules incrementally; use a real Expo web + API Playwright MCP session for each frontend task; validate native behavior separately. |
 | SecureStore lacks a web equivalent | Native encrypted storage; web token lives in memory and is cleared on reload; public listening remains accessible. |
 | The Stitch source uses compact text and tiny controls in a desktop viewport | Enforce mobile hit-area, contrast, focus, and responsive checks against rendered screens. |
-| Native background playback can stop when controls or session mode are misconfigured | Development-build proof on each affected platform with a 15-minute session and external interruption tests. |
+| Native background playback can stop when controls or session mode are misconfigured | Defer the device proof to the native feature; do not infer it from web playback. |
 
 No new project-level architecture decision supersedes `.specs/STATE.md`; that file currently has no active AD entry. The chosen design conforms to ROADMAP.md and AGENTS.md.

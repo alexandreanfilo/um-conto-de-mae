@@ -6,11 +6,11 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 
 ## Handoff
 
-- **Feature**: `stage-1-foundation`
-- **Phase / Task**: Stage 1 is complete; all 30 tasks and 42 acceptance criteria passed independent verification.
-- **Completed**: T21 documents and verifies clean setup, migrations, seed, account provisioning, authentication, readiness, persistent volumes, tests, and LAN diagnostics. The final P0 sensor killed 6/6 mutations.
-- **In-progress**: None.
-- **Next step**: Plan Stage 2 catalog and player work.
-- **Blockers**: None.
-- **Uncommitted files**: None expected after the validation closure commit.
+- **Feature**: `stage-2-listening`; Stage 1 remains complete and independently verified (30 tasks, 42 criteria).
+- **Phase / Task**: T1–T17 are committed. Former T18 native device proof is deferred to a separate feature. T19 integrated web acceptance remains pending.
+- **Completed**: Public catalog, final-track import and streaming, adult login, responsive catalog/detail, one web player, and native background-audio configuration. The September 29 local gates passed: 234 backend unit tests, 105 integration tests, 15 schema tests, 5 image tests, monorepo lint/typecheck/build, Expo web build, and Playwright MCP browser flows against the real development API. Spec and task structural validators pass.
+- **In-progress**: Complete T19 web acceptance. The current catalog contains only three synthetic development-preview fixtures.
+- **Next step**: Finish T19 with the local web/API gates and Playwright MCP evidence, then dispatch an independent Verifier for the 21 web criteria. Validate native behavior when Android and iPhone development builds become available. Supply real stories and audio during user-test preparation, subject to source, rights, credits, editorial, and media checks.
+- **Blockers**: Android and iOS development builds are unavailable for the separate native feature. No rights-cleared story audio or artwork is available for user testing yet. These do not block the web technical milestone; its completion gate awaits T19 and `validation.md`.
+- **Uncommitted files**: The draft web delivery report remains in the working tree outside the plan commit.
 - **Branch**: `main`

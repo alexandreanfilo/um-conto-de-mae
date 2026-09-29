@@ -9,9 +9,9 @@ Este é o documento único de planejamento do produto: reúne escopo, arquitetur
 
 O objetivo é construir um MVP funcional local para validar a experiência de contação de histórias infantis sem necessidade de interação com a tela (*screen-free*), com acervo de domínio público, tratamento de voz pela ElevenLabs e mixagem de sonoplastia.
 
-O repositório está na fase de planejamento, sem aplicação, infraestrutura ou testes implementados. O trabalho começa pela criação do monorepo.
+A etapa 1 está implementada e validada. Na etapa 2, catálogo, API de mídia e experiência web de escuta estão implementados com fixtures de desenvolvimento; o aceite integrado web ainda precisa ser fechado. A prova nativa em Android e iPhone fica em uma trilha posterior.
 
-O primeiro marco de produto será navegar no catálogo e ouvir uma história com a tela bloqueada. O MVP estará concluído quando também for possível enviar uma gravação, acompanhar seu processamento pela ElevenLabs e pelo FFmpeg, revisar o resultado, publicá-lo no catálogo e consumi-lo pelo feed RSS local.
+O primeiro marco de produto será navegar no catálogo e ouvir uma história completamente na web. A escuta com a tela bloqueada permanece necessária para a experiência nativa e para a definição final do MVP, mas não bloqueia o aceite do marco web. O MVP estará concluído quando também for possível enviar uma gravação, acompanhar seu processamento pela ElevenLabs e pelo FFmpeg, revisar o resultado, publicá-lo no catálogo e consumi-lo pelo feed RSS local.
 
 As etapas 1–4 compõem o MVP. As etapas 5–9 ficam planejadas como evolução após a validação. Testes básicos, autenticação, autorização e validação de arquivos entram desde suas primeiras funcionalidades; a etapa 9 amplia a governança.
 
@@ -140,7 +140,9 @@ Todas as etapas seguem os requisitos de testes e idioma definidos no `AGENTS.md`
 
 ### Etapa 2 — catálogo e primeira experiência de escuta
 
-**Dependência:** etapa 1 e amostras do acervo. **Prioridade:** P0.
+**Dependência:** etapa 1 e fixtures de desenvolvimento para o aceite técnico web. **Prioridade:** P0.
+
+**Planejamento detalhado:** [requisitos web](.specs/features/stage-2-listening/spec.md), [contexto e referência Stitch](.specs/features/stage-2-listening/context.md), [desenho, fluxos e wireframes](.specs/features/stage-2-listening/design.md) e [tarefas e verificações web](.specs/features/stage-2-listening/tasks.md). A [validação nativa](.specs/features/stage-2-native-listening/spec.md) tem requisitos e aceite separados. A faixa de 3–6 anos com responsável foi confirmada; os demais padrões marcados como não confirmados nos requisitos permanecem propostas.
 
 **Planejamento inicial de UX/UI:** definir a experiência para crianças e pais antes de implementar as telas desta etapa.
 
@@ -163,9 +165,13 @@ Todas as etapas seguem os requisitos de testes e idioma definidos no `AGENTS.md`
 6. Aplicar tema escuro de baixa luminosidade e controles legíveis; o produto não promete alteração física da emissão de luz azul da tela.
 7. Configurar sessão de áudio, metadados e controles da tela bloqueada. Desativar permissões de gravação desnecessárias nesta fase.
 
-**Aceite:** telas seguem os fluxos e o padrão visual definidos para crianças e pais, com navegação e funcionamento verificados por Playwright MCP; catálogo exibe somente itens publicados e filtra pelas três dimensões; áudio toca por pelo menos 15 minutos ou por toda uma história mais longa com a tela bloqueada; pausa/retomada e seek funcionam. Registrar teste em Android e iOS, incluindo interrupção por outro áudio e desconexão de fone. Uma plataforma não testada fica pendente, sem ser declarada validada.
+**Aceite do marco web:** telas seguem os fluxos e o padrão visual definidos para crianças e pais, com navegação e funcionamento verificados por Playwright MCP contra a API real; catálogo exibe somente itens visíveis no ambiente de teste e filtra pelas três dimensões; áudio reproduz, pausa, retoma, busca e mantém um único player durante a navegação. As fixtures sintéticas servem ao aceite técnico local e não constituem acervo autorizado para publicação.
 
-**Marco de produto:** primeira sessão completa de escuta, ainda usando áudio pré-processado do acervo.
+**Aceite nativo posterior:** em development builds de Android e iPhone, áudio toca por pelo menos 15 minutos ou até o fim de uma história mais longa com a tela bloqueada; pausa/retomada e seek funcionam nos controles externos; interrupção por outro áudio e desconexão de fone são verificadas separadamente. Uma plataforma não testada fica pendente, sem ser declarada validada. Esse aceite não bloqueia o marco web.
+
+**Acervo para testes com usuários:** histórias e áudios reais serão adicionados quando os testes forem preparados. Cada item precisa de origem, direitos de uso, créditos, revisão editorial e áudio validado antes de qualquer publicação; a arte pode continuar com o tratamento visual provisório enquanto não houver arte autorizada. A ausência desse acervo não bloqueia o aceite técnico web.
+
+**Marco de produto:** primeira sessão completa de escuta na web, com áudio pré-processado. O teste com usuários e o marco nativo têm aceites próprios.
 
 ### Etapa 3 — ingestão, ElevenLabs e mixagem
 
@@ -210,14 +216,15 @@ As integrações previstas usam os endpoints documentados de [isolamento de áud
 | 03 | Autenticação, autorização e provisionamento local | 02 |
 | UX/UI | Planejamento inicial da etapa 2: faixa etária, fluxos para crianças e pais, wireframes e padrão visual | 03 |
 | 04 | Importação do acervo, catálogo REST e streaming com Range | 03 |
-| 05 | App: catálogo, player, tema escuro e reprodução com tela bloqueada | 04, UX/UI |
+| 05 | App web: catálogo, player, tema escuro e jornada de escuta validada com Playwright MCP | 04, UX/UI |
+| 05N | App nativo: tela bloqueada, controles externos, interrupções e armazenamento seguro validados por plataforma | 05 e acesso a development builds Android/iPhone |
 | 06 | Upload validado, jobs persistentes e provedor simulado | 03 |
 | 07 | ElevenLabs, mixagem, recuperação de falhas e validação final | 06 + prova FFmpeg |
 | 08 | Revisão e publicação ligando o pipeline ao catálogo | 04, 07 |
 | 09 | RSS e validações de publicação | 08 |
-| 10 | Teste integrado em aparelhos, documentação e demonstração do MVP | 05, 09 |
+| 10 | Teste integrado em aparelhos, documentação e demonstração do MVP | 05N, 09 e acervo real revisado |
 
-As entregas 05 e 06–07 têm dependências independentes depois dos contratos definidos. Isso permite reorganizar o trabalho sem atrasar a primeira experiência de escuta. Cada entrega inclui seus testes relevantes; a entrega 10 consolida a validação.
+As entregas 05 e 06–07 têm dependências independentes depois dos contratos definidos. A entrega 05N pode esperar pelos aparelhos sem impedir o aceite web da 05. Histórias e áudios reais entram nos testes com usuários, com origem e revisão registradas. Cada entrega inclui seus testes relevantes; a entrega 10 consolida a validação do MVP.
 
 ## 7. Estratégia de verificação
 
@@ -237,8 +244,8 @@ As entregas 05 e 06–07 têm dependências independentes depois dos contratos d
 | `fluent-ffmpeg` sem manutenção | Prova inicial, versões fixadas, adaptador isolado e decisão registrada se for preciso revisar a biblioteca exigida | 01, 07 |
 | Credencial e disponibilidade ElevenLabs | Desenvolver com amostras simuladas; obter credencial antes de validar o pipeline real | 07 |
 | Origem do texto, tradução, voz e trilha | Manifesto por item e revisão antes da publicação; amostras sintéticas exercitam código, mas não substituem o acervo | 04, 08 |
-| Acesso a aparelhos/builds | Validar Android/iOS cedo e manter evidência separada por plataforma | 01, 05, 10 |
-| Conectividade celular → host | Endereço LAN configurável e roteiro de diagnóstico; não depender de `localhost` no dispositivo | 05, 10 |
+| Acesso a aparelhos/builds | Manter a validação Android/iOS pendente e evidência separada por plataforma, sem bloquear o marco web | 01, 05N, 10 |
+| Conectividade celular → host | Endereço LAN configurável e roteiro de diagnóstico; não depender de `localhost` no dispositivo | 05N, 10 |
 | Arquivos grandes/consumo de CPU e disco | Limites de tamanho/duração, processamento serial, streaming, timeout e limpeza documentada | 06, 07 |
 | Distribuição externa versus MVP local | Feed local como aceite; acesso público e requisitos específicos do agregador em entrega posterior | 09 |
 
@@ -266,4 +273,4 @@ Antes de ampliar geração automática ou distribuição pública, antecipar os 
 - O código e os contratos usam terminologia exclusivamente em inglês e respeitam as fronteiras dos domínios.
 - Os checks relevantes passam e as limitações/pendências externas estão registradas. Funcionalidade dependente de credencial ou aparelho ainda não testado não é marcada como concluída.
 
-O próximo trabalho executável, após a validação independente da etapa 1, é o planejamento de UX/UI da etapa 2.
+O próximo trabalho executável é fechar o aceite técnico da experiência web da etapa 2 com as fixtures de desenvolvimento. Histórias e áudios reais entram na preparação dos testes com usuários; a prova nativa permanece pendente até haver development builds Android e iPhone.

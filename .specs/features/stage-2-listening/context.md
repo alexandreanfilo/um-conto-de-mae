@@ -2,13 +2,15 @@
 
 **Gathered:** September 28, 2026
 **Specification:** [spec.md](./spec.md)
-**Status:** Draft; audience decision confirmed by the user.
+**Status:** Web-first delivery order confirmed by the user; native proof and real-content user testing are separate.
 
-**Execution update:** The user approved sequential batch agents and confirmed that no rights-cleared story, audio, or artwork is available. Stage 2 uses synthetic development fixtures; public collection acceptance remains pending. Android and iOS development builds are also unavailable, so native playback acceptance remains pending.
+**Execution update:** The user approved sequential batch agents and confirmed that no rights-cleared story, audio, or artwork is available. Stage 2 uses synthetic development fixtures. On September 29, 2026, the user made complete web listening the first objective, deferred Android and iPhone device proof, and said real stories and audio will be supplied during user testing. Public-content approval remains separate from technical web acceptance.
 
 ## Feature Boundary
 
 Stage 2 delivers a documented child/parent experience, a small published starter catalog, and a single listening player. It uses preprocessed audio; generation, recording, timers, subscriptions, and editorial production remain later work.
+
+The current feature's completion gate covers the web experience with a local development-preview catalog. [Native listening](../stage-2-native-listening/spec.md) holds the device-only acceptance criteria. User testing will use real stories and audio once each item's origin, rights, credits, review, and final-media validation are recorded; placeholder artwork is acceptable until authorized art is available.
 
 ## Implementation Decisions
 
@@ -36,7 +38,7 @@ Stage 2 delivers a documented child/parent experience, a small published starter
 ## Specific References
 
 - Stitch screen `projects/7311711338158675536/screens/2f55da705c844e2e99d0caa0a352ede8` supplied by the user; read through Stitch MCP on September 28, 2026.
-- `ROADMAP.md` stage 2 controls product scope and native playback acceptance.
+- `ROADMAP.md` stage 2 controls product scope and now separates the web milestone from native playback acceptance.
 
 ## Deferred Ideas
 

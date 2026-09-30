@@ -111,7 +111,7 @@ The Stage 2 listening flows work, but their visual hierarchy and playback contro
 | UI21-01 | P1: Browse stories in Stitch visual system | Design | Pending |
 | UI21-02 | P1: Browse stories in Stitch visual system | Design | Pending |
 | UI21-03 | P1: Switch between day/night appearances | Design | Pending |
-| UI21-04 | P1: Switch between day/night appearances | Design | Pending |
+| UI21-04 | P1: Switch between day/night appearances | Design | Implementing |
 | UI21-05 | P1: Keep playback available while browsing | Design | Pending |
 | UI21-06 | P1: Keep playback available while browsing | Design | Pending |
 | UI21-07 | P2: Preserve adult and accessibility flows | Design | Pending |

@@ -62,6 +62,7 @@ T6
 **Depends on**: None
 **Reuses**: Existing Expo SDK and pnpm workspace.
 **Requirement**: UI21-04
+**Status**: ✅ Complete
 
 **Tools**:
 
@@ -71,8 +72,11 @@ T6
 **Done when**:
 
 - [ ] The mobile package declares SDK-compatible Expo Font and both Stitch typeface packages.
-- [ ] `pnpm-lock.yaml` records the resolved packages.
-- [ ] Mobile typecheck and web export pass.
+- [x] The mobile package declares SDK-compatible Expo Font and both Stitch typeface packages.
+- [x] `pnpm-lock.yaml` records the resolved packages.
+- [x] Mobile typecheck, lint, and web export pass.
+
+**Verification**: `expo-font@~57.0.4` and both Google font packages at `0.4.2` installed via Expo's SDK-aware installer; mobile typecheck, lint, and web export passed. Runtime font loading is verified with T2.
 
 **Tests**: Playwright MCP confirms the app still loads after the dependency change; no isolated unit suite exists for package metadata.
 **Gate**: build

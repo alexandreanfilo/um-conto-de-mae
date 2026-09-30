@@ -94,6 +94,10 @@ Playwright opened the adult account screen by its accessible name. The email and
 
 The day/night radio controls also received keyboard focus in order and exposed the browser's visible 1px focus outline.
 
+## T8: Theme propagation verification clarification
+
+The only appearance selector is in the catalog, matching the supplied Stitch header. Playwright toggled each radio and read `aria-checked="true"`; the catalog title computed to `PlusJakartaSans_700Bold`. After opening detail and player, the night artwork computed to `rgb(16, 27, 52)` and the day artwork to `rgb(221, 234, 240)`. Navigation back to the catalog retained the selected appearance. The test verifies propagation from the supplied catalog selector instead of expecting duplicate controls on detail/player screens. The flow logged no browser errors.
+
 ## Full repository gates
 
 | Command                                                                                                                                        | Outcome                                                           |

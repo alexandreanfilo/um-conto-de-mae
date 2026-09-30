@@ -66,7 +66,7 @@ The Stage 2 listening flows work, but their visual hierarchy and playback contro
 3. WHILE either appearance is active THEN the system SHALL expose the selected appearance through an accessible selected state and localized accessible name.
 4. The system SHALL use Plus Jakarta Sans for headings and controls and Nunito Sans for body copy.
 
-**Independent Test**: Toggle day/night on catalog, detail, and player, then verify colors, typefaces, selected state, and that navigation retains the chosen appearance.
+**Independent Test**: Select day/night in the catalog, verify its accessible selected state and visible palette, then open detail and player to confirm the selected appearance carries across routes. Return to the catalog, switch appearance, and repeat the route check.
 
 ### P1: Keep playback available while browsing ⭐ MVP
 
@@ -94,7 +94,7 @@ The Stage 2 listening flows work, but their visual hierarchy and playback contro
 1. WHEN the adult account control is activated THEN the system SHALL open the existing login screen and allow return to the catalog.
 2. The system SHALL preserve accessible names, keyboard operation, visible focus, and minimum 44 CSS pixel interactive targets for actionable controls.
 
-**Independent Test**: Use keyboard and Playwright role/name selectors to enter and leave login and activate filters, story actions, theme controls, and playback controls.
+**Independent Test**: Use keyboard and Playwright role/name selectors to enter and leave login and activate filters, story actions, the catalog theme controls, and playback controls.
 
 ## Edge Cases
 

@@ -124,5 +124,6 @@ Use the references' centered editorial spacing, soft story art, pill controls, a
 | Font strategy | Bundled Expo Google Font packages loaded with `useFonts` | Matches the confirmed Stitch design system on web and native without runtime font-network requests. |
 | Missing story artwork | Original code-native vector artwork | Avoids using unlicensed story art and keeps a lightweight local fallback. |
 | Player dock | Render beside the current route from `App` using the existing playback state | Matches the references while preserving the single-player invariant. |
+| Appearance selector placement | Keep the day/night selector in the catalog; carry its value through detail and player routes | The supplied references show the selector in the catalog header, and the shared app context keeps downstream screens consistent without duplicating navigation controls. |
 
 Expo documents bundled Google Font packages and the `useFonts` hook for loading fonts across platforms; see [Expo Fonts](https://docs.expo.dev/develop/user-interface/fonts/).

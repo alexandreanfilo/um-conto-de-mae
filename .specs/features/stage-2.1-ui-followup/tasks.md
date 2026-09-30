@@ -53,6 +53,12 @@ T4 → T5 → T6
 T7
 ```
 
+### Phase 4: Verification alignment
+
+```
+T8
+```
+
 ## Task Breakdown
 
 ### Phase 1: Appearance foundation
@@ -240,14 +246,40 @@ The adult login route was also opened by accessible name, keyboard tab order and
 **Tests**: Playwright MCP integrated real API and media flow, both themes/viewports, keyboard/accessibility, and browser error/network review.
 **Gate**: build
 
+### Phase 4: Verification alignment
+
+#### T8: Align the theme route verification with the shared selector
+
+**What**: Make the independent theme test describe the supplied catalog selector and verify that its day/night value carries through detail and full-player routes.
+**Where**: `.specs/features/stage-2.1-ui-followup/spec.md`, `.specs/features/stage-2.1-ui-followup/design.md`, `docs/validation/stage-2.1-ui-followup.md`
+**Depends on**: T7
+**Reuses**: App-level `AppearanceProvider` and existing detail/player route flows.
+**Requirement**: UI21-03, UI21-07
+
+**Tools**:
+
+- MCP: Playwright MCP
+- Skill: `tlc-spec-driven`
+
+**Done when**:
+
+- [x] The independent test requires changing appearance in the catalog and verifying appearance on detail and player.
+- [x] Playwright evidence confirms both day and night persist into detail and player routes.
+
+**Verification**: Playwright MCP toggled day/night at the catalog and verified each radio reported `aria-checked=true`. The catalog heading used `PlusJakartaSans_700Bold`; detail and player art backgrounds were `rgb(16, 27, 52)` in night mode and `rgb(221, 234, 240)` in day mode. This checks propagation from the supplied catalog selector, without adding an unreferenced duplicate on detail/player.
+
+**Tests**: Playwright MCP catalog → detail → player route checks in both appearances.
+**Gate**: quick
+
 ## Phase Execution Map
 
 ```
-Phase 1 → Phase 2 → Phase 3
+Phase 1 → Phase 2 → Phase 3 → Phase 4
 
 Phase 1: T1 → T2 → T3
 Phase 2: T4 → T5 → T6
 Phase 3: T7
+Phase 4: T8
 ```
 
 ## Task Granularity Check
@@ -261,6 +293,7 @@ Phase 3: T7
 | T5: Restyle story detail | One screen, reusing the catalog artwork | ✅ Complete |
 | T6: Restyle full player | One screen reusing shared story artwork | ✅ Complete |
 | T7: Add persistent dock | App shell, dock presentation, and route-space adjustment | ✅ Complete |
+| T8: Align theme route verification | One acceptance-test clarification with route validation | ✅ Complete |
 
 ## Diagram-Definition Cross-Check
 
@@ -273,6 +306,7 @@ Phase 3: T7
 | T5 | T4 | T4 → T5 | ✅ Match |
 | T6 | T5 | T5 → T6 | ✅ Match |
 | T7 | T6 | T6 → T7 | ✅ Match |
+| T8 | T7 | T7 → T8 | ✅ Match |
 
 ## Test Co-location Validation
 
@@ -285,3 +319,4 @@ Phase 3: T7
 | T5 | Story detail/navigation | Playwright MCP | Playwright MCP | ✅ Match |
 | T6 | Player integration | Playwright MCP | Playwright MCP | ✅ Match |
 | T7 | App-shell dock integration | Playwright MCP | Playwright MCP | ✅ Match |
+| T8 | Appearance route propagation | Playwright MCP | Playwright MCP | ✅ Match |

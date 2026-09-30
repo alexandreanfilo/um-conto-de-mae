@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 17,
+  "next_id": 20,
   "lessons": [
     {
       "id": "L-001",
@@ -292,6 +292,60 @@
       ],
       "created": "2026-09-29T20:53:19Z",
       "last_seen": "2026-09-29T20:53:19Z"
+    },
+    {
+      "id": "L-017",
+      "key": "ac_gap::measure keyboard access accessible names and hit box dimensions for every actionable control class in browser flows",
+      "text": "Measure keyboard access, accessible names, and hit-box dimensions for every actionable control class in browser flows.",
+      "signal": "ac_gap",
+      "scope": "mobile-ui",
+      "status": "candidate",
+      "features": [
+        "stage-2.1-ui-followup"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "P2 Accessibility 2 (mobile-ui)"
+      ],
+      "created": "2026-09-30T15:14:33Z",
+      "last_seen": "2026-09-30T15:14:33Z"
+    },
+    {
+      "id": "L-018",
+      "key": "spec_precision_gap::translate visual match criteria into measurable layout color typography or screenshot comparison outcomes",
+      "text": "Translate visual-match criteria into measurable layout, color, typography, or screenshot-comparison outcomes.",
+      "signal": "spec_precision_gap",
+      "scope": "mobile-ui",
+      "status": "candidate",
+      "features": [
+        "stage-2.1-ui-followup"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "Browse 1 (mobile-ui)"
+      ],
+      "created": "2026-09-30T15:14:33Z",
+      "last_seen": "2026-09-30T15:14:33Z"
+    },
+    {
+      "id": "L-019",
+      "key": "ac_gap::custom interactive controls need an explicit visible focus treatment verified in the browser",
+      "text": "Custom interactive controls need an explicit visible focus treatment verified in the browser.",
+      "signal": "ac_gap",
+      "scope": "mobile-ui",
+      "status": "candidate",
+      "features": [
+        "stage-2.1-ui-followup"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "P2 Accessibility 2; PlaybackDock.tsx:111-129 (mobile-ui)"
+      ],
+      "created": "2026-09-30T20:57:15Z",
+      "last_seen": "2026-09-30T20:57:15Z"
     }
   ]
 }

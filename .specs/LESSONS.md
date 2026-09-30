@@ -110,6 +110,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: LISTEN-20 (apps/mobile/src/features/player)
 - last seen: 2026-09-29T20:53:19Z
 
+### L-017 - Measure keyboard access, accessible names, and hit-box dimensions for every actionable control class in browser flows.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `mobile-ui` · harmful: 0
+- features: stage-2.1-ui-followup
+- evidence: P2 Accessibility 2 (mobile-ui)
+- last seen: 2026-09-30T15:14:33Z
+
+### L-018 - Translate visual-match criteria into measurable layout, color, typography, or screenshot-comparison outcomes.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `mobile-ui` · harmful: 0
+- features: stage-2.1-ui-followup
+- evidence: Browse 1 (mobile-ui)
+- last seen: 2026-09-30T15:14:33Z
+
+### L-019 - Custom interactive controls need an explicit visible focus treatment verified in the browser.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `mobile-ui` · harmful: 0
+- features: stage-2.1-ui-followup
+- evidence: P2 Accessibility 2; PlaybackDock.tsx:111-129 (mobile-ui)
+- last seen: 2026-09-30T20:57:15Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

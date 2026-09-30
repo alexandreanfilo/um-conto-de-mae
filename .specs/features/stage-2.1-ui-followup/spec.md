@@ -2,7 +2,7 @@
 
 **Parent feature:** [Stage 2 Listening](../stage-2-listening/spec.md)
 **Reference source:** Google Stitch project `7311711338158675536`; the four confirmed screens are copied under `references/`.
-**Status:** Implementation complete; independent verification is pending.
+**Status:** Complete; independent verification passed.
 
 ## Problem Statement
 

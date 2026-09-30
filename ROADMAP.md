@@ -11,6 +11,8 @@ O objetivo é construir um MVP funcional local para validar a experiência de co
 
 A etapa 1 está implementada e validada. Na etapa 2, catálogo, API de mídia e experiência web de escuta estão implementados com fixtures de desenvolvimento; o aceite integrado web passou em 21/21 critérios por verificação independente. A prova nativa em Android e iPhone fica em uma trilha posterior.
 
+Antes da etapa 3, será entregue a etapa 2.1: revisão visual do catálogo, detalhe e player para aproximá-los das referências diurnas e noturnas do Stitch, mantendo os contratos e fluxos já aceitos na etapa 2. O escopo e o aceite estão em [.specs/features/stage-2.1-ui-followup](.specs/features/stage-2.1-ui-followup/spec.md).
+
 O primeiro marco de produto será navegar no catálogo e ouvir uma história completamente na web. A escuta com a tela bloqueada permanece necessária para a experiência nativa e para a definição final do MVP, mas não bloqueia o aceite do marco web. O MVP estará concluído quando também for possível enviar uma gravação, acompanhar seu processamento pela ElevenLabs e pelo FFmpeg, revisar o resultado, publicá-lo no catálogo e consumi-lo pelo feed RSS local.
 
 As etapas 1–4 compõem o MVP. As etapas 5–9 ficam planejadas como evolução após a validação. Testes básicos, autenticação, autorização e validação de arquivos entram desde suas primeiras funcionalidades; a etapa 9 amplia a governança.
@@ -217,6 +219,7 @@ As integrações previstas usam os endpoints documentados de [isolamento de áud
 | UX/UI | Planejamento inicial da etapa 2: faixa etária, fluxos para crianças e pais, wireframes e padrão visual | 03 |
 | 04 | Importação do acervo, catálogo REST e streaming com Range | 03 |
 | 05 | App web: catálogo, player, tema escuro e jornada de escuta validada com Playwright MCP | 04, UX/UI |
+| 05.1 | Revisão de fidelidade visual diurna/noturna do catálogo, detalhe e player com Playwright MCP | 05 |
 | 05N | App nativo: tela bloqueada, controles externos, interrupções e armazenamento seguro validados por plataforma | 05 e acesso a development builds Android/iPhone |
 | 06 | Upload validado, jobs persistentes e provedor simulado | 03 |
 | 07 | ElevenLabs, mixagem, recuperação de falhas e validação final | 06 + prova FFmpeg |

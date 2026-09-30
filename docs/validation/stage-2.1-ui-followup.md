@@ -43,3 +43,23 @@ Screenshots:
 - `validation/stage-2.1-ui-followup/detail-night-desktop.png`
 - `validation/stage-2.1-ui-followup/detail-day-mobile.png`
 - `validation/stage-2.1-ui-followup/detail-night-mobile.png`
+
+## T6: Full player
+
+**Environment**: Same running Expo web app and backend, Chromium through Playwright MCP, with 390×844 and 1280×800 CSS-pixel viewports.
+
+| Flow | Outcome |
+| --- | --- |
+| Play selected story from detail | Passed. The player showed the selected Antônio story and reported `Reproduzindo`. |
+| Real audio delivery | Passed. Backend media returned HTTP 206 with `Content-Type: audio/mp4` for byte ranges `0-` and `16351232-`; the latter followed a seek. |
+| Player controls | Passed. Play/pause changed the announced playback state, the 15-second skip moved the displayed time from `0:01` to `0:16`, and clicking the timeline moved playback to `6:34`. |
+| Loading, error, and retry | Passed. Live audio surfaced loading before playback. A controlled first request abort exposed the error and retry controls; retry then played the real backend audio. |
+| Day/night at mobile and desktop | Passed. Reviewed screenshots for both appearances at 390×844 and 1280×800. Mobile document and body widths matched the 390px viewport. |
+| Browser console | No errors in the real playback/control flow. The controlled abort produced its expected network error; one React Native Web `pointerEvents` deprecation warning was observed from the current player dependency path. |
+
+Screenshots:
+
+- `validation/stage-2.1-ui-followup/player-day-desktop.png`
+- `validation/stage-2.1-ui-followup/player-night-desktop.png`
+- `validation/stage-2.1-ui-followup/player-day-mobile.png`
+- `validation/stage-2.1-ui-followup/player-night-mobile.png`

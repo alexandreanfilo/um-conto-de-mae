@@ -201,9 +201,11 @@ T7
 
 **Done when**:
 
-- [ ] Player theme follows the active appearance and the night screen uses the reference sanctuary palette.
-- [ ] Play/pause, ±15-second skip, seek, loading, error, and retry remain operational and accessible.
-- [ ] Playwright MCP uses real HTTP 206 media and checks controls in both appearances.
+- [x] Player theme follows the active appearance and the night screen uses the reference sanctuary palette.
+- [x] Play/pause, ±15-second skip, seek, loading, error, and retry remain operational and accessible.
+- [x] Playwright MCP uses real HTTP 206 media and checks controls in both appearances.
+
+**Verification**: Playwright MCP played the live story in both appearances at desktop and mobile sizes. The actual backend returned `206 Partial Content` for `bytes=0-` and `bytes=16351232-` as the browser loaded/searched the audio. Playwright observed play/pause, 15-second skip, seeking to 6:34, loading/playing status and a controlled media failure followed by successful retry. Screenshots and evidence: `docs/validation/stage-2.1-ui-followup.md`.
 
 **Tests**: Playwright MCP real media, playback state, skip/seek, failure recovery, and appearance interactions.
 **Gate**: full
@@ -253,7 +255,7 @@ Phase 3: T7
 | T3: Load bundled typefaces and mount appearance state | App root | ✅ Atomic |
 | T4: Rebuild catalog composition | One screen with its reusable illustration and localized copy | ✅ Complete |
 | T5: Restyle story detail | One screen, reusing the catalog artwork | ✅ Complete |
-| T6: Restyle full player | One screen | ✅ Atomic |
+| T6: Restyle full player | One screen reusing shared story artwork | ✅ Complete |
 | T7: Add persistent dock | One app-shell component/integration | ✅ Atomic |
 
 ## Diagram-Definition Cross-Check

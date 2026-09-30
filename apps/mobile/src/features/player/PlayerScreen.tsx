@@ -11,6 +11,8 @@ import {
 import type { StoryDetailResponse } from '@story/contracts';
 
 import { ptBR } from '../../locales/pt-BR';
+import { useAppearance } from '../../theme/AppearanceContext';
+import { StoryArtwork } from '../catalog/list/StoryArtwork';
 import type { PlaybackStatus } from './playback-adapter';
 
 interface PlayerScreenProps {
@@ -38,201 +40,286 @@ export function PlayerScreen({
   onRetry,
 }: PlayerScreenProps) {
   const { width } = useWindowDimensions();
+  const wide = width >= 768;
+  const { appearance, tokens } = useAppearance();
   const duration = status.duration;
   const canSeek = duration !== null && !status.error;
+
   return (
-    <ScrollView contentContainerStyle={styles.screen}>
-      <View style={[styles.content, width >= 720 && styles.wideContent]}>
+    <ScrollView
+      style={[styles.page, { backgroundColor: tokens.background }]}
+      contentContainerStyle={styles.pageContent}
+    >
+      <View style={[styles.shell, wide && styles.wideShell]}>
         <Pressable
           accessibilityRole="button"
           onPress={onBack}
-          style={styles.back}
+          style={[
+            styles.back,
+            { backgroundColor: tokens.surface, borderColor: tokens.border },
+          ]}
         >
-          <Text style={styles.backText}>{ptBR.backToStory}</Text>
-        </Pressable>
-        <View
-          accessible
-          accessibilityLabel={ptBR.nightIllustration}
-          style={styles.scene}
-        >
-          <Text style={styles.stars}>✦ · ✧ · ✦</Text>
-          <Text style={styles.moon}>☾</Text>
-          <Text style={styles.horizon}>⌁ ⌁ ⌁</Text>
-        </View>
-        <Text style={styles.eyebrow}>{ptBR.nowPlaying}</Text>
-        <Text accessibilityRole="header" style={styles.title}>
-          {story.title}
-        </Text>
-        <Text style={styles.author}>{ptBR.authorCredit(story.author)}</Text>
-        {status.loading && !status.error && (
-          <Text accessibilityLiveRegion="polite" style={styles.state}>
-            {ptBR.audioLoading}
+          <Text style={[styles.backIcon, { color: tokens.accent }]}>←</Text>
+          <Text
+            style={[
+              styles.backText,
+              { color: tokens.text, fontFamily: tokens.labelFont },
+            ]}
+          >
+            {ptBR.backToStory}
           </Text>
-        )}
-        {status.error && (
-          <View style={styles.error}>
-            <Text accessibilityRole="alert" style={styles.state}>
-              {ptBR.audioError}
-            </Text>
-            <Pressable
-              accessibilityRole="button"
-              onPress={onRetry}
-              style={styles.retry}
-            >
-              <Text style={styles.controlText}>{ptBR.retryAudio}</Text>
-            </Pressable>
-          </View>
-        )}
-        <View style={styles.timeline}>
-          <Slider
-            accessibilityLabel={ptBR.seekAudio}
-            disabled={!canSeek}
-            maximumValue={duration ?? 1}
-            minimumValue={0}
-            minimumTrackTintColor="#F2C879"
-            maximumTrackTintColor="#66728C"
-            onSlidingComplete={onSeek}
-            step={1}
-            style={styles.slider}
-            thumbTintColor="#F2C879"
-            value={Math.min(status.position, duration ?? 1)}
+        </Pressable>
+
+        <View
+          style={[
+            styles.player,
+            {
+              backgroundColor: tokens.surfaceRaised,
+              borderColor: tokens.border,
+            },
+            wide && styles.widePlayer,
+          ]}
+        >
+          <StoryArtwork
+            appearance={appearance}
+            artworkUrl={story.artworkUrl}
+            label={ptBR.artworkFor(story.title)}
+            style={styles.artwork}
           />
-          <View style={styles.times}>
-            <Text style={styles.time}>{clock(status.position)}</Text>
-            <Text style={styles.time}>
-              {duration === null ? ptBR.unknownDuration : clock(duration)}
+
+          <View style={styles.controlsPanel}>
+            <View style={styles.storyHeading}>
+              <Text style={[styles.eyebrow, { color: tokens.accent }]}>
+                {ptBR.nowPlaying}
+              </Text>
+              <Text
+                accessibilityRole="header"
+                style={[
+                  styles.title,
+                  { color: tokens.text, fontFamily: tokens.headingFont },
+                ]}
+              >
+                {story.title}
+              </Text>
+              <Text
+                style={[
+                  styles.author,
+                  { color: tokens.textMuted, fontFamily: tokens.bodyFont },
+                ]}
+              >
+                {ptBR.authorCredit(story.author)}
+              </Text>
+            </View>
+
+            {status.loading && !status.error && (
+              <Text
+                accessibilityLiveRegion="polite"
+                style={[styles.state, { color: tokens.textMuted }]}
+              >
+                {ptBR.audioLoading}
+              </Text>
+            )}
+            {status.error && (
+              <View
+                style={[
+                  styles.error,
+                  { backgroundColor: tokens.background, borderColor: tokens.border },
+                ]}
+              >
+                <Text accessibilityRole="alert" style={{ color: tokens.text }}>
+                  {ptBR.audioError}
+                </Text>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={onRetry}
+                  style={[styles.retry, { backgroundColor: tokens.accent }]}
+                >
+                  <Text
+                    style={[
+                      styles.controlText,
+                      { color: tokens.accentText, fontFamily: tokens.labelFont },
+                    ]}
+                  >
+                    {ptBR.retryAudio}
+                  </Text>
+                </Pressable>
+              </View>
+            )}
+
+            <View style={styles.timeline}>
+              <Slider
+                accessibilityLabel={ptBR.seekAudio}
+                disabled={!canSeek}
+                maximumValue={duration ?? 1}
+                minimumValue={0}
+                minimumTrackTintColor={tokens.accent}
+                maximumTrackTintColor={tokens.border}
+                onSlidingComplete={onSeek}
+                step={1}
+                style={styles.slider}
+                thumbTintColor={tokens.accent}
+                value={Math.min(status.position, duration ?? 1)}
+              />
+              <View style={styles.times}>
+                <Text style={[styles.time, { color: tokens.textMuted }]}>
+                  {clock(status.position)}
+                </Text>
+                <Text style={[styles.time, { color: tokens.textMuted }]}>
+                  {duration === null ? ptBR.unknownDuration : clock(duration)}
+                </Text>
+              </View>
+            </View>
+
+            <View style={styles.controls}>
+              <ControlButton
+                accessibilityLabel={ptBR.skipBack}
+                disabled={!canSeek}
+                label="↶ 15"
+                tokens={tokens}
+                onPress={() => onSeek(Math.max(0, status.position - 15))}
+              />
+              <Pressable
+                accessibilityLabel={
+                  status.playing ? ptBR.pauseAudio : ptBR.playAudio
+                }
+                accessibilityRole="button"
+                onPress={status.playing ? onPause : onPlay}
+                style={[styles.mainControl, { backgroundColor: tokens.accent }]}
+              >
+                <Text
+                  style={[styles.mainControlText, { color: tokens.accentText }]}
+                >
+                  {status.playing ? 'Ⅱ' : '▶'}
+                </Text>
+              </Pressable>
+              <ControlButton
+                accessibilityLabel={ptBR.skipForward}
+                disabled={!canSeek}
+                label="15 ↷"
+                tokens={tokens}
+                onPress={() =>
+                  onSeek(Math.min(duration ?? 0, status.position + 15))
+                }
+              />
+            </View>
+
+            <Text
+              accessibilityLiveRegion="polite"
+              style={[
+                styles.playbackState,
+                { color: status.error ? tokens.accent : tokens.textMuted },
+              ]}
+            >
+              {status.error
+                ? ptBR.audioUnavailable
+                : status.loading
+                  ? ptBR.audioLoading
+                  : status.playing
+                    ? ptBR.audioPlaying
+                    : ptBR.audioPaused}
             </Text>
           </View>
         </View>
-        <View style={styles.controls}>
-          <Pressable
-            accessibilityLabel={ptBR.skipBack}
-            accessibilityRole="button"
-            disabled={!canSeek}
-            onPress={() => onSeek(Math.max(0, status.position - 15))}
-            style={[styles.skip, !canSeek && styles.disabled]}
-          >
-            <Text style={styles.controlText}>↶ 15</Text>
-          </Pressable>
-          <Pressable
-            accessibilityLabel={
-              status.playing ? ptBR.pauseAudio : ptBR.playAudio
-            }
-            accessibilityRole="button"
-            onPress={status.playing ? onPause : onPlay}
-            style={styles.mainControl}
-          >
-            <Text style={styles.mainControlText}>
-              {status.playing ? 'Ⅱ' : '▶'}
-            </Text>
-          </Pressable>
-          <Pressable
-            accessibilityLabel={ptBR.skipForward}
-            accessibilityRole="button"
-            disabled={!canSeek}
-            onPress={() =>
-              onSeek(Math.min(duration ?? 0, status.position + 15))
-            }
-            style={[styles.skip, !canSeek && styles.disabled]}
-          >
-            <Text style={styles.controlText}>15 ↷</Text>
-          </Pressable>
-        </View>
-        <Text accessibilityLiveRegion="polite" style={styles.playbackState}>
-          {status.error
-            ? ptBR.audioUnavailable
-            : status.loading
-              ? ptBR.audioLoading
-              : status.playing
-                ? ptBR.audioPlaying
-                : ptBR.audioPaused}
-        </Text>
       </View>
     </ScrollView>
   );
 }
 
+function ControlButton({
+  accessibilityLabel,
+  disabled,
+  label,
+  tokens,
+  onPress,
+}: {
+  accessibilityLabel: string;
+  disabled: boolean;
+  label: string;
+  tokens: ReturnType<typeof useAppearance>['tokens'];
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityLabel={accessibilityLabel}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[
+        styles.skip,
+        { backgroundColor: tokens.background, borderColor: tokens.border },
+        disabled && styles.disabled,
+      ]}
+    >
+      <Text
+        style={[
+          styles.controlText,
+          { color: tokens.text, fontFamily: tokens.labelFont },
+        ]}
+      >
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
-  author: { color: '#BCC9DC', fontSize: 15, textAlign: 'center' },
-  back: { alignSelf: 'flex-start', justifyContent: 'center', minHeight: 44 },
-  backText: { color: '#F2C879', fontSize: 16, fontWeight: '700' },
-  content: { alignItems: 'center', flex: 1, gap: 12, width: '100%' },
-  controlText: { color: '#F7F3E8', fontSize: 17, fontWeight: '700' },
+  artwork: { height: 320, maxWidth: 420 },
+  author: { fontSize: 15, textAlign: 'center' },
+  back: {
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    borderRadius: 999,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 8,
+    minHeight: 44,
+    paddingHorizontal: 16,
+  },
+  backIcon: { fontSize: 20 },
+  backText: { fontSize: 14 },
+  controlText: { fontSize: 15, fontWeight: '600' },
   controls: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: 24,
+    gap: 18,
     justifyContent: 'center',
     marginTop: 8,
   },
+  controlsPanel: { flex: 1, gap: 18, justifyContent: 'center', width: '100%' },
   disabled: { opacity: 0.45 },
-  error: { alignItems: 'center', gap: 8 },
-  eyebrow: {
-    color: '#F2C879',
-    fontSize: 13,
-    fontWeight: '700',
-    letterSpacing: 2,
-    marginTop: 8,
-    textTransform: 'uppercase',
-  },
-  horizon: { color: '#52658C', fontSize: 36, marginTop: 24 },
+  error: { alignItems: 'center', borderRadius: 20, borderWidth: 1, gap: 12, padding: 16 },
+  eyebrow: { fontSize: 13, fontWeight: '700', letterSpacing: 1.8, textTransform: 'uppercase' },
   mainControl: {
     alignItems: 'center',
-    backgroundColor: '#F2C879',
-    borderRadius: 40,
+    borderRadius: 36,
     height: 72,
     justifyContent: 'center',
     width: 72,
   },
-  mainControlText: { color: '#14213B', fontSize: 28, fontWeight: '700' },
-  moon: { color: '#F9DE9C', fontSize: 100, lineHeight: 120 },
-  playbackState: {
-    color: '#D5DDEE',
-    fontSize: 14,
-    marginTop: 8,
-    textAlign: 'center',
-  },
-  retry: {
-    alignItems: 'center',
-    backgroundColor: '#354A6E',
-    borderRadius: 12,
-    justifyContent: 'center',
-    minHeight: 44,
-    paddingHorizontal: 18,
-  },
-  scene: {
-    alignItems: 'center',
-    backgroundColor: '#192A49',
-    borderRadius: 160,
-    height: 260,
-    justifyContent: 'center',
-    marginVertical: 12,
-    overflow: 'hidden',
-    width: 260,
-  },
-  screen: {
-    alignItems: 'center',
-    backgroundColor: '#0A1326',
-    flexGrow: 1,
-    padding: 24,
-  },
+  mainControlText: { fontSize: 27, fontWeight: '700' },
+  page: { flex: 1 },
+  pageContent: { paddingHorizontal: 16, paddingVertical: 24 },
+  playbackState: { fontSize: 14, textAlign: 'center' },
+  player: { alignItems: 'center', borderRadius: 32, borderWidth: 1, gap: 22, padding: 20 },
+  retry: { alignItems: 'center', borderRadius: 999, justifyContent: 'center', minHeight: 44, paddingHorizontal: 18 },
+  shell: { alignSelf: 'center', gap: 24, width: '100%' },
   skip: {
     alignItems: 'center',
+    borderRadius: 999,
+    borderWidth: 1,
     justifyContent: 'center',
     minHeight: 48,
-    minWidth: 64,
+    minWidth: 76,
+    paddingHorizontal: 12,
   },
   slider: { height: 44, width: '100%' },
-  stars: { color: '#F2C879', fontSize: 22 },
-  state: { color: '#F7B7AD', fontSize: 14, textAlign: 'center' },
-  time: { color: '#D5DDEE', fontSize: 14 },
-  timeline: { marginTop: 12, maxWidth: 560, width: '100%' },
+  storyHeading: { alignItems: 'center', gap: 6 },
+  state: { fontSize: 14, textAlign: 'center' },
+  time: { fontSize: 14 },
+  timeline: { marginTop: 4, width: '100%' },
   times: { flexDirection: 'row', justifyContent: 'space-between' },
-  title: {
-    color: '#F7F3E8',
-    fontSize: 29,
-    fontWeight: '700',
-    textAlign: 'center',
-  },
-  wideContent: { maxWidth: 640 },
+  title: { fontSize: 32, fontWeight: '700', textAlign: 'center' },
+  widePlayer: { alignItems: 'center', flexDirection: 'row', gap: 40, padding: 40 },
+  wideShell: { maxWidth: 1120 },
 });

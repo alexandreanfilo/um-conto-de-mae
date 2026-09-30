@@ -110,7 +110,11 @@ export function StoryDetailScreen({
             <View style={styles.categories}>
               {story.categories.map((category) => (
                 <Text key={category.id} style={styles.category}>
-                  {category.name}
+                  {ptBR.categoryLabel(
+                    category.dimension,
+                    category.slug,
+                    category.name,
+                  )}
                 </Text>
               ))}
             </View>

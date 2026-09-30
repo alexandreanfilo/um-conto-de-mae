@@ -150,9 +150,13 @@ export function CatalogScreen({
                 />
                 {categories[dimension].map((category) => (
                   <FilterButton
-                    accessibilityLabel={`${ptBR.dimensions[dimension]}: ${category.name}`}
+                    accessibilityLabel={`${ptBR.dimensions[dimension]}: ${ptBR.categoryLabel(dimension, category.slug, category.name)}`}
                     key={category.id}
-                    label={category.name}
+                    label={ptBR.categoryLabel(
+                      dimension,
+                      category.slug,
+                      category.name,
+                    )}
                     selected={filters[dimension] === category.slug}
                     onPress={() => selectFilter(dimension, category.slug)}
                   />

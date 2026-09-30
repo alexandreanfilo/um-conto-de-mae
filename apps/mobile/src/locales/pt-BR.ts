@@ -1,3 +1,12 @@
+const categoryLabels: Record<string, string> = {
+  'EMOTION:calm': 'Calma',
+  'EMOTION:playful': 'Brincalhona',
+  'TIME_OF_DAY:bedtime': 'Hora de dormir',
+  'TIME_OF_DAY:night': 'Noite',
+  'CLASSIC_CHARACTER:classic-tales': 'Contos clássicos',
+  'CLASSIC_CHARACTER:fox': 'Raposa',
+};
+
 export const ptBR = {
   applicationTitle: 'Um Conto de Mãe',
   catalogLoading: 'Carregando catálogo…',
@@ -29,8 +38,14 @@ export const ptBR = {
   storyLoading: 'Carregando história…',
   storyMissing: 'Esta história não está disponível.',
   storyError: 'Não foi possível carregar a história. Tente novamente.',
-  authorCredit: (author: string) => `Autoria: ${author}`,
-  sourceCredit: (source: string) => `Fonte: ${source}`,
+  authorCredit: (author: string) =>
+    author === 'Autoria desconhecida' ? author : `Autoria: ${author}`,
+  sourceCredit: (source: string) =>
+    source.startsWith('urn:internal:source-unverified:')
+      ? 'Fonte do texto não verificada; gravação para homologação interna'
+      : `Fonte: ${source}`,
+  categoryLabel: (dimension: string, slug: string, fallback: string) =>
+    categoryLabels[`${dimension}:${slug}`] ?? fallback,
   listenToStory: 'Ouvir esta história',
   backToStory: 'Voltar à história',
   nowPlaying: 'Agora ouvindo',

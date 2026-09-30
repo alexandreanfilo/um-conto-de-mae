@@ -6,11 +6,11 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 
 ## Handoff
 
-- **Feature**: `stage-2-listening`; Stage 1 remains complete and independently verified (30 tasks, 42 criteria).
-- **Phase / Task**: T1–T17, T19, and T20 are committed. The independent Verifier passed all 21 web criteria, and `validate_state.py stage-2-listening` passed. Former T18 native device proof is deferred to a separate feature.
-- **Completed**: Public catalog, final-track import and streaming, adult login, responsive catalog/detail, one web player, and native background-audio configuration. The September 29 web gates passed: 234 backend unit tests, 105 integration tests, 15 schema tests, 5 image tests, monorepo lint/typecheck/build, Expo web build, and Playwright MCP browser flows against the real development API. Spec and task structural validators passed; two independent behavior mutants were killed.
-- **In-progress**: No stage-2 web tasks. The local preview contains synthetic development fixtures only.
-- **Next step**: Prepare real stories and audio for user tests when supplied, subject to source, rights, credits, editorial, and media checks. Validate native behavior when Android and iPhone development builds become available. Continue later MVP stages according to `ROADMAP.md`.
-- **Blockers**: Android and iOS development builds are unavailable for the separate native feature. No rights-cleared story audio or artwork is available for user testing yet. Neither blocks the completed web technical milestone.
-- **Uncommitted files**: None after the closing documentation commit.
+- **Feature**: `stage-2-internal-homologation`; Stage 1 and the 21-criterion Stage 2 web scope remain independently verified.
+- **Phase / Task**: The two-recording internal preview follow-up is implemented; independent verification is pending. Former T18 native device proof remains in a separate feature.
+- **Completed**: Two owner-recorded M4A files pass FFmpeg decoding and appear in the isolated local preview with pending review, stable Story/final-track IDs, and real HTTP 206 playback. Two-item development import and localized web metadata were exercised with Playwright MCP; backend unit, integration, lint, typecheck, and Expo web build passed. User recordings and the local manifest are ignored by Git and excluded from Docker images.
+- **In-progress**: Dispatch an independent Verifier for HOMO-01 through HOMO-04 and run the feature completion gate.
+- **Next step**: After the internal-preview verdict, prepare text rights and editorial metadata if production publication is ever proposed. Validate native behavior when Android and iPhone development builds become available. Continue later MVP stages according to `ROADMAP.md`.
+- **Blockers**: Text authors and source permissions are unknown, so these two stories are internal-only. Android and iOS development builds are unavailable for the separate native feature. Neither blocks internal web homologation.
+- **Uncommitted files**: None after the follow-up implementation commit; the two M4A files and `*.local.json` manifest are intentionally ignored.
 - **Branch**: `main`

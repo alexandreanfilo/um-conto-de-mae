@@ -46,9 +46,10 @@ export function validateStarterManifest(input: unknown): StarterManifest {
   ) {
     throw new ManifestValidationError('manifest', 'collectionMode');
   }
+  const minimumItems = input.collectionMode === 'DEVELOPMENT_ONLY' ? 2 : 3;
   if (
     !Array.isArray(input.items) ||
-    input.items.length < 3 ||
+    input.items.length < minimumItems ||
     input.items.length > 5
   ) {
     throw new ManifestValidationError('manifest', 'items');

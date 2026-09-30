@@ -34,6 +34,29 @@ describe('starter manifest validation', () => {
     ]);
   });
 
+  it('accepts two development items for internal review', () => {
+    const manifest = copyFixture();
+    manifest.items = manifest.items.slice(0, 2);
+    expect(validateStarterManifest(manifest).items).toHaveLength(2);
+  });
+
+  it('keeps the three-item minimum for publication manifests', () => {
+    const manifest = copyFixture();
+    manifest.collectionMode = 'PUBLICATION';
+    manifest.items = manifest.items.slice(0, 2);
+    expect(() => validateStarterManifest(manifest)).toThrow(
+      new ManifestValidationError('manifest', 'items'),
+    );
+  });
+
+  it('rejects a development manifest with only one item', () => {
+    const manifest = copyFixture();
+    manifest.items = manifest.items.slice(0, 1);
+    expect(() => validateStarterManifest(manifest)).toThrow(
+      new ManifestValidationError('manifest', 'items'),
+    );
+  });
+
   it.each(['title', 'author', 'language', 'sourceUrl', 'rightsNote'] as const)(
     'rejects an item missing %s with a sanitized item identifier',
     (field) => {

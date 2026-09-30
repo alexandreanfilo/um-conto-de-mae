@@ -169,7 +169,7 @@ Todas as etapas seguem os requisitos de testes e idioma definidos no `AGENTS.md`
 
 **Aceite nativo posterior:** em development builds de Android e iPhone, áudio toca por pelo menos 15 minutos ou até o fim de uma história mais longa com a tela bloqueada; pausa/retomada e seek funcionam nos controles externos; interrupção por outro áudio e desconexão de fone são verificadas separadamente. Uma plataforma não testada fica pendente, sem ser declarada validada. Esse aceite não bloqueia o marco web.
 
-**Acervo para testes com usuários:** histórias e áudios reais serão adicionados quando os testes forem preparados. Cada item precisa de origem, direitos de uso, créditos, revisão editorial e áudio validado antes de qualquer publicação; a arte pode continuar com o tratamento visual provisório enquanto não houver arte autorizada. A ausência desse acervo não bloqueia o aceite técnico web.
+**Acervo para testes com usuários:** duas gravações próprias, Antônio e Piquenique, estão disponíveis apenas para homologação interna. Como autoria e direitos dos textos ainda são desconhecidos, permanecem `DEVELOPMENT_ONLY` com revisão pendente. Cada item precisa de origem, direitos de uso, créditos, revisão editorial e áudio validado antes de qualquer publicação; a arte pode continuar com o tratamento visual provisório enquanto não houver arte autorizada. A ausência de acervo aprovado não bloqueia o aceite técnico web.
 
 **Marco de produto:** primeira sessão completa de escuta na web, com áudio pré-processado. O teste com usuários e o marco nativo têm aceites próprios.
 
@@ -273,4 +273,4 @@ Antes de ampliar geração automática ou distribuição pública, antecipar os 
 - O código e os contratos usam terminologia exclusivamente em inglês e respeitam as fronteiras dos domínios.
 - Os checks relevantes passam e as limitações/pendências externas estão registradas. Funcionalidade dependente de credencial ou aparelho ainda não testado não é marcada como concluída.
 
-O aceite técnico da experiência web da etapa 2 está concluído com fixtures de desenvolvimento. Histórias e áudios reais entram na preparação dos testes com usuários; a prova nativa permanece pendente até haver development builds Android e iPhone. As etapas seguintes do MVP seguem a ordem e as dependências definidas acima.
+O aceite técnico da experiência web da etapa 2 está concluído. Duas gravações reais foram preparadas para homologação interna, sem autorização de publicação dos textos; mais conteúdo aprovado entra na preparação dos testes com usuários. A prova nativa permanece pendente até haver development builds Android e iPhone. As etapas seguintes do MVP seguem a ordem e as dependências definidas acima.

@@ -12,3 +12,7 @@ apps/mobile/dist-web/
 # Local runtime data must stay outside version control.
 /storage/
 /tmp/
+
+# User recordings and local-only review metadata stay outside version control.
+/apps/backend/assets/catalog/*.m4a
+/apps/backend/assets/catalog/*.local.json

@@ -1,0 +1,670 @@
+<!DOCTYPE html><html class="h-full" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Um Conto de Mãe • Santuário Noturno de Histórias</title>
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: {
+              950: '#070a14',
+              900: '#0A0F1D',
+              850: '#0f172a',
+              800: '#17223b',
+              700: '#233254'
+            },
+            starlight: '#F3C969',
+            cosmic: '#c7b9ff',
+            aurora: '#86efac',
+            twilight: '#f472b6',
+            mist: '#e2e8f0'
+          },
+          fontFamily: {
+            magic: ['Quicksand', 'system-ui', 'sans-serif'],
+            serifStory: ['Lora', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Google Fonts: Plus Jakarta Sans, Quicksand & Lora -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      cursor: none;
+      user-select: none;
+    }
+
+    /* Ambient Cursor Starlight */
+    #cursor-star {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 25%, #F3C969 65%, rgba(243, 201, 105, 0) 100%);
+      box-shadow: 0 0 18px 5px rgba(243, 201, 105, 0.75), 0 0 35px 8px rgba(199, 185, 255, 0.35);
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      transition: transform 0.08s ease-out, width 0.2s, height 0.2s;
+    }
+
+    #cursor-glow {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 201, 105, 0.25) 0%, rgba(10, 15, 29, 0) 70%);
+      transform: translate(-50%, -50%);
+      z-index: 9998;
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .trail-particle {
+      pointer-events: none;
+      position: fixed;
+      border-radius: 50%;
+      background: #F3C969;
+      transform: translate(-50%, -50%);
+      z-index: 9997;
+      animation: sparkleFade 0.7s forwards ease-out;
+    }
+
+    @keyframes sparkleFade {
+      0% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -18px) scale(0.15); }
+    }
+
+    /* Glass Panels */
+    .zen-glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(243, 201, 105, 0.18);
+    }
+
+    .zen-glass-glow {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(243, 201, 105, 0.3);
+      box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7), 0 0 25px rgba(243, 201, 105, 0.12);
+    }
+
+    /* Floating Animations */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-gentle-float {
+      animation: gentleFloat 7s ease-in-out infinite;
+    }
+
+    /* Sound Bars Animation */
+    @keyframes soundBarPulse {
+      0%, 100% { height: 8px; }
+      50% { height: 32px; }
+    }
+    .sound-active .bar-1 { animation: soundBarPulse 1.1s ease-in-out infinite; }
+    .sound-active .bar-2 { animation: soundBarPulse 0.8s ease-in-out 0.2s infinite; }
+    .sound-active .bar-3 { animation: soundBarPulse 1.4s ease-in-out 0.4s infinite; }
+    .sound-active .bar-4 { animation: soundBarPulse 0.9s ease-in-out 0.1s infinite; }
+    .sound-active .bar-5 { animation: soundBarPulse 1.3s ease-in-out 0.35s infinite; }
+    .sound-active .bar-6 { animation: soundBarPulse 0.75s ease-in-out 0.15s infinite; }
+  </style>
+</head>
+<body class="h-full bg-night-900 text-mist relative overflow-x-hidden selection:bg-starlight/20 selection:text-starlight pb-36">
+<!-- Interactive Custom Starlight Pointer -->
+<div aria-hidden="true" id="cursor-star" style="left: 770px; top: 1050px; transform: translate(-50%, -50%) scale(1); background: radial-gradient(circle, rgb(255, 255, 255) 25%, rgb(243, 201, 105) 65%, rgba(243, 201, 105, 0) 100%);"></div>
+<div aria-hidden="true" id="cursor-glow" style="left: 770px; top: 1050px;"></div>
+<!-- Ambient Stars Canvas -->
+<canvas aria-hidden="true" class="fixed inset-0 pointer-events-none z-0" id="ambient-stars-canvas" width="1280" height="1096"></canvas>
+<!-- Luminous Atmospheric Nebulae (Dark poetic #0A0F1D palette) -->
+<div aria-hidden="true" class="fixed top-[-15%] left-[25%] w-[650px] h-[650px] bg-indigo-950/40 rounded-full blur-[160px] pointer-events-none z-0"></div>
+<div aria-hidden="true" class="fixed bottom-[10%] left-[-5%] w-[500px] h-[500px] bg-starlight/5 rounded-full blur-[140px] pointer-events-none z-0"></div>
+<div aria-hidden="true" class="fixed top-[40%] right-[-5%] w-[550px] h-[550px] bg-purple-950/30 rounded-full blur-[150px] pointer-events-none z-0"></div>
+<!-- BEGIN: Main Layout Wrapper -->
+<div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-5 md:py-7 flex flex-col min-h-screen justify-between">
+<!-- BEGIN: Clean Sanctuary Top Header -->
+<header class="flex items-center justify-between pb-6 border-b border-white/5" data-purpose="sanctuary-header">
+<!-- Brand Logo with Continuous Luminous Line Art -->
+<a class="flex items-center gap-3.5 group transition-transform hover:scale-[1.02]" href="#">
+<div class="relative w-12 h-12 md:w-14 md:h-14 rounded-2xl p-1 bg-night-850/90 border border-starlight/40 shadow-[0_0_20px_rgba(243,201,105,0.22)] flex items-center justify-center overflow-hidden">
+<img alt="Logo Um Conto de Mãe" class="w-full h-full object-contain filter drop-shadow" src="https://lh3.googleusercontent.com/aida/AEtjO1X8p96Ymj1_xYXMKLWoKyY_YesFfsiyyy-cjJUPydbKCy44LXNEQ-bOWic1GZn1-VKSTkbmayVBBmMpMTPlu_R3b12PbIINo_PnviAfJGSmY_rLoTm1c7O5UFsdy0BHzzDpnAq914tBgxMpXdKLrriGebztYPKvLYwqPiYC5HbbBio4hIMQgs7oaUZTgCrB6QohWiWTOywDdPf91AtunQ-QFezWv0UvLPgMJYnkD3yKD9-gboFdrPykbg">
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-lg md:text-xl font-bold tracking-tight text-white font-magic">Um Conto de Mãe</span>
+<span class="text-[10px] md:text-xs font-semibold px-2 py-0.5 rounded-full bg-starlight/15 text-starlight border border-starlight/30 tracking-wide">432Hz Som Puro</span>
+</div>
+<p class="text-xs text-cosmic/75 font-medium">Santuário de Acolhimento &amp; Ninar Serena</p>
+</div>
+</a>
+<!-- Controls & Status Badge -->
+<div class="flex items-center gap-2.5 sm:gap-4">
+<!-- Status Tag 'Modo Noite & Calmaria' -->
+<div class="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night-850/80 border border-starlight/20 text-xs text-mist/85 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-starlight animate-pulse"></span>
+<span class="">Modo Noite &amp; Calmaria</span>
+</div>
+<!-- Sleep Light Dimmer Button -->
+<button class="zen-glass hover:bg-night-800 text-starlight text-xs font-medium px-3.5 py-2 rounded-full transition-all duration-300 flex items-center gap-2 shadow-sm border border-starlight/30 hover:border-starlight/60" id="header-blackout-btn" title="Apagar luz da tela para dormir profundamente">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" aria-hidden="true" class="lucide lucide-moon w-3.5 h-3.5 text-starlight"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
+<span class="hidden sm:inline">Modo Ninar (Tela Apagada)</span>
+<span class="sm:hidden">Ninar</span>
+</button>
+<!-- Ambient Sound Switcher -->
+<button class="p-2 md:p-2.5 rounded-full zen-glass text-cosmic hover:text-starlight hover:border-starlight/50 transition-all" id="ambient-rain-toggle" title="Chuva e Ruído Cósmico Suave">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-4 h-4"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+</button>
+</div>
+</header>
+<!-- END: Clean Sanctuary Top Header -->
+<!-- BEGIN: Zen Storytelling Hub (Centralized Layout) -->
+<main class="my-auto py-8 md:py-12 flex flex-col items-center text-center max-w-4xl mx-auto" data-purpose="zen-hub">
+<!-- Contemplative Hero Title -->
+<div class="space-y-4 mb-8">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-starlight/25 text-starlight text-xs font-medium tracking-wide mb-1">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" aria-hidden="true" class="lucide lucide-heart w-3.5 h-3.5 fill-starlight text-starlight"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>
+<span class="">100% Livre de Telas &amp; Ruídos Agitados</span>
+</div>
+<h2 class="text-3xl sm:text-5xl md:text-5xl lg:text-[3.25rem] font-bold text-white tracking-tight font-magic leading-tight max-w-3xl">
+          Feche os olhos. Que história vai acolher o seu <span class="bg-gradient-to-r from-starlight via-[#ffe89e] to-cosmic bg-clip-text text-transparent">coração esta noite?</span>
+</h2>
+<p class="text-mist/75 text-sm sm:text-base md:text-lg font-serifStory italic max-w-2xl mx-auto leading-relaxed">
+          Sem estímulos visuais agressivos. Frequências calmantes e a voz de mãe para guiar a imaginação direto aos braços do sono.
+        </p>
+</div>
+<!-- Prominent Glowing Voice Oracle Capsule -->
+<div class="w-full max-w-2xl mb-5">
+<div class="relative p-2 rounded-2xl zen-glass-glow transition-all duration-300 focus-within:border-starlight focus-within:shadow-[0_0_35px_rgba(243,201,105,0.25)]">
+<div class="flex items-center gap-3 px-3 py-1.5">
+<!-- Glowing Voice Button -->
+<button aria-label="Falar com o Oráculo de Voz" class="relative group flex-shrink-0 w-11 h-11 rounded-xl bg-gradient-to-tr from-starlight via-[#ffd97a] to-cosmic text-night-950 flex items-center justify-center transition-all duration-300 hover:scale-105 shadow-[0_0_15px_rgba(243,201,105,0.4)]" id="voice-oracle-trigger">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mic" aria-hidden="true" class="lucide lucide-mic w-5 h-5 transition-transform group-hover:scale-110"><path d="M12 19v3"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><rect x="9" y="2" width="6" height="13" rx="3"></rect></svg>
+<span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-starlight rounded-full ring-2 ring-night-900 animate-ping"></span>
+</button>
+<!-- Search / Voice Input -->
+<div class="flex-1 text-left">
+<label class="sr-only" for="oracle-input">Descreva a história ou sentimento</label>
+<input class="w-full bg-transparent border-none focus:ring-0 text-sm md:text-base text-white placeholder-mist/40 font-medium font-magic" id="oracle-input" placeholder="Fale ou digite: 'Ouvir bichinhos dormindo na nuvem com harpa...'" type="text">
+</div>
+<!-- Magic Sparkle Action -->
+<button aria-label="Buscar História" class="p-2.5 rounded-xl bg-white/10 hover:bg-starlight/20 text-starlight hover:text-white transition-all" id="oracle-submit-btn">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkle" aria-hidden="true" class="lucide lucide-sparkle w-5 h-5"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>
+</button>
+</div>
+</div>
+<!-- Voice feedback indicator -->
+<div class="hidden items-center justify-center gap-2 text-xs text-starlight animate-pulse pt-2 font-magic" id="voice-feedback">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="radio" aria-hidden="true" class="lucide lucide-radio w-3.5 h-3.5"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"></path><path d="M19.075 4.933a10 10 0 0 1 0 14.134"></path><path d="M4.925 19.067a10 10 0 0 1 0-14.134"></path><path d="M7.753 16.239a6 6 0 0 1 0-8.478"></path><circle cx="12" cy="12" r="2"></circle></svg>
+<span class="">Ouvindo com carinho... "Sussurre o tema preferido do seu pequeno..."</span>
+</div>
+</div>
+<!-- Quick Suggestion Emotion Pills -->
+<div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 w-full">
+<span class="text-[11px] font-semibold tracking-wider text-mist/60 uppercase mr-1">Acolhimento Rápido:</span>
+<button class="emotion-pill px-3.5 py-1.5 rounded-full zen-glass hover:bg-starlight/15 hover:border-starlight/60 text-xs text-mist hover:text-starlight transition-all duration-200 flex items-center gap-1.5" data-story="astronaut">
+<span class="">🧸</span> <span class="">Medo do Escuro</span>
+</button>
+<button class="emotion-pill px-3.5 py-1.5 rounded-full zen-glass hover:bg-starlight/15 hover:border-starlight/60 text-xs text-mist hover:text-starlight transition-all duration-200 flex items-center gap-1.5" data-story="ship">
+<span class="">🌊</span> <span class="">Ansiedade Infantil</span>
+</button>
+<button class="emotion-pill px-3.5 py-1.5 rounded-full zen-glass hover:bg-starlight/15 hover:border-starlight/60 text-xs text-mist hover:text-starlight transition-all duration-200 flex items-center gap-1.5 active-pill border-starlight/50 text-starlight" data-story="ship">
+<span class="">🌙</span> <span class="">Ninar Rápido</span>
+</button>
+<button class="emotion-pill px-3.5 py-1.5 rounded-full zen-glass hover:bg-starlight/15 hover:border-starlight/60 text-xs text-mist hover:text-starlight transition-all duration-200 flex items-center gap-1.5" data-story="astronaut">
+<span class="">✨</span> <span class="">Viagem Estelar Zen</span>
+</button>
+</div>
+<!-- Large Centerpiece Story Showcase (Contemplative sanctuary) -->
+<div class="w-full max-w-2xl bg-night-850/80 rounded-3xl border border-white/10 p-5 sm:p-7 shadow-2xl backdrop-blur-xl relative overflow-hidden group">
+<!-- Outer soft golden glow -->
+<div class="absolute -top-24 -left-24 w-60 h-60 bg-starlight/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="grid sm:grid-cols-12 gap-6 items-center">
+<!-- Artwork Display -->
+<div class="sm:col-span-5 relative">
+<div class="relative aspect-square rounded-2xl overflow-hidden border border-white/15 shadow-xl animate-gentle-float">
+<img alt="Arte da história ativa" class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" id="main-story-art" src="https://lh3.googleusercontent.com/aida/AEtjO1X44lIYBA2izj_Q7irFczT6av1NnzZV1VqdsHDqtN93i-PyB40VRcJogPNRfvHYsBbPTQNFWbRu2h8KVnhFCbhGIjiLl5E8DEMIL_kbvDo3sZaB6lKBPynGzZtRQ66zEgDUHG4s395E5qGUJqHDbCQMKf7n3IWkHoPYdyaxgX2DDpvmfaAOx69-gzOT53Z1ihNkjtAGxCTU294Zw6JkqhhXnWSM2_8hZEdCo0I-1oXVNh4zWMbhW3Fr_g">
+<!-- Subtle vignette overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-night-950/70 via-transparent to-transparent pointer-events-none"></div>
+<!-- Frequency Tag on Art -->
+<div class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-night-900/80 backdrop-blur-md border border-white/15 text-[11px] text-starlight font-mono flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-starlight animate-ping"></span>
+<span class="">432Hz Terapêutico</span>
+</div>
+</div>
+</div>
+<!-- Metadata & Dynamic Sound Wave -->
+<div class="sm:col-span-7 text-left space-y-3">
+<div class="flex items-center gap-2">
+<span class="text-xs uppercase font-bold tracking-wider text-starlight/90 px-2.5 py-0.5 rounded-md bg-starlight/10 border border-starlight/20" id="main-story-category">
+                História Estrela da Noite
+              </span>
+<span class="text-xs text-cosmic/70" id="main-story-duration">• 18 minutos de aconchego</span>
+</div>
+<h3 class="text-2xl sm:text-3xl font-bold text-white font-magic tracking-tight leading-snug" id="main-story-title">
+              O Navio das Nuvens e a Harpa da Lua
+            </h3>
+<p class="text-xs sm:text-sm text-mist/80 font-serifStory italic leading-relaxed line-clamp-3" id="main-story-desc">
+              Cinco amiguinhos animais adormecem flutuando em barquinho de algodão celestial, ouvindo o suave murmúrio de uma harpa tocada pelas estrelas.
+            </p>
+<div class="pt-2 flex items-center justify-between">
+<div class="text-xs text-cosmic/80 font-medium">
+                Voz Narradora: <span class="text-white font-semibold" id="main-story-narrator">Tia Clara (Sussurro Suave)</span>
+</div>
+<!-- Animated Soundwave Bars in Active Player -->
+<div class="flex items-end gap-1 h-6 sound-active" id="main-soundwave">
+<span class="w-1 bg-starlight/80 rounded-full bar-1"></span>
+<span class="w-1 bg-cosmic/70 rounded-full bar-2"></span>
+<span class="w-1.5 bg-starlight rounded-full bar-3"></span>
+<span class="w-1 bg-twilight/80 rounded-full bar-4"></span>
+<span class="w-1 bg-starlight/90 rounded-full bar-5"></span>
+<span class="w-1 bg-cosmic/60 rounded-full bar-6"></span>
+</div>
+</div>
+<!-- Alternative tale switch button inside card -->
+<button class="w-full mt-2 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-mist/90 hover:text-starlight flex items-center justify-center gap-2 transition-all" id="quick-toggle-story-btn">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shuffle" aria-hidden="true" class="lucide lucide-shuffle w-3.5 h-3.5 text-starlight"><path d="m18 14 4 4-4 4"></path><path d="m18 2 4 4-4 4"></path><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path></svg>
+<span class="">Trocar para "O Pequeno Astronauta"</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- END: Zen Storytelling Hub -->
+<!-- Sanctuary Footer Notes -->
+<footer class="pt-6 pb-2 text-center text-xs text-cosmic/50 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 border-t border-white/5">
+<span class="flex items-center gap-1.5 text-starlight/80">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" aria-hidden="true" class="lucide lucide-shield-check w-4 h-4 text-starlight"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        Certificado Sem Luz Azul ou Telas Viciantes
+      </span>
+<span class="hidden sm:inline">•</span>
+<span class="">Baseado em Respiração Rítmica para Indução do Sono Infantil</span>
+</footer>
+</div>
+<!-- END: Main Layout Wrapper -->
+<!-- BEGIN: Floating Sanctuary Dock Player (Bottom) -->
+<aside class="fixed bottom-4 inset-x-0 mx-auto w-[94%] max-w-3xl z-40" data-purpose="floating-audio-dock">
+<div class="zen-glass-glow rounded-3xl p-3.5 sm:px-6 sm:py-4 border border-starlight/35 shadow-[0_12px_45px_rgba(0,0,0,0.85)] flex flex-col gap-2.5">
+<!-- Upper Dock Trackline and Timestamps -->
+<div class="flex items-center gap-3 text-[11px] font-mono text-cosmic/70">
+<span id="dock-current-time" class="">04:12</span>
+<div class="flex-1 bg-white/10 h-1.5 rounded-full overflow-hidden relative cursor-pointer group" id="dock-seek-bar">
+<div class="bg-gradient-to-r from-starlight via-[#ffd97a] to-cosmic h-full rounded-full transition-all duration-300" id="dock-progress" style="width: 26%"></div>
+</div>
+<span id="dock-total-time" class="">18:00</span>
+</div>
+<!-- Dock Controls Bar -->
+<div class="flex items-center justify-between gap-2 sm:gap-4">
+<!-- Left: Story mini summary -->
+<div class="flex items-center gap-3 min-w-0 max-w-[210px] sm:max-w-xs">
+<div class="w-10 h-10 rounded-xl overflow-hidden flex-shrink-0 border border-starlight/40 shadow-sm">
+<img alt="O Navio das Nuvens e a Harpa da Lua" class="w-full h-full object-cover" id="dock-thumb" src="https://lh3.googleusercontent.com/aida/AEtjO1X44lIYBA2izj_Q7irFczT6av1NnzZV1VqdsHDqtN93i-PyB40VRcJogPNRfvHYsBbPTQNFWbRu2h8KVnhFCbhGIjiLl5E8DEMIL_kbvDo3sZaB6lKBPynGzZtRQ66zEgDUHG4s395E5qGUJqHDbCQMKf7n3IWkHoPYdyaxgX2DDpvmfaAOx69-gzOT53Z1ihNkjtAGxCTU294Zw6JkqhhXnWSM2_8hZEdCo0I-1oXVNh4zWMbhW3Fr_g">
+</div>
+<div class="truncate text-left">
+<h4 class="text-xs sm:text-sm font-bold text-white truncate font-magic" id="dock-title">O Navio das Nuvens e a Harpa da Lua</h4>
+<p class="text-[11px] text-starlight/80 truncate">Voz Serena • Frequência 432Hz</p>
+</div>
+</div>
+<!-- Center: Playback Controls (Prominent Golden Play Button) -->
+<div class="flex items-center gap-2 sm:gap-3">
+<!-- Rewind 15s -->
+<button aria-label="Voltar 15 segundos" class="p-2 text-mist/70 hover:text-white transition-colors" id="dock-rewind" title="Voltar 15s">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rotate-ccw" aria-hidden="true" class="lucide lucide-rotate-ccw w-4 h-4 sm:w-5 sm:h-5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+</button>
+<!-- Master Big Starlight Play/Pause -->
+<button aria-label="Tocar ou Pausar história" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-starlight via-[#f8d47b] to-cosmic text-night-950 flex items-center justify-center shadow-[0_0_24px_rgba(243,201,105,0.5)] hover:scale-105 active:scale-95 transition-all duration-200" id="dock-play-btn">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pause" aria-hidden="true" class="lucide lucide-pause w-6 h-6 fill-night-950 text-night-950" id="dock-play-icon"><rect x="14" y="3" width="5" height="18" rx="1"></rect><rect x="5" y="3" width="5" height="18" rx="1"></rect></svg>
+</button>
+<!-- Forward 15s -->
+<button aria-label="Avançar 15 segundos" class="p-2 text-mist/70 hover:text-white transition-colors" id="dock-forward" title="Avançar 15s">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rotate-cw" aria-hidden="true" class="lucide lucide-rotate-cw w-4 h-4 sm:w-5 sm:h-5"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+</button>
+</div>
+<!-- Right: Integrated Sleep Timers & Blackout Button -->
+<div class="flex items-center gap-1.5 sm:gap-2.5">
+<!-- Timer Selector Pills (15m, 30m, 45m) -->
+<div class="hidden sm:flex items-center bg-night-950/70 p-1 rounded-xl border border-white/10 text-xs">
+<button class="timer-btn px-2.5 py-1 rounded-lg text-starlight bg-white/10 font-bold transition-all" data-time="15m">15m</button>
+<button class="timer-btn px-2.5 py-1 rounded-lg text-mist/60 hover:text-white transition-all" data-time="30m">30m</button>
+<button class="timer-btn px-2.5 py-1 rounded-lg text-mist/60 hover:text-white transition-all" data-time="45m">45m</button>
+</div>
+<!-- Mobile timer trigger button -->
+<button class="sm:hidden p-2 rounded-xl bg-night-950/80 border border-white/10 text-starlight text-xs flex items-center gap-1 font-mono" id="mobile-timer-cycle">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="timer" aria-hidden="true" class="lucide lucide-timer w-3.5 h-3.5"><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></svg>
+<span id="mobile-timer-val" class="">15m</span>
+</button>
+<!-- Quick Blackout 'Tela Apagada' Trigger -->
+<button class="p-2.5 rounded-xl bg-starlight/15 hover:bg-starlight/25 text-starlight border border-starlight/30 transition-all flex items-center gap-1.5" id="dock-blackout-trigger" title="Apagar tela agora">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" aria-hidden="true" class="lucide lucide-moon w-4 h-4"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
+<span class="sr-only">Apagar Tela</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- END: Floating Sanctuary Dock Player -->
+<!-- BEGIN: Bedtime Blackout Zen Modal -->
+<div class="fixed inset-0 bg-[#04060b] z-[9990] flex flex-col items-center justify-center p-8 text-center transition-opacity duration-700 opacity-0 pointer-events-none" id="zen-blackout">
+<div class="w-20 h-20 rounded-full bg-starlight/10 border border-starlight/30 flex items-center justify-center mb-6 animate-pulse shadow-[0_0_50px_rgba(243,201,105,0.2)]">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" aria-hidden="true" class="lucide lucide-moon w-10 h-10 text-starlight"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
+</div>
+<h3 class="text-2xl md:text-3xl font-magic text-mist/95 mb-2">Santuário Noturno Ativado</h3>
+<p class="text-sm md:text-base text-cosmic/70 max-w-md font-serifStory mb-8 leading-relaxed">
+      A tela agora descansa seus olhos. O conto continuará a fluir na frequência 432Hz até que o timer adormeça o aparelho por completo.
+    </p>
+<button class="px-8 py-3 rounded-full zen-glass text-starlight text-xs font-bold tracking-wider uppercase border border-starlight/40 hover:bg-white/10 transition-all shadow-lg" id="exit-blackout">
+      Toque em qualquer lugar para acender a tela
+    </button>
+</div>
+<!-- END: Bedtime Blackout Zen Modal -->
+<!-- Script: Twinkling Canvas Sky -->
+<script>
+    const canvas = document.getElementById('ambient-stars-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    const starCount = 95;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < starCount; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.5 + 0.3,
+          alpha: Math.random() * 0.8 + 0.2,
+          speed: Math.random() * 0.015 + 0.005,
+          color: Math.random() > 0.4 ? '#ffffff' : '#F3C969'
+        });
+      }
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let s of stars) {
+        s.alpha += s.speed;
+        if (s.alpha > 0.95 || s.alpha < 0.2) {
+          s.speed = -s.speed;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = Math.max(0, Math.min(1, s.alpha));
+        ctx.shadowBlur = s.radius * 3;
+        ctx.shadowColor = s.color;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+
+    window.addEventListener('resize', () => {
+      resize();
+      initStars();
+    });
+
+    resize();
+    initStars();
+    drawStars();
+  </script>
+<!-- Script: Magical Pointer Trail -->
+<script>
+    const star = document.getElementById('cursor-star');
+    const glow = document.getElementById('cursor-glow');
+    let prevX = 0, prevY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      const { clientX: x, clientY: y } = e;
+      star.style.left = `${x}px`;
+      star.style.top = `${y}px`;
+      glow.style.left = `${x}px`;
+      glow.style.top = `${y}px`;
+
+      if (Math.hypot(x - prevX, y - prevY) > 20) {
+        const particle = document.createElement('div');
+        particle.className = 'trail-particle';
+        const sz = Math.random() * 5 + 2;
+        particle.style.width = `${sz}px`;
+        particle.style.height = `${sz}px`;
+        particle.style.left = `${x + (Math.random() * 10 - 5)}px`;
+        particle.style.top = `${y + (Math.random() * 10 - 5)}px`;
+        const colors = ['#F3C969', '#ffffff', '#c7b9ff'];
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 700);
+
+        prevX = x;
+        prevY = y;
+      }
+    });
+
+    document.querySelectorAll('button, input, a, [role="button"]').forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        star.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        star.style.background = '#ffffff';
+      });
+      btn.addEventListener('mouseleave', () => {
+        star.style.transform = 'translate(-50%, -50%) scale(1)';
+        star.style.background = 'radial-gradient(circle, #ffffff 25%, #F3C969 65%, rgba(243, 201, 105, 0) 100%)';
+      });
+    });
+  </script>
+<!-- Script: Audio Player, Voice Oracle & Stories Logic -->
+<script>
+    lucide.createIcons();
+
+    const storiesData = [
+      {
+        id: 'ship',
+        title: 'O Navio das Nuvens e a Harpa da Lua',
+        category: 'História Estrela da Noite',
+        desc: 'Cinco amiguinhos animais adormecem flutuando em barquinho de algodão celestial, ouvindo o suave murmúrio de uma harpa tocada pelas estrelas.',
+        narrator: 'Tia Clara (Sussurro Suave)',
+        image: 'https://lh3.googleusercontent.com/aida/AEtjO1XpXsb2tdlwVE2un-ylT2j7kzCeXgTWqahtWUgzO4v7AYMwQPMekKEcCQnVqYc9GWUPpgsFAqQd737SvXIXmsnpcRD2hEDmmdh4dpXbxTDNV2UvlhiR1bAzXByT9GJfBXCJ5SNPLN-dERAILdyE0QkH45JsQvsHuR3wdBRApNzI6UemEeekhbsjesb2hoWeXhn4gjfQjkmSs9XZ0p6THgHi94q5ljUF_ntmFyFe7UwR_wzc_NajWBXajg',
+        duration: '18 min',
+        currentTime: '04:12',
+        totalTime: '18:00',
+        progress: 26,
+        switchPrompt: 'Trocar para "O Pequeno Astronauta"'
+      },
+      {
+        id: 'astronaut',
+        title: 'O Pequeno Astronauta e o Abraço da Estrela',
+        category: 'Acolher o Medo & Sossego',
+        desc: 'Um garotinho curioso descobre que o espaço sideral é feito de edredons fofos de estrelas carinhosas que iluminam qualquer noite escura.',
+        narrator: 'Vovô Bento (Voz de Ninar)',
+        image: 'https://lh3.googleusercontent.com/aida/AEtjO1UKpiGAcpwQnkAXKzLAVPdjpjwYROmGIDVGKA_6KLZug71B0G_fA5ZqjDv2wvR2k_Eb5UHkTFWJ7n83X4IkMCPRg-e2MAK6Ky1XJxv3fjZUmqy50-B6nI_QIeiVIlxR0BFw7BlPHdluBEaEGULoyl6Ip6ZuYRsGTn-KAl61icea2MWC4zFkcd7RXk4FEsHqTRrs2OFiucUVgMlizQDBXUbAj9jJm9H5Lu8PnbgOHeMU_umPhrnx31HzyFo',
+        duration: '14 min',
+        currentTime: '01:20',
+        totalTime: '14:00',
+        progress: 10,
+        switchPrompt: 'Trocar para "O Navio das Nuvens"'
+      }
+    ];
+
+    let currentStoryIdx = 0;
+    let isPlaying = true;
+
+    // DOM Elements
+    const mainArt = document.getElementById('main-story-art');
+    const mainTitle = document.getElementById('main-story-title');
+    const mainCategory = document.getElementById('main-story-category');
+    const mainDesc = document.getElementById('main-story-desc');
+    const mainNarrator = document.getElementById('main-story-narrator');
+    const mainDuration = document.getElementById('main-story-duration');
+    const toggleStoryBtn = document.getElementById('quick-toggle-story-btn');
+    const soundwave = document.getElementById('main-soundwave');
+
+    // Dock elements
+    const dockThumb = document.getElementById('dock-thumb');
+    const dockTitle = document.getElementById('dock-title');
+    const dockCurrentTime = document.getElementById('dock-current-time');
+    const dockTotalTime = document.getElementById('dock-total-time');
+    const dockProgress = document.getElementById('dock-progress');
+    const dockPlayBtn = document.getElementById('dock-play-btn');
+    const dockPlayIcon = document.getElementById('dock-play-icon');
+
+    function applyStory(idx) {
+      currentStoryIdx = idx;
+      const s = storiesData[idx];
+
+      mainArt.src = s.image;
+      mainTitle.textContent = s.title;
+      mainCategory.textContent = s.category;
+      mainDesc.textContent = s.desc;
+      mainNarrator.textContent = s.narrator;
+      mainDuration.textContent = `• ${s.duration} de aconchego`;
+      toggleStoryBtn.querySelector('span').textContent = s.switchPrompt;
+
+      dockThumb.src = s.image;
+      dockTitle.textContent = s.title;
+      dockCurrentTime.textContent = s.currentTime;
+      dockTotalTime.textContent = s.totalTime;
+      dockProgress.style.width = `${s.progress}%`;
+
+      // Visual flash
+      mainArt.classList.add('scale-105');
+      setTimeout(() => mainArt.classList.remove('scale-105'), 400);
+    }
+
+    // Toggle Play/Pause
+    dockPlayBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        dockPlayIcon.setAttribute('data-lucide', 'pause');
+        soundwave.classList.add('sound-active');
+      } else {
+        dockPlayIcon.setAttribute('data-lucide', 'play');
+        soundwave.classList.remove('sound-active');
+      }
+      lucide.createIcons();
+    });
+
+    toggleStoryBtn.addEventListener('click', () => {
+      applyStory((currentStoryIdx + 1) % storiesData.length);
+    });
+
+    // Emotion Pills Interaction
+    document.querySelectorAll('.emotion-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.emotion-pill').forEach(p => {
+          p.classList.remove('border-starlight/50', 'text-starlight');
+        });
+        btn.classList.add('border-starlight/50', 'text-starlight');
+        const target = btn.getAttribute('data-story');
+        if (target === 'astronaut') {
+          applyStory(1);
+        } else {
+          applyStory(0);
+        }
+      });
+    });
+
+    // Voice Oracle Simulation
+    const voiceTrigger = document.getElementById('voice-oracle-trigger');
+    const voiceFeedback = document.getElementById('voice-feedback');
+    const oracleInput = document.getElementById('oracle-input');
+    const oracleSubmit = document.getElementById('oracle-submit-btn');
+
+    let voiceActive = false;
+    voiceTrigger.addEventListener('click', () => {
+      voiceActive = !voiceActive;
+      if (voiceActive) {
+        voiceFeedback.classList.remove('hidden');
+        voiceFeedback.classList.add('flex');
+        oracleInput.placeholder = "Ouvindo... 'Quero uma história com abraço quentinho de astronauta...'";
+        setTimeout(() => {
+          oracleInput.value = "O Pequeno Astronauta e o Abraço da Estrela";
+          voiceFeedback.classList.add('hidden');
+          voiceFeedback.classList.remove('flex');
+          applyStory(1);
+          voiceActive = false;
+        }, 2400);
+      } else {
+        voiceFeedback.classList.add('hidden');
+        voiceFeedback.classList.remove('flex');
+      }
+    });
+
+    oracleSubmit.addEventListener('click', () => {
+      if (oracleInput.value.trim() !== '') {
+        applyStory((currentStoryIdx + 1) % storiesData.length);
+      }
+    });
+
+    // Blackout / Tela Apagada Modal
+    const blackoutModal = document.getElementById('zen-blackout');
+    const headerBlackoutBtn = document.getElementById('header-blackout-btn');
+    const dockBlackoutBtn = document.getElementById('dock-blackout-trigger');
+    const exitBlackout = document.getElementById('exit-blackout');
+
+    function openBlackout() {
+      blackoutModal.classList.remove('opacity-0', 'pointer-events-none');
+      blackoutModal.classList.add('opacity-100', 'pointer-events-auto');
+    }
+
+    function closeBlackout() {
+      blackoutModal.classList.remove('opacity-100', 'pointer-events-auto');
+      blackoutModal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    headerBlackoutBtn.addEventListener('click', openBlackout);
+    dockBlackoutBtn.addEventListener('click', openBlackout);
+    exitBlackout.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeBlackout();
+    });
+    blackoutModal.addEventListener('click', closeBlackout);
+
+    // Timer selector buttons in Dock
+    const timerBtns = document.querySelectorAll('.timer-btn');
+    timerBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        timerBtns.forEach(b => {
+          b.classList.remove('bg-white/10', 'text-starlight', 'font-bold');
+          b.classList.add('text-mist/60');
+        });
+        btn.classList.add('bg-white/10', 'text-starlight', 'font-bold');
+        btn.classList.remove('text-mist/60');
+      });
+    });
+
+    // Mobile Timer Cycle
+    const mobileTimer = document.getElementById('mobile-timer-cycle');
+    const mobileTimerVal = document.getElementById('mobile-timer-val');
+    const mobileTimers = ['15m', '30m', '45m', 'Sem Limite'];
+    let mIdx = 0;
+    mobileTimer.addEventListener('click', () => {
+      mIdx = (mIdx + 1) % mobileTimers.length;
+      mobileTimerVal.textContent = mobileTimers[mIdx];
+    });
+
+    // Ambient Rain/Sound Toggle Notification
+    const ambientToggle = document.getElementById('ambient-rain-toggle');
+    ambientToggle.addEventListener('click', () => {
+      ambientToggle.classList.toggle('text-starlight');
+      ambientToggle.classList.toggle('border-starlight');
+    });
+  </script>
+
+
+</body></html>

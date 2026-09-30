@@ -7,7 +7,7 @@ Implement these tasks with the `tlc-spec-driven` skill: activate it by name and 
 ---
 
 **Design**: `.specs/features/stage-2.1-ui-followup/design.md`
-**Status**: Complete
+**Status**: Reopened; T1–T10 are historical completions, T11–T17 await implementation.
 
 ## Test Coverage Matrix
 
@@ -20,6 +20,10 @@ Implement these tasks with the `tlc-spec-driven` skill: activate it by name and 
 | Appearance state and font loading | Playwright MCP + build | Day/night selected state persists across routes; intended computed font families are applied; fallback remains renderable if a font fails | Running Expo web app via Playwright MCP | Playwright MCP session (manual interaction) |
 | Expo screen and app-shell interactions | Playwright MCP | Every UI21 acceptance criterion and listed edge case exercised against running Expo web; real API for catalog/filter/detail/media; day/night at mobile and desktop viewports | Live Expo web app via Playwright MCP; record outcomes in `docs/validation/stage-2.1-ui-followup.md` | Playwright MCP session (manual interaction) |
 | Screen presentation | Playwright MCP + visual review | Catalog, detail, player, and dock match the four local reference compositions without overflow or obscured controls at 390×844 and 1280×800 | Running Expo web app via Playwright MCP | `EXPO_NO_TELEMETRY=1 EXPO_PUBLIC_API_URL=http://localhost:3000/api/v1 COREPACK_HOME=/tmp/story-corepack pnpm --filter @story/mobile build:web` |
+| Catalog text query | Backend unit + integration | Bounds/normalization, title/synopsis matching, publication visibility, combined filters, pagination and failures | `apps/backend/src/catalog/stories/list/*.spec.ts`, `apps/backend/test/*.integration-spec.ts` | `COREPACK_HOME=/tmp/story-corepack pnpm --filter @story/backend test:unit`; `COREPACK_HOME=/tmp/story-corepack pnpm --filter @story/backend test:integration` |
+| Search capsule and shared state | Playwright MCP + real API | Submit/Enter, query and filter persistence, paging, empty/error/retry, accessible name | Running Expo web app via Playwright MCP | Playwright MCP session (manual interaction) |
+| Ambient and artwork motion | Playwright MCP visual/runtime review | Four full-page variants, separate motion frames, reduced motion, hidden tab, touch fallback, no overflow or console errors | Running Expo web app via Playwright MCP | Playwright MCP session (manual interaction) |
+| Floating dock and mobile navigation | Playwright MCP + real media | Paused preview, safe-area anchoring, route actions, single player, progress/seek, back navigation | Running Expo web app via Playwright MCP | Playwright MCP session (manual interaction) |
 
 ## Gate Check Commands
 
@@ -33,7 +37,7 @@ Implement these tasks with the `tlc-spec-driven` skill: activate it by name and 
 
 ## Execution Plan
 
-Tasks execute in order. Each React Native UI task is exercised in a live Playwright MCP session before it is marked complete.
+Tasks execute in order. Each React Native UI task is exercised in a live Playwright MCP session before it is marked complete. The first execution ended at T10; the reopened sequence begins at T11.
 
 ### Phase 1: Appearance foundation
 
@@ -375,3 +379,149 @@ Phase 5: T9 → T10
 | T8 | Appearance route propagation | Playwright MCP | Playwright MCP | ✅ Match |
 | T9 | Catalog card accessibility | Playwright MCP + build | Playwright MCP + web export | ✅ Match |
 | T10 | Dock control accessibility | Playwright MCP + build | Playwright MCP + web export | ✅ Match |
+
+## Reopened execution: Stitch fidelity
+
+The previous T1–T10 results and validation remain historical evidence. These tasks implement the revised criteria in [spec.md](./spec.md) and are incomplete until their own verification is recorded. One atomic Conventional Commit per task; run the independent Verifier after T17. Do not close this feature based on the archived PASS.
+
+```text
+T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → independent verification
+```
+
+#### T11: Rebuild catalog proportions and responsive hierarchy
+
+**What**: Match the desktop editorial column and mobile header/hero/prompt/chips/card order in both appearances, including typography, glass and glow tokens.
+**Where**: `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`, `apps/mobile/src/theme/AppearanceContext.tsx`, `apps/mobile/src/App.tsx`
+**Depends on**: T10
+**Reuses**: Current catalog state, appearance context, local reference HTML/JPEG.
+**Requirement**: UI21-01, UI21-02, UI21-08, UI21-14
+**Status**: Planned
+
+**Done when**:
+
+- [ ] Desktop editorial content measures approximately 672px at 1280px and mobile fits 390px with the prompt/card visible in the reference order.
+- [ ] Both appearances have legible type, glass/glow hierarchy and no horizontal overflow or obscured controls.
+- [ ] Playwright MCP records full-page and viewport comparisons for all four variants and real catalog/filter navigation.
+
+**Tests**: Playwright MCP live catalog interactions and visual bounds; mobile typecheck, lint and web build.
+**Gate**: full
+
+#### T12: Add ambient stars, glows and accessible motion
+
+**What**: Add bounded web starfield and fine-pointer effects plus lightweight touch/native background treatment, with cleanup, visibility pause and reduced-motion fallbacks.
+**Where**: `apps/mobile/src/features/catalog/ambient/`, `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`
+**Depends on**: T11
+**Reuses**: Appearance tokens and archived animation source as reference.
+**Requirement**: UI21-09, UI21-14
+**Status**: Planned
+
+**Done when**:
+
+- [ ] Night/day web stars and glows are visible and animate without unbounded frames, listeners or particles.
+- [ ] Reduced motion and hidden page stop continuous effects; touch/native has no custom cursor.
+- [ ] Playwright MCP inspects two motion frames, reduced-motion state, mobile fallback and console output.
+
+**Tests**: Playwright MCP live motion/fallback inspection; mobile typecheck, lint and web build.
+**Gate**: full
+
+#### T13: Add published catalog text query
+
+**What**: Extend `GET /api/v1/stories` with a bounded `q` parameter for title/synopsis search combined with existing filters and pagination; update typed contract/OpenAPI.
+**Where**: `apps/backend/src/catalog/stories/list/`, `packages/contracts/`, relevant OpenAPI and backend tests
+**Depends on**: T12
+**Reuses**: Catalog ownership, current eligibility rules and list response.
+**Requirement**: UI21-11, UI21-14
+**Status**: Planned
+
+**Done when**:
+
+- [ ] Valid, empty, malformed and oversized queries have documented behavior and stable errors.
+- [ ] Search excludes unpublished stories, composes with filters and pagination, and retains the list contract.
+- [ ] Catalog unit and integration tests pass; real API responses show expected matches and no matches.
+
+**Tests**: Affected Catalog unit tests, backend full unit suite, integration tests, typecheck and lint; document actual commands/results.
+**Gate**: full
+
+#### T14: Connect the search capsule to the real catalog
+
+**What**: Add localized accessible text input and submit control, query state, pagination/filter preservation and explicit loading/empty/error behavior; keep mic glyph non-interactive.
+**Where**: `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`, `apps/mobile/src/services/api/client.ts`, `apps/mobile/src/locales/pt-BR.ts`
+**Depends on**: T13
+**Reuses**: Current list state and typed API.
+**Requirement**: UI21-11, UI21-14
+**Status**: Planned
+
+**Done when**:
+
+- [ ] Enter and submit issue real `q` requests with current filters; paging persists the query and a new submission resets to page 1.
+- [ ] Empty and failure states expose localized clear/retry paths; no fake story, voice action or generated result appears.
+- [ ] Playwright MCP exercises matching, no-match, combined filters, paging, controlled failure and keyboard behavior.
+
+**Tests**: Playwright MCP live search/API and controlled failure checks; mobile typecheck, lint and web build.
+**Gate**: full
+
+#### T15: Match artwork frames and card motion
+
+**What**: Add approved local brand assets where rights are known; refine the original missing-art fallback, card frame, float and active soundwave visual treatment.
+**Where**: `apps/mobile/src/features/catalog/list/StoryArtwork.tsx`, `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`, `apps/mobile/assets/`
+**Depends on**: T14
+**Reuses**: Existing fallback artwork, appearance and playback state.
+**Requirement**: UI21-09, UI21-10, UI21-14
+**Status**: Planned
+
+**Done when**:
+
+- [ ] Art and thumbnails keep the reference aspect/crop without assigning unapproved Stitch story art to fixtures.
+- [ ] Float/wave effects animate only in their applicable states and stop for reduced motion.
+- [ ] Playwright MCP checks day/night cards, missing-art fallback, animation frames and real story identity.
+
+**Tests**: Playwright MCP visual/content/motion check; mobile typecheck, lint and web build.
+**Gate**: full
+
+#### T16: Float the single-owner playback dock
+
+**What**: Restyle and position the existing dock as the reference glass overlay, with real featured-story paused preview, timeline, supported controls and safe-area clearance.
+**Where**: `apps/mobile/src/features/player/PlaybackDock.tsx`, `apps/mobile/src/App.tsx`
+**Depends on**: T15
+**Reuses**: Root `usePlayback()` and existing player route.
+**Requirement**: UI21-05, UI21-06, UI21-12, UI21-14
+**Status**: Planned
+
+**Done when**:
+
+- [ ] A nonempty catalog shows a paused preview without a media request; empty catalog shows no fabricated dock.
+- [ ] Starting, pausing, seeking and opening player use the same playback owner; loading/error states remain truthful.
+- [ ] Dock avoids search, cards, nav and safe area at both widths; Playwright MCP exercises real HTTP media and route continuity.
+
+**Tests**: Playwright MCP real media, keyboard and layout checks; mobile typecheck, lint and web build.
+**Gate**: full
+
+#### T17: Add supported mobile navigation and final four-variant comparison
+
+**What**: Add the compact reference navigation shell with only supported actions, preserve state across routes and close visual/layout/accessibility gaps exposed by full-page comparison.
+**Where**: `apps/mobile/src/App.tsx`, `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`, `docs/validation/stage-2.1-ui-followup.md`
+**Depends on**: T16
+**Reuses**: Current routes, appearance state and archived Stitch references.
+**Requirement**: UI21-07, UI21-08, UI21-13, UI21-14
+**Status**: Planned
+
+**Done when**:
+
+- [ ] Every actionable mobile nav item works, no unsupported feature is exposed as a dead action, and forward/back retain query, filters, appearance and playback position.
+- [ ] Four full-page comparisons, viewport captures, measured controls, reduced-motion behavior, browser console/network and real search/media flows are recorded.
+- [ ] Repository lint, typecheck and Expo web build pass; independent verification is requested after the task commit.
+
+**Tests**: Playwright MCP complete revised matrix, backend search test evidence, lint/typecheck/build; independent verifier follows the commit.
+**Gate**: build
+
+## Reopened Task Cross-Check
+
+| Task | Dependency in plan | Requirement coverage | Required evidence |
+| --- | --- | --- | --- |
+| T11 | T10 | UI21-01/02/08/14 | Playwright MCP + build |
+| T12 | T11 | UI21-09/14 | Playwright MCP + build |
+| T13 | T12 | UI21-11/14 | Backend unit + integration |
+| T14 | T13 | UI21-11/14 | Playwright MCP + real API |
+| T15 | T14 | UI21-09/10/14 | Playwright MCP + build |
+| T16 | T15 | UI21-05/06/12/14 | Playwright MCP + real media |
+| T17 | T16 | UI21-07/08/13/14 | Playwright MCP + final gates |

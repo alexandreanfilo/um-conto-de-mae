@@ -1,11 +1,41 @@
 # Stage 2.1 UI Follow-up Design
 
 **Spec**: [spec.md](./spec.md)
-**Status**: Approved for execution
+**Status**: Reopened; revision below is the design for T11–T17. Earlier sections describe the T1–T10 baseline and are superseded where they conflict.
+
+## Reopened Fidelity Design
+
+The [reference audit](./reference-audit.md) records exact screen IDs, exported markup, proportions, animation sources, and current gaps. Implement the composition with React Native/Expo components and platform adapters. The four HTML files are inspection references only.
+
+### Responsive composition
+
+`CatalogScreen` keeps its existing data, pagination, filters, empty/error handling and route callbacks. At desktop web width, place the editorial stack in an approximately 672px centered column; render ambient background independently across the viewport. At 390px, use a compact approximately 64px header, prompt before chips and featured art, a bottom navigation region, and enough bottom inset for the floating dock. Use the corresponding day/night HTML and screenshots for tokens and dimensions. Preserve the existing StoryDetail and Player routes and their selected theme.
+
+The desktop heading and selected story typography add bundled Quicksand and Lora roles alongside Plus Jakarta Sans; mobile keeps the exported Plus Jakarta/Nunito roles. Background, glass, blur, border and glow tokens vary by appearance and platform. Use transparent or blurred native-compatible surfaces where supported, with an opaque contrast-safe fallback.
+
+### Ambient scene and motion
+
+Create an ambient layer with a web canvas implementation behind catalog content. Use the reference's approximate 95 night / 65 day star count as a benchmark, cap particles, handle pixel ratio and resize, cancel animation frames and listeners on unmount, and pause while the page is hidden. Desktop fine-pointer cursor glow/trail lives in a separate web-only component. Touch and native targets receive CSS/native stardust and gradients without a custom pointer. Art float, active soundwave and small icon/hover pulses use shared motion tokens. `prefers-reduced-motion` and the platform accessibility setting disable continuous animation and leave a stable visible frame. Motion must not change hit target geometry or block keyboard focus.
+
+### Catalog text search
+
+The capsule is a labeled text input plus submit control. Extend the public `GET /api/v1/stories` query with bounded, trimmed `q`, updating the typed transport contract, OpenAPI description, Catalog parser, repository query and frontend API client. Catalog alone owns the lookup. Search title and synopsis on eligible published stories, combine `q` with existing category filters before pagination, and return the existing response shape. Reject malformed/oversized input with the stable validation error. Preserve `q` during paging/filter changes; reset to page 1 on a new submitted term. Keep loading, empty and retry states tied to the submitted query. Do not copy the HTML prototype's hard-coded story rotation or fake microphone delay. Display a microphone glyph only as non-actionable decoration until voice input is specified.
+
+### Artwork and floating controls
+
+Bundle approved brand imagery in the mobile asset tree. Story art is selected by trusted catalog metadata only when rights and mapping are established; otherwise the existing original illustration is refined to the reference frame. Avoid assigning a Stitch character/story illustration to a development fixture based only on visual similarity.
+
+The floating dock remains connected to the single `usePlayback()` instance in `App`. When the catalog has a real featured item and no selection, it can display paused preview metadata without creating an audio adapter, loading media, or claiming playback. Selection through play opens the existing owner. Position the dock fixed/absolute above safe-area and mobile navigation in a stacking order that does not obscure the search, cards or controls. Render only supported skip, seek, play/pause and route actions. A mobile navigation component exposes current routes and appearance actions; unsupported Stitch destinations have no actionable placeholder.
+
+### Implementation and verification boundaries
+
+The frontend uses typed API access only. Backend search gets deterministic parser/use-case/repository unit tests and an integration check against published-only data. Each UI task includes Playwright MCP interaction with the running Expo web app and live backend, including viewport inspection at 390px and 1280px. The final evidence compares full-page captures and motion frames for all four variants, reduced motion and touch behavior, focus, navigation, console/request failures, and actual media/search responses. Native-only playback behavior stays in the separate native-listening feature.
+
+**Resolved defaults for execution:** text search replaces the prototype's story-generation submit; microphone decoration is non-interactive; a real featured item supplies the initial paused dock preview; unsupported mobile destinations are omitted from the actionable tree. Product review of image rights and future destinations is tracked in the spec and does not authorize fabricated content.
 
 ## Architecture Overview
 
-Keep the existing React Native screens and playback adapter. Add one app-level appearance state and bundled fonts, restyle the screens with shared day/night tokens, and render the dock from `App` so it stays attached to the single `usePlayback` owner while catalog/detail routes change.
+The T1–T10 baseline kept the existing React Native screens and playback adapter, added one app-level appearance state and bundled fonts, and rendered the dock from `App` so it stayed attached to the single `usePlayback` owner. The reopened revision below changes catalog composition, adds catalog text search, and floats that same dock.
 
 ```mermaid
 graph TD
@@ -35,9 +65,9 @@ graph TD
 
 | System | Integration Method |
 | --- | --- |
-| Stitch references | Versioned JPEG captures and node IDs in this feature's `references/` directory. |
+| Stitch references | Versioned JPEG and HTML exports, node IDs, and `reference-audit.md` in this feature directory. |
 | Expo fonts | Bundle Google Font package files and load with Expo's `useFonts` at the app root. |
-| Catalog API | Continue calling the typed `catalogApi` methods; no API changes. |
+| Catalog API | Continue calling typed `catalogApi` methods; extend the public list query with bounded `q` search. |
 | Appearance state | App-level React context, retained for the current app session and read by all screens. |
 
 ## Components
@@ -72,11 +102,11 @@ graph TD
 - **Location**: `apps/mobile/src/App.tsx`, `apps/mobile/src/features/player/PlaybackDock.tsx`.
 - **Interface**: Receives the selected story and current `PlaybackStatus`; calls existing playback callbacks and opens the full player route.
 - **Dependencies**: Existing app-level `usePlayback()` state.
-- **Reuses**: Existing playback owner; no second adapter or audio element. The dock occupies normal app-shell layout space below the active route so it does not overlay screen controls.
+- **Reuses**: Existing playback owner; no second adapter or audio element. The reopened revision positions the dock above the safe area with page spacing that prevents overlap.
 
 ## Data Models
 
-No API or persistence changes. The app appearance state is an in-memory union:
+The reopened revision adds the optional `q` catalog-list query; it makes no persistence schema change. The app appearance state is an in-memory union:
 
 ```typescript
 type Appearance = 'day' | 'night';
@@ -93,11 +123,11 @@ type Appearance = 'day' | 'night';
 | Supporting accent | `#89B4A1` | `#52658C` |
 | Heading/control font | Plus Jakarta Sans | Plus Jakarta Sans |
 | Body font | Nunito Sans | Nunito Sans |
-| Desktop width | 1200px maximum | 1200px maximum |
+| Desktop editorial width | approximately 672px | approximately 672px |
 | Mobile gutters | 16px | 16px |
 | Artwork/card corners | 32px | 32px |
 
-Use the references' centered editorial spacing, soft story art, pill controls, and compact dock. The catalog keeps its filter semantics; selected filters use the theme accent. Preserve 44px minimum target size and visible keyboard focus. The dock reserves page space and respects the safe-area inset.
+Use the references' centered editorial spacing, soft story art, pill controls, and compact dock. The catalog keeps its filter semantics; selected filters use the theme accent. Preserve 44px minimum target size and visible keyboard focus. The floating dock reserves safe-area and navigation clearance.
 
 ## Error Handling Strategy
 

@@ -7,10 +7,10 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 ## Handoff
 
 - **Feature**: `stage-2.1-ui-followup` at `.specs/features/stage-2.1-ui-followup/`.
-- **Phase / Task**: T1–T10 complete; independent verifier reported PASS and `validate_state.py stage-2.1-ui-followup` passed.
-- **Completed**: The four Stitch day/night desktop/mobile compositions are represented by responsive catalog, detail, player, and persistent dock UI. A shared appearance context and bundled fonts preserve theme across routes; the catalog and audio flows use the real backend. Keyboard focus is visible on story cards and dock controls. Playwright MCP covered responsive layout, navigation, filtering, empty/error flows, real HTTP 206 playback, login, controls, and accessibility targets. Lint, typecheck, web export, and the independent discrimination sensor passed.
-- **In-progress**: No Stage 2.1 task remains.
-- **Next step**: Continue the next MVP stage in `ROADMAP.md`. The separate native playback acceptance and internal-only publication rights work remain tracked in their own features.
-- **Blockers**: None for Stage 2.1 web delivery. The visual comparison retains a qualitative precision caveat in `validation.md`.
-- **Uncommitted files**: None after the validation closure commit; local internal-preview audio and manifest remain intentionally ignored.
+- **Phase / Task**: Stage 2.1 reopened for Stitch fidelity on 2026-09-30. T1–T10 remain complete under the original criteria; T11–T17 are planned and unimplemented. The previous independent PASS is archived in `validation-initial.md`; current `validation.md` is PENDING.
+- **Completed**: Four Stitch JPEGs and HTML exports are archived; `reference-audit.md` records the missing stars, glows, search, artwork, motion, dock and mobile composition. Revised spec, design and atomic tasks define a measurable path to implementation. The original catalog/detail/player flows and previous browser evidence remain historical baseline only.
+- **In-progress**: Revised Stage 2.1 planning is documented; implementation has not begun.
+- **Next step**: Start T11 responsive composition, then execute T12–T17 with Playwright MCP and backend search tests as specified; request independent verification after the final task commit.
+- **Blockers**: No blocker to the proposed defaults. Product review is needed before assigning Stitch story-specific artwork or adding unsupported mobile destinations.
+- **Uncommitted files**: None expected after the planning commit; check `git status` before implementation.
 - **Branch**: `main`

@@ -1,5 +1,7 @@
 # Stage 2 internal content homologation
 
+**Verdict:** The [independent Verifier](../../.specs/features/stage-2-internal-homologation/validation.md) passed HOMO-01 through HOMO-04, and the feature completion gate passed.
+
 **Scope:** Antônio and Piquenique are owner-recorded Portuguese audio for internal review. Their text authors and source permissions are unknown. The local manifest uses `DEVELOPMENT_ONLY`, `rightsNote: DEVELOPMENT_ONLY`, and `review.status: PENDING`. No production publication is authorized.
 
 ## Media and import

@@ -1,6 +1,6 @@
 # Stage 2 Internal Content Homologation Specification
 
-**Status:** Implemented; independent verification pending.
+**Status:** Internal web preview passed [independent validation](validation.md) for all four criteria; production rights and native behavior remain separate gates.
 **Scope source:** [ROADMAP.md](../../../ROADMAP.md), stage 2 content review, and the owner's September 29, 2026 description of two recordings for internal homologation.
 **Engineering rules:** [AGENTS.md](../../../AGENTS.md).
 
@@ -48,13 +48,13 @@ Production publication, public distribution, text-rights clearance, editorial ap
 
 | Requirement ID | Evidence target | Status |
 | --- | --- | --- |
-| HOMO-01 | `starter-manifest.ts` and its unit tests | Implemented |
-| HOMO-02 | Local import and repeat-ID record; catalog and media API | Implemented |
-| HOMO-03 | Expo web Playwright MCP record and localized resource | Implemented |
-| HOMO-04 | `.gitignore`, `.dockerignore`, Git status, and runtime image check | Implemented |
+| HOMO-01 | `starter-manifest.ts` and its unit tests | Verified |
+| HOMO-02 | Local import and repeat-ID record; catalog and media API | Verified |
+| HOMO-03 | Expo web Playwright MCP record and localized resource | Verified |
+| HOMO-04 | `.gitignore`, `.dockerignore`, Git status, and runtime image check | Verified |
 
 ## Success Criteria
 
-- [ ] The independent Verifier confirms HOMO-01 through HOMO-04 and the completion gate passes.
+- [x] The independent Verifier confirms HOMO-01 through HOMO-04 and the completion gate passes.
 
 `PUBLISHED` in an isolated development-preview database is a local visibility state only; the recordings remain unapproved for production publication.

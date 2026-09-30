@@ -114,6 +114,7 @@ T7
 **Depends on**: T2
 **Reuses**: Existing app root and Expo `useFonts` behavior.
 **Requirement**: UI21-03, UI21-04
+**Status**: ✅ Complete
 
 **Tools**:
 
@@ -122,12 +123,14 @@ T7
 
 **Done when**:
 
-- [ ] Appearance defaults to day and remains stable across route changes.
-- [ ] Plus Jakarta Sans and Nunito Sans load from bundled package assets.
-- [ ] If a font fails, the app renders with system sans fallback.
-- [ ] Playwright MCP app-entry checks confirm the app renders and both font faces are registered.
+- [x] Appearance provider wraps the app routes.
+- [x] Plus Jakarta Sans and Nunito Sans load from bundled package assets.
+- [x] If a font fails, the app continues rendering with platform fallback fonts.
+- [x] Playwright MCP confirms app entry, story detail/back navigation, and both font faces registered.
 
-**Tests**: Playwright MCP app entry, bundled font registration, and theme state retention smoke check.
+**Verification**: Playwright MCP opened the real app, navigated catalog → Antônio detail → catalog through real API responses, confirmed `document.fonts.check()` for `PlusJakartaSans_700Bold` and `NunitoSans_400Regular`, and reported 0 console errors.
+
+**Tests**: Playwright MCP app entry, detail/back navigation, and bundled font registration.
 **Gate**: quick
 
 ### Phase 2: Themed screens

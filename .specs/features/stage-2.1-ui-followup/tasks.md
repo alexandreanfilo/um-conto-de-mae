@@ -15,8 +15,10 @@ Implement these tasks with the `tlc-spec-driven` skill: activate it by name and 
 
 | Code Layer | Required Test Type | Coverage Expectation | Location Pattern | Run Command |
 | --- | --- | --- | --- | --- |
+| Font dependency resolution | Typecheck and web build | SDK-compatible bundled packages resolve and Metro can export the app | `apps/mobile/package.json`, `pnpm-lock.yaml` | `COREPACK_HOME=/tmp/story-corepack pnpm --filter @story/mobile typecheck` |
+| Appearance context module | Typecheck | Public appearance union and palette values compile; runtime state is checked when mounted in T3 | `apps/mobile/src/theme/AppearanceContext.tsx` | `COREPACK_HOME=/tmp/story-corepack pnpm --filter @story/mobile typecheck` |
+| Appearance state and font loading | Playwright MCP + build | Day/night selected state persists across routes; intended computed font families are applied; fallback remains renderable if a font fails | Running Expo web app via Playwright MCP | Playwright MCP session (manual interaction) |
 | Expo screen and app-shell interactions | Playwright MCP | Every UI21 acceptance criterion and listed edge case exercised against running Expo web; real API for catalog/filter/detail/media; day/night at mobile and desktop viewports | Live Expo web app via Playwright MCP; record outcomes in `docs/validation/stage-2.1-ui-followup.md` | Playwright MCP session (manual interaction) |
-| Appearance state and font loading | Playwright MCP + build | Day/night selected state persists across routes; intended computed font families are applied; fallback remains renderable if a font fails | Running Expo web app via Playwright MCP | `COREPACK_HOME=/tmp/story-corepack pnpm --filter @story/mobile typecheck` |
 | Screen presentation | Playwright MCP + visual review | Catalog, detail, player, and dock match the four local reference compositions without overflow or obscured controls at 390×844 and 1280×800 | Running Expo web app via Playwright MCP | `EXPO_NO_TELEMETRY=1 EXPO_PUBLIC_API_URL=http://localhost:3000/api/v1 COREPACK_HOME=/tmp/story-corepack pnpm --filter @story/mobile build:web` |
 
 ## Gate Check Commands
@@ -36,19 +38,19 @@ Tasks execute in order. Each React Native UI task is exercised in a live Playwri
 ### Phase 1: Appearance foundation
 
 ```
-T1 → T2
+T1 → T2 → T3
 ```
 
 ### Phase 2: Themed screens
 
 ```
-T3 → T4 → T5
+T4 → T5 → T6
 ```
 
 ### Phase 3: Persistent playback
 
 ```
-T6
+T7
 ```
 
 ## Task Breakdown
@@ -71,22 +73,46 @@ T6
 
 **Done when**:
 
-- [ ] The mobile package declares SDK-compatible Expo Font and both Stitch typeface packages.
 - [x] The mobile package declares SDK-compatible Expo Font and both Stitch typeface packages.
 - [x] `pnpm-lock.yaml` records the resolved packages.
 - [x] Mobile typecheck, lint, and web export pass.
 
-**Verification**: `expo-font@~57.0.4` and both Google font packages at `0.4.2` installed via Expo's SDK-aware installer; mobile typecheck, lint, and web export passed. Runtime font loading is verified with T2.
+**Verification**: `expo-font@~57.0.4` and both Google font packages at `0.4.2` installed via Expo's SDK-aware installer; mobile typecheck, lint, and web export passed. Containerized Playwright MCP loaded the app and the real categories/stories API returned HTTP 200; 0 browser console errors.
 
-**Tests**: Playwright MCP confirms the app still loads after the dependency change; no isolated unit suite exists for package metadata.
+**Tests**: Mobile typecheck/build plus Playwright MCP app-entry and real API smoke check; no isolated unit suite exists for package metadata.
 **Gate**: build
 
-#### T2: Add app-wide appearance and font loading
+#### T2: Define shared day/night palettes
 
-**What**: Add a day/night appearance context and load bundled typefaces at the application root with a system-font fallback.
+**What**: Define the app-wide day/night appearance context, palettes, font roles, and selected appearance state.
 **Where**: `apps/mobile/src/theme/AppearanceContext.tsx`
 **Depends on**: T1
-**Reuses**: Existing `App` root and Expo `useFonts` behavior.
+**Reuses**: Existing React state patterns in app screens.
+**Requirement**: UI21-03
+**Status**: ✅ Complete
+
+**Tools**:
+
+- MCP: Playwright MCP
+- Skill: `tlc-spec-driven`
+
+**Done when**:
+
+- [x] Appearance defaults to day and exposes a setter plus day/night palettes.
+- [x] Theme tokens define page, surface, text, accent, border, and font roles.
+- [x] Mobile typecheck passes.
+
+**Verification**: Mobile typecheck and lint passed. Containerized Playwright MCP opened the current catalog, observed real category/story HTTP 200 responses, and reported no browser console errors.
+
+**Tests**: TypeScript typecheck validates the exported context shape/palette; Playwright MCP smoke-checks the app entry while the new context is not yet mounted.
+**Gate**: quick
+
+#### T3: Load bundled typefaces and mount appearance state
+
+**What**: Load bundled Plus Jakarta Sans and Nunito Sans in the app root and wrap routes with the appearance provider, retaining a system fallback on font load error.
+**Where**: `apps/mobile/src/App.tsx`
+**Depends on**: T2
+**Reuses**: Existing app root and Expo `useFonts` behavior.
 **Requirement**: UI21-03, UI21-04
 
 **Tools**:
@@ -97,21 +123,20 @@ T6
 **Done when**:
 
 - [ ] Appearance defaults to day and remains stable across route changes.
-- [ ] The context exposes day/night palettes and the selected appearance.
 - [ ] Plus Jakarta Sans and Nunito Sans load from bundled package assets.
 - [ ] If a font fails, the app renders with system sans fallback.
-- [ ] Mobile typecheck and Playwright MCP app-entry/font checks pass.
+- [ ] Playwright MCP app-entry checks confirm the app renders and both font faces are registered.
 
-**Tests**: Playwright MCP app entry, computed fonts, and route persistence checks.
+**Tests**: Playwright MCP app entry, bundled font registration, and theme state retention smoke check.
 **Gate**: quick
 
 ### Phase 2: Themed screens
 
-#### T3: Rebuild the themed catalog composition
+#### T4: Rebuild the themed catalog composition
 
 **What**: Render the Stitch brand header, day/night selector, welcome hero, quick category chips, featured story, responsive supporting results, and original missing-art fallback.
 **Where**: `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`
-**Depends on**: T2
+**Depends on**: T3
 **Reuses**: Existing filters, pagination, catalog API, localized state messages, and `StorySummary` data.
 **Requirement**: UI21-01, UI21-02, UI21-03, UI21-07
 
@@ -131,11 +156,11 @@ T6
 **Tests**: Playwright MCP real catalog/API, filter, empty/error, theme, responsive, and accessibility interactions.
 **Gate**: quick
 
-#### T4: Restyle story detail for both appearances
+#### T5: Restyle story detail for both appearances
 
 **What**: Apply the Stitch type, color, artwork, metadata, and action hierarchy to the story detail screen.
 **Where**: `apps/mobile/src/features/catalog/detail/StoryDetailScreen.tsx`
-**Depends on**: T3
+**Depends on**: T4
 **Reuses**: Current `catalogApi.story`, existing navigation props, and appearance context.
 **Requirement**: UI21-03, UI21-05, UI21-07
 
@@ -154,11 +179,11 @@ T6
 **Tests**: Playwright MCP real API detail flow and navigation.
 **Gate**: quick
 
-#### T5: Restyle the immersive full player
+#### T6: Restyle the immersive full player
 
 **What**: Apply the night/day Stitch system and story artwork to the existing full player while preserving playback controls and status semantics.
 **Where**: `apps/mobile/src/features/player/PlayerScreen.tsx`
-**Depends on**: T4
+**Depends on**: T5
 **Reuses**: `PlaybackStatus`, existing seek/play/pause/retry callbacks, and appearance context.
 **Requirement**: UI21-03, UI21-05, UI21-07
 
@@ -178,11 +203,11 @@ T6
 
 ### Phase 3: Persistent playback
 
-#### T6: Add the persistent compact playback dock
+#### T7: Add the persistent compact playback dock
 
 **What**: Render a responsive floating dock from `App` using the existing selected story and `usePlayback` state on catalog/detail routes.
 **Where**: `apps/mobile/src/App.tsx`
-**Depends on**: T5
+**Depends on**: T6
 **Reuses**: The existing single playback hook and its current actions/status.
 **Requirement**: UI21-05, UI21-06
 
@@ -207,9 +232,9 @@ T6
 ```
 Phase 1 → Phase 2 → Phase 3
 
-Phase 1: T1 → T2
-Phase 2: T3 → T4 → T5
-Phase 3: T6
+Phase 1: T1 → T2 → T3
+Phase 2: T4 → T5 → T6
+Phase 3: T7
 ```
 
 ## Task Granularity Check
@@ -217,11 +242,12 @@ Phase 3: T6
 | Task | Scope | Status |
 | --- | --- | --- |
 | T1: Add bundled Stitch typefaces | Mobile dependency | ✅ Atomic |
-| T2: Add app-wide appearance/font loading | One shared app capability | ✅ Atomic |
-| T3: Rebuild catalog composition | One screen | ✅ Atomic |
-| T4: Restyle story detail | One screen | ✅ Atomic |
-| T5: Restyle full player | One screen | ✅ Atomic |
-| T6: Add persistent dock | One app-shell component/integration | ✅ Atomic |
+| T2: Define shared day/night palettes | One context module | ✅ Atomic |
+| T3: Load bundled typefaces and mount appearance state | App root | ✅ Atomic |
+| T4: Rebuild catalog composition | One screen | ✅ Atomic |
+| T5: Restyle story detail | One screen | ✅ Atomic |
+| T6: Restyle full player | One screen | ✅ Atomic |
+| T7: Add persistent dock | One app-shell component/integration | ✅ Atomic |
 
 ## Diagram-Definition Cross-Check
 
@@ -233,14 +259,16 @@ Phase 3: T6
 | T4 | T3 | T3 → T4 | ✅ Match |
 | T5 | T4 | T4 → T5 | ✅ Match |
 | T6 | T5 | T5 → T6 | ✅ Match |
+| T7 | T6 | T6 → T7 | ✅ Match |
 
 ## Test Co-location Validation
 
 | Task | Code layer | Matrix requires | Task says | Status |
 | --- | --- | --- | --- | --- |
 | T1 | Font dependency | Playwright MCP + build | Playwright MCP + web export | ✅ Match |
-| T2 | Appearance/font app behavior | Playwright MCP + build | Playwright MCP | ✅ Match |
-| T3 | Catalog screen/API interaction | Playwright MCP | Playwright MCP | ✅ Match |
-| T4 | Story detail/navigation | Playwright MCP | Playwright MCP | ✅ Match |
-| T5 | Player integration | Playwright MCP | Playwright MCP | ✅ Match |
-| T6 | App-shell dock integration | Playwright MCP | Playwright MCP | ✅ Match |
+| T2 | Appearance context module | Playwright MCP + build | Typecheck + app smoke | ✅ Match |
+| T3 | Appearance/font app behavior | Playwright MCP + build | Playwright MCP | ✅ Match |
+| T4 | Catalog screen/API interaction | Playwright MCP | Playwright MCP | ✅ Match |
+| T5 | Story detail/navigation | Playwright MCP | Playwright MCP | ✅ Match |
+| T6 | Player integration | Playwright MCP | Playwright MCP | ✅ Match |
+| T7 | App-shell dock integration | Playwright MCP | Playwright MCP | ✅ Match |

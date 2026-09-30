@@ -296,6 +296,29 @@ The adult login route was also opened by accessible name, keyboard tab order and
 **Tests**: Playwright MCP focus, keyboard activation, and measured target size against the running web app.
 **Gate**: build
 
+#### T10: Show visible focus on playback dock controls
+
+**What**: Give the dock playback and full-player buttons visible focus borders while retaining their 48px targets and actions.
+**Where**: `apps/mobile/src/features/player/PlaybackDock.tsx`, `docs/validation/stage-2.1-ui-followup.md`
+**Depends on**: T9
+**Reuses**: Existing dock controls and appearance tokens.
+**Requirement**: UI21-07
+
+**Tools**:
+
+- MCP: Playwright MCP
+- Skill: `tlc-spec-driven`
+
+**Done when**:
+
+- [x] Both dock buttons show a visible border on keyboard focus in day and night appearances.
+- [x] Enter still toggles playback or opens the full player, and both targets remain at least 44px.
+
+**Verification**: Playwright MCP focused both controls in the exported web app. The play/pause border computed to 3px dark text in day mode and 3px light text in night mode; the open-player border computed to the 3px accent in both modes. Both targets stayed 48×48px. Enter changed the playback action to `Reproduzir história` and opened the full player from the open control.
+
+**Tests**: Playwright MCP focus, keyboard activation, and measured target size with real audio.
+**Gate**: build
+
 ## Phase Execution Map
 
 ```
@@ -305,7 +328,7 @@ Phase 1: T1 → T2 → T3
 Phase 2: T4 → T5 → T6
 Phase 3: T7
 Phase 4: T8
-Phase 5: T9
+Phase 5: T9 → T10
 ```
 
 ## Task Granularity Check
@@ -321,6 +344,7 @@ Phase 5: T9
 | T7: Add persistent dock | App shell, dock presentation, and route-space adjustment | ✅ Complete |
 | T8: Align theme route verification | One acceptance-test clarification with route validation | ✅ Complete |
 | T9: Show story-card focus | One screen component and browser evidence | ✅ Atomic |
+| T10: Show dock-control focus | One screen component and browser evidence | ✅ Atomic |
 
 ## Diagram-Definition Cross-Check
 
@@ -335,6 +359,7 @@ Phase 5: T9
 | T7 | T6 | T6 → T7 | ✅ Match |
 | T8 | T7 | T7 → T8 | ✅ Match |
 | T9 | T8 | T8 → T9 | ✅ Match |
+| T10 | T9 | T9 → T10 | ✅ Match |
 
 ## Test Co-location Validation
 
@@ -349,3 +374,4 @@ Phase 5: T9
 | T7 | App-shell dock integration | Playwright MCP | Playwright MCP | ✅ Match |
 | T8 | Appearance route propagation | Playwright MCP | Playwright MCP | ✅ Match |
 | T9 | Catalog card accessibility | Playwright MCP + build | Playwright MCP + web export | ✅ Match |
+| T10 | Dock control accessibility | Playwright MCP + build | Playwright MCP + web export | ✅ Match |

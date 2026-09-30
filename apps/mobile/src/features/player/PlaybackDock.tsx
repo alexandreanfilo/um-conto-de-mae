@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { StoryDetailResponse } from '@story/contracts';
@@ -32,6 +33,9 @@ export function PlaybackDock({
   onOpenPlayer,
 }: PlaybackDockProps) {
   const { appearance, tokens } = useAppearance();
+  const [focusedControl, setFocusedControl] = useState<
+    'playback' | 'open' | null
+  >(null);
   const progress =
     status.duration && status.duration > 0
       ? Math.min(1, Math.max(0, status.position / status.duration))
@@ -111,8 +115,17 @@ export function PlaybackDock({
         <Pressable
           accessibilityLabel={playbackLabel}
           accessibilityRole="button"
+          onBlur={() => setFocusedControl(null)}
+          onFocus={() => setFocusedControl('playback')}
           onPress={onPlaybackPress}
-          style={[styles.playButton, { backgroundColor: tokens.accent }]}
+          style={[
+            styles.playButton,
+            { backgroundColor: tokens.accent },
+            focusedControl === 'playback' && {
+              borderColor: tokens.text,
+              borderWidth: 3,
+            },
+          ]}
         >
           <Text style={[styles.playIcon, { color: tokens.accentText }]}>
             {status.playing ? 'Ⅱ' : status.error ? '↻' : '▶'}
@@ -121,10 +134,16 @@ export function PlaybackDock({
         <Pressable
           accessibilityLabel={ptBR.openPlayer}
           accessibilityRole="button"
+          onBlur={() => setFocusedControl(null)}
+          onFocus={() => setFocusedControl('open')}
           onPress={onOpenPlayer}
           style={[
             styles.openButton,
             { backgroundColor: tokens.background, borderColor: tokens.border },
+            focusedControl === 'open' && {
+              borderColor: tokens.accent,
+              borderWidth: 3,
+            },
           ]}
         >
           <Text style={[styles.openIcon, { color: tokens.text }]}>⌃</Text>

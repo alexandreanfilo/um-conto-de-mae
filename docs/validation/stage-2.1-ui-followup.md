@@ -106,6 +106,12 @@ At 390×844, Playwright focused the Piquenique story card. Its computed border c
 
 The mobile detail actions measured 185×44px for Back and 324×52px for Listen. The player actions measured 165×44px for Back, 76×48px for each skip, and 72×72px for play/pause. After returning to detail, the dock's play/pause and full-player actions each measured 48×48px. At 1280×800, all 23 catalog buttons and appearance radios measured at least 44px on each axis; the smallest height was 44px. The theme and filter controls were also keyboard-activated in the independent replay, with a visible browser focus outline.
 
+## T10: Playback dock focus
+
+Playwright MCP focused both dock actions after selecting a real story and returning from the full player. In day mode, the play/pause control gained a 3px `rgb(36, 62, 99)` border and the open-player control gained a 3px `rgb(232, 141, 103)` border. In night mode, those borders were 3px `rgb(226, 232, 240)` and 3px `rgb(243, 201, 105)`. Every measured dock button stayed 48×48px. Enter on play/pause changed its accessible action to `Reproduzir história`; Enter on the open-player control returned to the full player.
+
+The standalone static export requests `/favicon.ico`, which is absent from the export and yields a 404 console entry. The server log identified this exact URL. A media range request may also be canceled during route navigation; live playback and the player action remained functional.
+
 ## Full repository gates
 
 | Command                                                                                                                                        | Outcome                                                           |

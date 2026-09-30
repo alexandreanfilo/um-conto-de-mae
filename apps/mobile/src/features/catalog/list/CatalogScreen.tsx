@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -17,7 +16,9 @@ import type {
 } from '@story/contracts';
 
 import { ptBR } from '../../../locales/pt-BR';
+import { useAppearance } from '../../../theme/AppearanceContext';
 import { catalogApi } from '../../../services/api/client';
+import { StoryArtwork } from './StoryArtwork';
 
 type Filters = Record<CategoryDimension, string | null>;
 const dimensions: CategoryDimension[] = [
@@ -43,6 +44,8 @@ export function CatalogScreen({
   signedIn,
 }: CatalogScreenProps) {
   const { width } = useWindowDimensions();
+  const wide = width >= 768;
+  const { appearance, setAppearance, tokens } = useAppearance();
   const [categories, setCategories] = useState<PublicCategoriesResponse | null>(
     null,
   );
@@ -111,116 +114,343 @@ export function CatalogScreen({
   const pageCount = result
     ? Math.max(1, Math.ceil(result.total / result.pageSize))
     : 1;
+  const featuredStory = result?.items[0];
+  const supportingStories = result?.items.slice(1) ?? [];
+  const welcome =
+    appearance === 'night' ? ptBR.nightWelcome : ptBR.dayWelcome;
+  const welcomeParts = welcome.split(ptBR.welcomeHighlight);
 
   return (
-    <ScrollView contentContainerStyle={styles.screen}>
-      <View style={styles.header}>
-        <Text accessibilityRole="header" style={styles.title}>
-          {ptBR.applicationTitle}
-        </Text>
-        <ActionButton label={ptBR.adultAccount} onPress={onAdultAccount} />
-      </View>
-      {signedIn && <Text>{ptBR.signedIn}</Text>}
-      <Text accessibilityRole="header" style={styles.heading}>
-        {ptBR.findStory}
-      </Text>
-      {categoryError && (
-        <View>
-          <Text accessibilityRole="alert">{ptBR.catalogError}</Text>
-          <ActionButton
-            label={ptBR.retry}
-            onPress={() => setCategoryReload((value) => value + 1)}
-          />
-        </View>
-      )}
-      {!categories && !categoryError && <Text>{ptBR.filtersLoading}</Text>}
-      {categories && (
-        <View style={styles.filters}>
-          {dimensions.map((dimension) => (
-            <View key={dimension} style={styles.filterGroup}>
-              <Text style={styles.filterLabel}>
-                {ptBR.dimensions[dimension]}
-              </Text>
-              <View style={styles.choices}>
-                <FilterButton
-                  accessibilityLabel={`${ptBR.dimensions[dimension]}: ${ptBR.allCategories}`}
-                  label={ptBR.allCategories}
-                  selected={filters[dimension] === null}
-                  onPress={() => selectFilter(dimension, null)}
-                />
-                {categories[dimension].map((category) => (
-                  <FilterButton
-                    accessibilityLabel={`${ptBR.dimensions[dimension]}: ${ptBR.categoryLabel(dimension, category.slug, category.name)}`}
-                    key={category.id}
-                    label={ptBR.categoryLabel(
-                      dimension,
-                      category.slug,
-                      category.name,
-                    )}
-                    selected={filters[dimension] === category.slug}
-                    onPress={() => selectFilter(dimension, category.slug)}
-                  />
-                ))}
-              </View>
+    <ScrollView
+      style={[styles.page, { backgroundColor: tokens.background }]}
+      contentContainerStyle={styles.pageContent}
+    >
+      <View style={[styles.shell, wide && styles.wideShell]}>
+        <View
+          style={[styles.header, wide ? styles.wideHeader : styles.mobileHeader]}
+        >
+          <View style={styles.brand}>
+            <View
+              style={[styles.brandMark, { backgroundColor: tokens.surface }]}
+            >
+              <Text style={[styles.brandMarkText, { color: tokens.accent }]}>✦</Text>
             </View>
-          ))}
-          <ActionButton label={ptBR.clearFilters} onPress={clearFilters} />
-        </View>
-      )}
-      {status === 'loading' && <Text>{ptBR.catalogLoading}</Text>}
-      {status === 'error' && (
-        <View>
-          <Text accessibilityRole="alert">{ptBR.catalogError}</Text>
-          <ActionButton
-            label={ptBR.retry}
-            onPress={() => setStoryReload((value) => value + 1)}
-          />
-        </View>
-      )}
-      {status === 'ready' && result && result.items.length === 0 && (
-        <View style={styles.empty}>
-          <Text>{ptBR.catalogEmpty}</Text>
-          <ActionButton label={ptBR.clearFilters} onPress={clearFilters} />
-        </View>
-      )}
-      {status === 'ready' && result && result.items.length > 0 && (
-        <>
-          <View style={styles.cards}>
-            {result.items.map((story) => (
-              <StoryCard
-                key={story.id}
-                onPress={() => onOpenStory(story.id)}
-                story={story}
-                wide={width >= 720}
+            <Text
+              accessibilityRole="header"
+              style={[
+                styles.brandTitle,
+                { color: tokens.text, fontFamily: tokens.headingFont },
+              ]}
+            >
+              {ptBR.applicationTitle}
+            </Text>
+          </View>
+          <View style={styles.headerActions}>
+            <View
+              accessibilityLabel={ptBR.appearanceLabel}
+              accessibilityRole="radiogroup"
+              style={styles.themeOptions}
+            >
+              <ThemeOption
+                accessibilityLabel={ptBR.themeDay}
+                visibleLabel={wide ? ptBR.themeDay : ptBR.themeDayShort}
+                selected={appearance === 'day'}
+                tokens={tokens}
+                onPress={() => setAppearance('day')}
               />
+              <ThemeOption
+                accessibilityLabel={ptBR.themeNight}
+                visibleLabel={wide ? ptBR.themeNight : ptBR.themeNightShort}
+                selected={appearance === 'night'}
+                tokens={tokens}
+                onPress={() => setAppearance('night')}
+              />
+            </View>
+            <ActionButton
+              accessibilityLabel={ptBR.adultAccount}
+              compact={!wide}
+              label={wide ? ptBR.adultAccount : ptBR.adultAccountShort}
+              tokens={tokens}
+              onPress={onAdultAccount}
+            />
+          </View>
+        </View>
+
+        {signedIn && (
+          <Text style={[styles.signedIn, { color: tokens.textMuted }]}>
+            {ptBR.signedIn}
+          </Text>
+        )}
+
+        <View style={styles.welcome}>
+          <Text style={[styles.welcomeEyebrow, { color: tokens.accent }]}>
+            {ptBR.findStory}
+          </Text>
+          <Text
+            accessibilityRole="header"
+            style={[
+              styles.welcomeTitle,
+              wide && styles.wideWelcomeTitle,
+              { color: tokens.text, fontFamily: tokens.headingFont },
+            ]}
+          >
+            {welcomeParts[0]}
+            <Text style={{ color: tokens.accent }}>
+              {ptBR.welcomeHighlight}
+            </Text>
+            {welcomeParts[1]}
+          </Text>
+          <Text
+            style={[
+              styles.welcomeDescription,
+              { color: tokens.textMuted, fontFamily: tokens.bodyFont },
+            ]}
+          >
+            {appearance === 'night'
+              ? ptBR.nightDescription
+              : ptBR.dayDescription}
+          </Text>
+        </View>
+
+        {categoryError && (
+          <View style={styles.message}>
+            <Text accessibilityRole="alert" style={{ color: tokens.text }}>
+              {ptBR.catalogError}
+            </Text>
+            <ActionButton
+              label={ptBR.retry}
+              tokens={tokens}
+              onPress={() => setCategoryReload((value) => value + 1)}
+            />
+          </View>
+        )}
+        {!categories && !categoryError && (
+          <Text style={{ color: tokens.textMuted }}>{ptBR.filtersLoading}</Text>
+        )}
+        {categories && (
+          <View style={[styles.filters, wide && styles.wideFilters]}>
+            {dimensions.map((dimension) => (
+              <View key={dimension} style={styles.filterGroup}>
+                <Text
+                  style={[
+                    styles.filterLabel,
+                    { color: tokens.text, fontFamily: tokens.labelFont },
+                  ]}
+                >
+                  {ptBR.dimensions[dimension]}
+                </Text>
+                <ScrollView
+                  horizontal={!wide}
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={styles.choices}
+                >
+                  <FilterButton
+                    accessibilityLabel={`${ptBR.dimensions[dimension]}: ${ptBR.allCategories}`}
+                    label={ptBR.allCategories}
+                    selected={filters[dimension] === null}
+                    tokens={tokens}
+                    onPress={() => selectFilter(dimension, null)}
+                  />
+                  {categories[dimension].map((category) => (
+                    <FilterButton
+                      accessibilityLabel={`${ptBR.dimensions[dimension]}: ${ptBR.categoryLabel(dimension, category.slug, category.name)}`}
+                      key={category.id}
+                      label={ptBR.categoryLabel(
+                        dimension,
+                        category.slug,
+                        category.name,
+                      )}
+                      selected={filters[dimension] === category.slug}
+                      tokens={tokens}
+                      onPress={() => selectFilter(dimension, category.slug)}
+                    />
+                  ))}
+                </ScrollView>
+              </View>
             ))}
-          </View>
-          <View style={styles.pagination}>
             <ActionButton
-              disabled={page <= 1}
-              label={ptBR.previousPage}
-              onPress={() => setPage((value) => value - 1)}
-            />
-            <Text>{ptBR.pageLabel(page, pageCount)}</Text>
-            <ActionButton
-              disabled={page >= pageCount}
-              label={ptBR.nextPage}
-              onPress={() => setPage((value) => value + 1)}
+              label={ptBR.clearFilters}
+              tokens={tokens}
+              onPress={clearFilters}
             />
           </View>
-        </>
-      )}
+        )}
+
+        {status === 'loading' && (
+          <Text accessibilityLiveRegion="polite" style={{ color: tokens.textMuted }}>
+            {ptBR.catalogLoading}
+          </Text>
+        )}
+        {status === 'error' && (
+          <View style={styles.message}>
+            <Text accessibilityRole="alert" style={{ color: tokens.text }}>
+              {ptBR.catalogError}
+            </Text>
+            <ActionButton
+              label={ptBR.retry}
+              tokens={tokens}
+              onPress={() => setStoryReload((value) => value + 1)}
+            />
+          </View>
+        )}
+        {status === 'ready' && result && result.items.length === 0 && (
+          <View style={styles.empty}>
+            <Text style={[styles.emptyTitle, { color: tokens.text }]}>
+              {ptBR.catalogEmpty}
+            </Text>
+            <ActionButton
+              label={ptBR.clearFilters}
+              tokens={tokens}
+              onPress={clearFilters}
+            />
+          </View>
+        )}
+
+        {status === 'ready' && featuredStory && (
+          <>
+            <FeaturedStory
+              appearance={appearance}
+              story={featuredStory}
+              wide={wide}
+              tokens={tokens}
+              onPress={() => onOpenStory(featuredStory.id)}
+            />
+            {supportingStories.length > 0 && (
+              <View style={styles.supportingSection}>
+                <Text
+                  accessibilityRole="header"
+                  style={[
+                    styles.supportingTitle,
+                    { color: tokens.text, fontFamily: tokens.headingFont },
+                  ]}
+                >
+                  {ptBR.moreStories}
+                </Text>
+                <View style={[styles.cards, wide && styles.wideCards]}>
+                  {supportingStories.map((story) => (
+                    <StoryCard
+                      appearance={appearance}
+                      key={story.id}
+                      story={story}
+                      wide={wide}
+                      tokens={tokens}
+                      onPress={() => onOpenStory(story.id)}
+                    />
+                  ))}
+                </View>
+              </View>
+            )}
+            <View style={styles.pagination}>
+              <ActionButton
+                disabled={page <= 1}
+                label={ptBR.previousPage}
+                tokens={tokens}
+                onPress={() => setPage((value) => value - 1)}
+              />
+              <Text style={{ color: tokens.textMuted }}>
+                {ptBR.pageLabel(page, pageCount)}
+              </Text>
+              <ActionButton
+                disabled={page >= pageCount}
+                label={ptBR.nextPage}
+                tokens={tokens}
+                onPress={() => setPage((value) => value + 1)}
+              />
+            </View>
+          </>
+        )}
+      </View>
     </ScrollView>
   );
 }
 
-function StoryCard({
+function FeaturedStory({
+  appearance,
   story,
   wide,
+  tokens,
   onPress,
 }: {
+  appearance: 'day' | 'night';
   story: StorySummary;
   wide: boolean;
+  tokens: ReturnType<typeof useAppearance>['tokens'];
+  onPress: () => void;
+}) {
+  return (
+    <View
+      style={[
+        styles.featuredCard,
+        wide && styles.wideFeaturedCard,
+        {
+          backgroundColor: tokens.surface,
+          borderColor: tokens.border,
+        },
+      ]}
+    >
+      <StoryArtwork
+        appearance={appearance}
+        artworkUrl={story.artworkUrl}
+        label={ptBR.artworkFor(story.title)}
+        style={[styles.featuredArtwork, wide && styles.wideFeaturedArtwork]}
+      />
+      <View style={styles.featuredCopy}>
+        <Text style={[styles.eyebrow, { color: tokens.accent }]}>
+          {ptBR.featuredStory}
+        </Text>
+        <Text
+          accessibilityRole="header"
+          style={[
+            styles.featuredTitle,
+            { color: tokens.text, fontFamily: tokens.headingFont },
+          ]}
+        >
+          {story.title}
+        </Text>
+        <View style={styles.metadata}>
+          <Text style={[styles.duration, { color: tokens.text }]}>
+            {ptBR.durationMinutes(Math.ceil(story.durationMs / 60_000))}
+          </Text>
+          <Text style={{ color: tokens.textMuted }}>·</Text>
+          <Text
+            numberOfLines={1}
+            style={[
+              styles.author,
+              { color: tokens.textMuted, fontFamily: tokens.bodyFont },
+            ]}
+          >
+            {story.author}
+          </Text>
+        </View>
+        <Text
+          style={[
+            styles.featuredDescription,
+            { color: tokens.textMuted, fontFamily: tokens.bodyFont },
+          ]}
+        >
+          {ptBR.featuredDescription}
+        </Text>
+        <ActionButton
+          label={ptBR.storyDetails}
+          tokens={tokens}
+          onPress={onPress}
+        />
+      </View>
+    </View>
+  );
+}
+
+function StoryCard({
+  appearance,
+  story,
+  wide,
+  tokens,
+  onPress,
+}: {
+  appearance: 'day' | 'night';
+  story: StorySummary;
+  wide: boolean;
+  tokens: ReturnType<typeof useAppearance>['tokens'];
   onPress: () => void;
 }) {
   return (
@@ -228,47 +458,114 @@ function StoryCard({
       accessibilityLabel={ptBR.openStory(story.title)}
       accessibilityRole="button"
       onPress={onPress}
-      style={[styles.card, wide && styles.wideCard]}
+      style={[
+        styles.card,
+        wide && styles.wideCard,
+        { backgroundColor: tokens.surface, borderColor: tokens.border },
+      ]}
     >
-      {story.artworkUrl ? (
-        <Image
-          accessibilityLabel={ptBR.artworkFor(story.title)}
-          source={{ uri: story.artworkUrl }}
-          style={styles.artwork}
-        />
-      ) : (
-        <View
-          accessibilityLabel={ptBR.artworkFor(story.title)}
-          style={styles.artworkPlaceholder}
-        >
-          <Text style={styles.moon}>☾</Text>
-        </View>
-      )}
-      <Text style={styles.cardTitle}>{story.title}</Text>
-      <Text>{story.author}</Text>
-      <Text>{ptBR.durationMinutes(Math.ceil(story.durationMs / 60_000))}</Text>
+      <StoryArtwork
+        appearance={appearance}
+        artworkUrl={story.artworkUrl}
+        label={ptBR.artworkFor(story.title)}
+        style={styles.cardArtwork}
+      />
+      <Text
+        accessibilityRole="header"
+        style={[styles.cardTitle, { color: tokens.text, fontFamily: tokens.headingFont }]}
+      >
+        {story.title}
+      </Text>
+      <View style={styles.metadata}>
+        <Text style={[styles.cardMeta, { color: tokens.textMuted }]}>
+          {story.author}
+        </Text>
+        <Text style={{ color: tokens.textMuted }}>·</Text>
+        <Text style={[styles.cardMeta, { color: tokens.textMuted }]}>
+          {ptBR.durationMinutes(Math.ceil(story.durationMs / 60_000))}
+        </Text>
+      </View>
+    </Pressable>
+  );
+}
+
+function ThemeOption({
+  accessibilityLabel,
+  visibleLabel,
+  selected,
+  tokens,
+  onPress,
+}: {
+  accessibilityLabel: string;
+  visibleLabel: string;
+  selected: boolean;
+  tokens: ReturnType<typeof useAppearance>['tokens'];
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityLabel={accessibilityLabel}
+      accessibilityRole="radio"
+      accessibilityState={{ checked: selected }}
+      aria-checked={selected}
+      onPress={onPress}
+      style={[
+        styles.themeOption,
+        selected && { backgroundColor: tokens.accent },
+      ]}
+    >
+      <Text
+        style={[
+          styles.themeOptionText,
+          {
+            color: selected ? tokens.accentText : tokens.textMuted,
+            fontFamily: tokens.labelFont,
+          },
+        ]}
+      >
+        {visibleLabel}
+      </Text>
     </Pressable>
   );
 }
 
 function ActionButton({
+  accessibilityLabel,
+  compact = false,
   disabled = false,
   label,
+  tokens,
   onPress,
 }: {
+  accessibilityLabel?: string;
+  compact?: boolean;
   disabled?: boolean;
   label: string;
+  tokens: ReturnType<typeof useAppearance>['tokens'];
   onPress: () => void;
 }) {
   return (
     <Pressable
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityRole="button"
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={[styles.actionButton, disabled && styles.disabled]}
+      style={[
+        styles.actionButton,
+        compact && styles.compactActionButton,
+        { backgroundColor: tokens.accent, borderColor: tokens.accent },
+        disabled && styles.disabled,
+      ]}
     >
-      <Text style={styles.actionText}>{label}</Text>
+      <Text
+        style={[
+          styles.actionText,
+          { color: tokens.accentText, fontFamily: tokens.labelFont },
+        ]}
+      >
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -278,82 +575,130 @@ function FilterButton({
   label,
   onPress,
   selected,
+  tokens,
 }: {
   accessibilityLabel: string;
   label: string;
   onPress: () => void;
   selected: boolean;
+  tokens: ReturnType<typeof useAppearance>['tokens'];
 }) {
   return (
     <Pressable
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="button"
       accessibilityState={{ selected }}
+      aria-pressed={selected}
       onPress={onPress}
-      style={[styles.filterButton, selected && styles.filterSelected]}
+      style={[
+        styles.filterButton,
+        {
+          backgroundColor: selected ? tokens.accent : tokens.surface,
+          borderColor: selected ? tokens.accent : tokens.border,
+        },
+      ]}
     >
-      <Text style={styles.filterText}>{label}</Text>
+      <Text
+        style={[
+          styles.filterText,
+          {
+            color: selected ? tokens.accentText : tokens.text,
+            fontFamily: tokens.labelFont,
+          },
+        ]}
+      >
+        {label}
+      </Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   actionButton: {
-    borderColor: '#243E63',
-    borderRadius: 12,
+    alignItems: 'center',
+    borderRadius: 999,
     borderWidth: 1,
     justifyContent: 'center',
-    minHeight: 44,
-    paddingHorizontal: 14,
+    minHeight: 48,
+    paddingHorizontal: 22,
   },
-  actionText: { color: '#243E63', fontWeight: '600' },
-  artwork: { borderRadius: 12, height: 130, width: '100%' },
-  artworkPlaceholder: {
+  actionText: { fontSize: 14, fontWeight: '600' },
+  author: { flexShrink: 1, fontSize: 15 },
+  brand: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  brandMark: {
     alignItems: 'center',
-    backgroundColor: '#DCE6EE',
-    borderRadius: 12,
-    height: 130,
-    justifyContent: 'center',
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
     borderRadius: 18,
-    gap: 8,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
+  },
+  brandMarkText: { fontSize: 23 },
+  brandTitle: { fontSize: 18, fontWeight: '700' },
+  card: {
+    borderRadius: 28,
+    borderWidth: 1,
+    gap: 12,
     padding: 14,
     width: '100%',
   },
-  cardTitle: { color: '#243E63', fontSize: 20, fontWeight: '700' },
-  cards: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
-  choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  cardArtwork: { height: 172 },
+  cardMeta: { fontSize: 14 },
+  cardTitle: { fontSize: 19, fontWeight: '700' },
+  cards: { gap: 16 },
+  choices: { alignItems: 'center', flexDirection: 'row', gap: 8, paddingRight: 16 },
   disabled: { opacity: 0.45 },
-  empty: { gap: 12 },
+  duration: { fontSize: 14, fontWeight: '700' },
+  empty: { alignItems: 'center', gap: 16, paddingVertical: 32 },
+  emptyTitle: { fontSize: 18, textAlign: 'center' },
+  eyebrow: { fontSize: 12, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' },
+  featuredCard: { borderRadius: 32, borderWidth: 1, overflow: 'hidden' },
+  featuredCopy: { gap: 14, padding: 24 },
+  featuredDescription: { fontSize: 16, lineHeight: 24 },
+  featuredTitle: { fontSize: 28, fontWeight: '700', lineHeight: 36 },
+  featuredArtwork: { height: 232 },
   filterButton: {
-    borderColor: '#A2ADB7',
-    borderRadius: 18,
+    alignItems: 'center',
+    borderRadius: 999,
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: 44,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
   },
   filterGroup: { gap: 8 },
-  filterLabel: { color: '#243E63', fontSize: 16, fontWeight: '700' },
-  filterSelected: { backgroundColor: '#F3C969', borderColor: '#243E63' },
-  filterText: { color: '#243E63' },
-  filters: { gap: 16 },
-  header: {
+  filterLabel: { fontSize: 13, fontWeight: '600' },
+  filterText: { fontSize: 13, fontWeight: '600' },
+  filters: { gap: 14 },
+  header: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  headerActions: { alignItems: 'center', flexDirection: 'row', gap: 10 },
+  metadata: { alignItems: 'center', flexDirection: 'row', gap: 9 },
+  message: { alignItems: 'center', gap: 12, paddingVertical: 12 },
+  page: { flex: 1 },
+  pageContent: {
     alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexGrow: 1,
+    paddingBottom: 120,
+    paddingHorizontal: 16,
   },
-  heading: { color: '#243E63', fontSize: 28, fontWeight: '700' },
-  moon: { color: '#243E63', fontSize: 64 },
-  pagination: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 12,
-    justifyContent: 'center',
-  },
-  screen: { backgroundColor: '#FAF7F2', gap: 24, padding: 24 },
-  title: { color: '#243E63', fontSize: 24, fontWeight: '700' },
-  wideCard: { width: '48%' },
+  pagination: { alignItems: 'center', flexDirection: 'row', gap: 16, justifyContent: 'center', paddingVertical: 20 },
+  signedIn: { fontSize: 13, textAlign: 'right' },
+  shell: { alignSelf: 'center', gap: 24, maxWidth: 1200, paddingTop: 16, width: '100%' },
+  supportingSection: { gap: 18 },
+  supportingTitle: { fontSize: 23, fontWeight: '700' },
+  themeOption: { alignItems: 'center', borderRadius: 999, justifyContent: 'center', minHeight: 44, paddingHorizontal: 12 },
+  themeOptionText: { fontSize: 12, fontWeight: '600' },
+  themeOptions: { alignItems: 'center', backgroundColor: 'rgba(128,128,128,0.08)', borderRadius: 999, flexDirection: 'row', padding: 3 },
+  welcome: { alignItems: 'center', gap: 12, paddingHorizontal: 8, paddingVertical: 10 },
+  welcomeDescription: { fontSize: 16, lineHeight: 24, maxWidth: 660, textAlign: 'center' },
+  welcomeEyebrow: { fontSize: 13, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase' },
+  welcomeTitle: { fontSize: 32, fontWeight: '700', lineHeight: 40, maxWidth: 740, textAlign: 'center' },
+  wideCards: { flexDirection: 'row', flexWrap: 'wrap' },
+  wideCard: { width: '32%' },
+  wideFeaturedArtwork: { height: 360, width: '47%' },
+  wideFeaturedCard: { alignItems: 'center', flexDirection: 'row' },
+  wideFilters: { alignItems: 'flex-end', flexDirection: 'row', flexWrap: 'wrap', gap: 18 },
+  wideHeader: { paddingHorizontal: 12 },
+  wideShell: { gap: 30, paddingTop: 24 },
+  wideWelcomeTitle: { fontSize: 44, lineHeight: 54 },
+  mobileHeader: { alignItems: 'stretch', flexDirection: 'column', gap: 12 },
+  compactActionButton: { paddingHorizontal: 12 },
 });

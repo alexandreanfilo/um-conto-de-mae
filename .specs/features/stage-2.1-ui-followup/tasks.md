@@ -137,8 +137,8 @@ T7
 
 #### T4: Rebuild the themed catalog composition
 
-**What**: Render the Stitch brand header, day/night selector, welcome hero, quick category chips, featured story, responsive supporting results, and original missing-art fallback.
-**Where**: `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`
+**What**: Render the Stitch brand header, day/night selector, welcome hero, quick category chips, featured story, responsive supporting results, and an original reusable missing-art illustration with localized copy.
+**Where**: `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`, `apps/mobile/src/features/catalog/list/StoryArtwork.tsx`, `apps/mobile/src/locales/pt-BR.ts`
 **Depends on**: T3
 **Reuses**: Existing filters, pagination, catalog API, localized state messages, and `StorySummary` data.
 **Requirement**: UI21-01, UI21-02, UI21-03, UI21-07
@@ -150,11 +150,13 @@ T7
 
 **Done when**:
 
-- [ ] Desktop and mobile catalog follow the supplied day/night hierarchy.
-- [ ] Theme control has an accessible name and selected state and changes the visible theme.
-- [ ] Category controls still issue the existing API query and empty/error/retry states remain usable.
-- [ ] The app has no horizontal page overflow at 390 CSS pixels.
-- [ ] Playwright MCP checks day/night at 390×844 and 1280×800 against the local captures.
+- [x] Desktop and mobile catalog follow the supplied day/night hierarchy.
+- [x] Theme control has an accessible name and selected state and changes the visible theme.
+- [x] Category controls still issue the existing API query and empty/error/retry states remain usable.
+- [x] The app has no horizontal page overflow at 390 CSS pixels.
+- [x] Playwright MCP checks day/night at 390×844 and 1280×800 against the local captures.
+
+**Verification**: Containerized Playwright MCP covered the live catalog at 390×844 and 1280×800, captured day/night reference screenshots, toggled accessible radio controls and checked the selected state is exposed through `aria-checked`, selected `playful`, `calm`, and `night` filters and observed their real API query strings, confirmed an empty result, mocked one failed stories request and retried successfully, entered a real story detail, and checked no horizontal overflow at 390 CSS pixels. Outcomes and screenshots: `docs/validation/stage-2.1-ui-followup.md`.
 
 **Tests**: Playwright MCP real catalog/API, filter, empty/error, theme, responsive, and accessibility interactions.
 **Gate**: quick
@@ -247,7 +249,7 @@ Phase 3: T7
 | T1: Add bundled Stitch typefaces | Mobile dependency | ✅ Atomic |
 | T2: Define shared day/night palettes | One context module | ✅ Atomic |
 | T3: Load bundled typefaces and mount appearance state | App root | ✅ Atomic |
-| T4: Rebuild catalog composition | One screen | ✅ Atomic |
+| T4: Rebuild catalog composition | One screen with its reusable illustration and localized copy | ✅ Complete |
 | T5: Restyle story detail | One screen | ✅ Atomic |
 | T6: Restyle full player | One screen | ✅ Atomic |
 | T7: Add persistent dock | One app-shell component/integration | ✅ Atomic |

@@ -152,20 +152,20 @@ The Stage 2 listening flows work. The first Stage 2.1 delivery passed its then-c
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| UI21-01 | P1: Browse stories in Stitch visual system | T4, T11 | Previously verified; fidelity recheck pending |
-| UI21-02 | P1: Browse stories in Stitch visual system | T4, T11 | Previously verified; fidelity recheck pending |
+| UI21-01 | P1: Browse stories in Stitch visual system | T4, T11 | Reverified in T11 with live catalog and filter navigation |
+| UI21-02 | P1: Browse stories in Stitch visual system | T4, T11 | Reverified in T11 at 390px without horizontal overflow |
 | UI21-03 | P1: Switch between day/night appearances | T2–T7 | Verified |
 | UI21-04 | P1: Switch between day/night appearances | T1, T3 | Verified |
 | UI21-05 | P1: Keep playback available while browsing | T6–T7, T16 | Previously verified; dock recheck pending |
 | UI21-06 | P1: Keep playback available while browsing | T7, T16 | Previously verified; dock recheck pending |
 | UI21-07 | P2: Preserve adult and accessibility flows | T4–T10, T17 | Previously verified; regression recheck pending |
-| UI21-08 | P1: Match four compositions | T11, T17 | Planned |
+| UI21-08 | P1: Match four compositions | T11, T17 | T11 responsive proportions verified; final fidelity pending T17 |
 | UI21-09 | P1: Match four compositions | T12, T15 | Planned |
 | UI21-10 | P1: Match four compositions | T15 | Planned |
 | UI21-11 | P1: Search existing catalog | T13, T14 | Planned |
 | UI21-12 | P1: Playback and navigation | T16 | Planned |
 | UI21-13 | P1: Playback and navigation | T17 | Planned |
-| UI21-14 | P1: Playback and navigation | T11–T17 | Planned |
+| UI21-14 | P1: Playback and navigation | T11–T17 | T11 layout, live API and browser checks verified; full matrix pending |
 
 **Coverage:** 14 total, 14 mapped to execution tasks, 0 unmapped. Seven original requirements have historical evidence; the seven revised requirements have no implementation verdict yet.
 

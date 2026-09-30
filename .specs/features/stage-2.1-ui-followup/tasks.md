@@ -395,13 +395,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → independent veri
 **Depends on**: T10
 **Reuses**: Current catalog state, appearance context, local reference HTML/JPEG.
 **Requirement**: UI21-01, UI21-02, UI21-08, UI21-14
-**Status**: Planned
+**Status**: ✅ Complete
 
 **Done when**:
 
-- [ ] Desktop editorial content measures approximately 672px at 1280px and mobile fits 390px with the prompt/card visible in the reference order.
-- [ ] Both appearances have legible type, glass/glow hierarchy and no horizontal overflow or obscured controls.
-- [ ] Playwright MCP records full-page and viewport comparisons for all four variants and real catalog/filter navigation.
+- [x] Desktop editorial content measures approximately 672px at 1280px and mobile fits 390px with the prompt/card visible in the reference order.
+- [x] Both appearances have legible type, glass/glow hierarchy and no horizontal overflow or obscured controls.
+- [x] Playwright MCP records full-page and viewport comparisons for all four variants and real catalog/filter navigation.
+
+**Verification**: Containerized Playwright MCP measured a 672px centered desktop editorial column, 390px mobile width without document overflow, a 64px mobile header, and 44px minimum visible actions. Four day/night full-content and viewport comparisons were captured under `docs/validation/stage-2.1-ui-followup-revision/`. The real categories, stories, filtered stories and detail API calls returned HTTP 200; returning from detail retained the night theme and `playful` filter. Final mobile typecheck, lint and Expo web export passed. See `docs/validation/stage-2.1-ui-followup.md` for measured evidence and remaining T12–T17 differences.
 
 **Tests**: Playwright MCP live catalog interactions and visual bounds; mobile typecheck, lint and web build.
 **Gate**: full

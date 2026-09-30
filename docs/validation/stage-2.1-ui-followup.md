@@ -112,6 +112,22 @@ Playwright MCP focused both dock actions after selecting a real story and return
 
 The standalone static export requests `/favicon.ico`, which is absent from the export and yields a 404 console entry. The server log identified this exact URL. A media range request may also be canceled during route navigation; live playback and the player action remained functional.
 
+## T11: Responsive Stitch composition
+
+**Environment:** Fresh Expo web export at `http://localhost:8081`, live Catalog API at `http://localhost:3000/api/v1`, Chromium through the existing containerized Playwright MCP server. Tested at 1280×800 and 390×844 CSS pixels. The app uses an internal scroll view, so full-content captures temporarily expanded the viewport height to 2200px on desktop and 3100px on mobile; the companion viewport captures show the actual target heights.
+
+| Spec outcome | Playwright MCP observation |
+| --- | --- |
+| UI21-08: centered 672px desktop editorial column | At 1280px, the heading's editorial parent measured `x=304, width=672`. `document.documentElement.scrollWidth === innerWidth === 1280`. |
+| UI21-02/UI21-08: compact mobile order and no horizontal overflow | At 390px, the header measured 64px high; hero, prompt, one scrollable chip row, then featured art appeared in that order. Featured art began at y=386 in day and y=418 in night. `document.documentElement.scrollWidth === innerWidth === 390`. |
+| UI21-14: reachable controls | Visible catalog action buttons measured 44px or 48px high. The theme radios retained accessible names and `aria-checked`; the night radio returned `true` after selection. |
+| UI21-01: live catalog/filter navigation | Categories and unfiltered stories returned HTTP 200. Selecting `Emoção: Brincalhona` sent `GET /api/v1/stories?page=1&emotion=playful` and returned HTTP 200. The filtered story opened its real detail response (HTTP 200). Back navigation retained `aria-pressed="true"` on the filter and `aria-checked="true"` on night. Toggling the chip cleared the filter. |
+| UI21-14: browser health | The final export reported zero browser console errors or warnings during normal app interaction. |
+
+The eight [T11 captures](stage-2.1-ui-followup-revision/) cover day and night at both widths, as full content and target viewport images. Against the four archived Stitch exports, the centered editorial width, compact header, hero, prompt, chips, and featured card order are aligned. Ambient stars and glows, functional search, illustrated story art, the floating dock, and mobile navigation remain assigned to T12–T17; these captures document the T11 baseline rather than claiming final visual fidelity.
+
+**Gate:** `pnpm --filter @story/mobile typecheck`, `pnpm --filter @story/mobile lint`, and `EXPO_NO_TELEMETRY=1 pnpm --filter @story/mobile build:web` passed on the final T11 code.
+
 ## Full repository gates
 
 | Command                                                                                                                                        | Outcome                                                           |

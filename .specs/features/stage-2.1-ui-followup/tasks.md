@@ -415,13 +415,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → independent veri
 **Depends on**: T11
 **Reuses**: Appearance tokens and archived animation source as reference.
 **Requirement**: UI21-09, UI21-14
-**Status**: Planned
+**Status**: ✅ Complete
 
 **Done when**:
 
-- [ ] Night/day web stars and glows are visible and animate without unbounded frames, listeners or particles.
-- [ ] Reduced motion and hidden page stop continuous effects; touch/native has no custom cursor.
-- [ ] Playwright MCP inspects two motion frames, reduced-motion state, mobile fallback and console output.
+- [x] Night/day web stars and glows are visible and animate without unbounded frames, listeners or particles.
+- [x] Reduced motion and hidden page stop continuous effects; touch/native has no custom cursor.
+- [x] Playwright MCP inspects two motion frames, reduced-motion state, mobile fallback and console output.
+
+**Verification**: Containerized Playwright MCP ran `docs/validation/stage-2.1-ui-followup-revision/t12-ambient-check.js` against the live Expo web app. Star images and glow transforms changed between visible frames; the fine-pointer trail rose from 0 to 310 alpha and faded to 16 in the final run; reduced motion, controlled hidden-page state and hidden catalog surface stayed stable. A 390px touch context had coarse pointer, no cursor alpha and no page overflow. Four day/night viewport captures were saved. The real `playful` filter still returned HTTP 200, and mobile typecheck, lint and Expo web export passed. Native fallback is static by implementation and typechecked; a native development build was not available for runtime inspection. Detailed evidence is in `docs/validation/stage-2.1-ui-followup.md`.
 
 **Tests**: Playwright MCP live motion/fallback inspection; mobile typecheck, lint and web build.
 **Gate**: full

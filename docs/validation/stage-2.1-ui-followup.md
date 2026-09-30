@@ -128,6 +128,23 @@ The eight [T11 captures](stage-2.1-ui-followup-revision/) cover day and night at
 
 **Gate:** `pnpm --filter @story/mobile typecheck`, `pnpm --filter @story/mobile lint`, and `EXPO_NO_TELEMETRY=1 pnpm --filter @story/mobile build:web` passed on the final T11 code.
 
+## T12: Ambient scene and accessible motion
+
+**Environment:** Fresh Expo web export and live backend at the T11 URLs. The [Playwright MCP check](stage-2.1-ui-followup-revision/t12-ambient-check.js) ran inside Chromium against the served app; a separate touch context used `hasTouch: true` and `isMobile: true`. Four [viewport captures](stage-2.1-ui-followup-revision/) show the day/night background at 1280×800 and 390×844.
+
+| UI21-09/UI21-14 outcome | Spec-derived assertion and result |
+| --- | --- |
+| Visible, bounded desktop animation | `t12-ambient-check.js:21` requires different star image and glow transforms across 500ms; both changed. Line 24 requires canvas width and document width of 1280; both were 1280. The web adapter caps stars at 95 night and 65 day, with one scheduled animation frame. |
+| Fine-pointer trail | `t12-ambient-check.js:47` requires a local alpha increase and later fade. The final run measured `0 → 310 → 16` near the pointer; a previous run returned to 0 after the underlying stars moved. |
+| Reduced motion | `t12-ambient-check.js:56` requires identical star image and glow transform across 300ms after emulating reduced motion; both stayed stable. |
+| Hidden page and route | `t12-ambient-check.js:71` requires stable image/glow after a controlled `visibilitychange`; line 87 requires a stable image after hiding the catalog surface. Both passed. The visibility override is a controlled fixture, not an actual tab switch. |
+| Touch fallback | `t12-ambient-check.js:128` requires a coarse pointer, 390px page width, no overflow, and no cursor alpha after pointer movement. The touch context returned `fine=false`, `coarse=true`, `width=390`, `overflow=390`, `cursorAlphaBefore=0`, `cursorAlphaAfter=0`. Native renders a static `View` fallback, but no native development build was run for this visual treatment. |
+| Existing catalog behavior | Selecting the real `playful` category after ambient mounting returned HTTP 200 from `GET /api/v1/stories?page=1&emotion=playful`. The normal session reported zero browser console errors. Canvas readback during the test caused one Chromium performance warning; the app itself does not read canvas pixels. |
+
+The assertion blocks above map only to UI21-09 and UI21-14. None tests unrelated browser or library behavior. The Playwright MCP session also inspected the rendered captures and verified that the ambient layer stays behind named controls and the existing story card.
+
+**Gate:** `pnpm --filter @story/mobile typecheck`, `pnpm --filter @story/mobile lint`, and `EXPO_NO_TELEMETRY=1 pnpm --filter @story/mobile build:web` passed on the final T12 code.
+
 ## Full repository gates
 
 | Command                                                                                                                                        | Outcome                                                           |

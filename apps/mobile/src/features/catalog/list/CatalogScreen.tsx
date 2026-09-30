@@ -18,6 +18,7 @@ import type {
 import { ptBR } from '../../../locales/pt-BR';
 import { useAppearance } from '../../../theme/AppearanceContext';
 import { catalogApi } from '../../../services/api/client';
+import { AmbientScene } from '../ambient/AmbientScene';
 import { StoryArtwork } from './StoryArtwork';
 
 type Filters = Record<CategoryDimension, string | null>;
@@ -120,274 +121,282 @@ export function CatalogScreen({
   const welcomeParts = welcome.split(ptBR.welcomeHighlight);
 
   return (
-    <ScrollView
-      style={[styles.page, { backgroundColor: tokens.background }]}
-      contentContainerStyle={styles.pageContent}
-    >
-      <View style={[styles.shell, wide && styles.wideShell]}>
-        <View
-          style={[
-            styles.header,
-            wide ? styles.wideHeader : styles.mobileHeader,
-          ]}
-        >
-          <View style={[styles.brand, !wide && styles.mobileBrand]}>
+    <View style={[styles.sceneRoot, { backgroundColor: tokens.background }]}>
+      <AmbientScene appearance={appearance} />
+      <ScrollView
+        style={styles.page}
+        contentContainerStyle={styles.pageContent}
+      >
+        <View style={[styles.shell, wide && styles.wideShell]}>
+          <View
+            style={[
+              styles.header,
+              wide ? styles.wideHeader : styles.mobileHeader,
+            ]}
+          >
+            <View style={[styles.brand, !wide && styles.mobileBrand]}>
+              <View
+                style={[
+                  styles.brandMark,
+                  !wide && styles.mobileBrandMark,
+                  {
+                    backgroundColor: tokens.surfaceRaised,
+                    borderColor: tokens.border,
+                  },
+                ]}
+              >
+                <Text style={[styles.brandMarkText, { color: tokens.accent }]}>
+                  ✦
+                </Text>
+              </View>
+              <Text
+                accessibilityRole="header"
+                style={[
+                  styles.brandTitle,
+                  !wide && styles.mobileBrandTitle,
+                  { color: tokens.text, fontFamily: tokens.headingFont },
+                ]}
+              >
+                {ptBR.applicationTitle}
+              </Text>
+            </View>
             <View
               style={[
-                styles.brandMark,
-                !wide && styles.mobileBrandMark,
+                styles.headerActions,
+                !wide && styles.mobileHeaderActions,
+              ]}
+            >
+              <View
+                accessibilityLabel={ptBR.appearanceLabel}
+                accessibilityRole="radiogroup"
+                style={styles.themeOptions}
+              >
+                <ThemeOption
+                  accessibilityLabel={ptBR.themeDay}
+                  visibleLabel={wide ? ptBR.themeDay : ptBR.themeDayShort}
+                  selected={appearance === 'day'}
+                  tokens={tokens}
+                  onPress={() => setAppearance('day')}
+                />
+                <ThemeOption
+                  accessibilityLabel={ptBR.themeNight}
+                  visibleLabel={wide ? ptBR.themeNight : ptBR.themeNightShort}
+                  selected={appearance === 'night'}
+                  tokens={tokens}
+                  onPress={() => setAppearance('night')}
+                />
+              </View>
+              <ActionButton
+                accessibilityLabel={ptBR.adultAccount}
+                compact={!wide}
+                label={wide ? ptBR.adultAccount : '◯'}
+                tokens={tokens}
+                onPress={onAdultAccount}
+              />
+            </View>
+          </View>
+
+          <View style={[styles.editorial, wide && styles.wideEditorial]}>
+            {signedIn && (
+              <Text style={[styles.signedIn, { color: tokens.textMuted }]}>
+                {ptBR.signedIn}
+              </Text>
+            )}
+
+            <View style={[styles.welcome, wide && styles.wideWelcome]}>
+              <Text style={[styles.welcomeEyebrow, { color: tokens.accent }]}>
+                {ptBR.findStory}
+              </Text>
+              <Text
+                accessibilityRole="header"
+                style={[
+                  styles.welcomeTitle,
+                  wide && styles.wideWelcomeTitle,
+                  { color: tokens.text, fontFamily: tokens.headingFont },
+                ]}
+              >
+                {welcomeParts[0]}
+                <Text style={{ color: tokens.accent }}>
+                  {ptBR.welcomeHighlight}
+                </Text>
+                {welcomeParts[1]}
+              </Text>
+              <Text
+                style={[
+                  styles.welcomeDescription,
+                  !wide && styles.mobileWelcomeDescription,
+                  { color: tokens.textMuted, fontFamily: tokens.bodyFont },
+                ]}
+              >
+                {appearance === 'night'
+                  ? ptBR.nightDescription
+                  : ptBR.dayDescription}
+              </Text>
+            </View>
+
+            <View
+              accessibilityLabel={ptBR.findStory}
+              style={[
+                styles.prompt,
                 {
                   backgroundColor: tokens.surfaceRaised,
                   borderColor: tokens.border,
                 },
               ]}
             >
-              <Text style={[styles.brandMarkText, { color: tokens.accent }]}>
+              <Text style={[styles.promptIcon, { color: tokens.accent }]}>
                 ✦
               </Text>
-            </View>
-            <Text
-              accessibilityRole="header"
-              style={[
-                styles.brandTitle,
-                !wide && styles.mobileBrandTitle,
-                { color: tokens.text, fontFamily: tokens.headingFont },
-              ]}
-            >
-              {ptBR.applicationTitle}
-            </Text>
-          </View>
-          <View
-            style={[styles.headerActions, !wide && styles.mobileHeaderActions]}
-          >
-            <View
-              accessibilityLabel={ptBR.appearanceLabel}
-              accessibilityRole="radiogroup"
-              style={styles.themeOptions}
-            >
-              <ThemeOption
-                accessibilityLabel={ptBR.themeDay}
-                visibleLabel={wide ? ptBR.themeDay : ptBR.themeDayShort}
-                selected={appearance === 'day'}
-                tokens={tokens}
-                onPress={() => setAppearance('day')}
-              />
-              <ThemeOption
-                accessibilityLabel={ptBR.themeNight}
-                visibleLabel={wide ? ptBR.themeNight : ptBR.themeNightShort}
-                selected={appearance === 'night'}
-                tokens={tokens}
-                onPress={() => setAppearance('night')}
-              />
-            </View>
-            <ActionButton
-              accessibilityLabel={ptBR.adultAccount}
-              compact={!wide}
-              label={wide ? ptBR.adultAccount : '◯'}
-              tokens={tokens}
-              onPress={onAdultAccount}
-            />
-          </View>
-        </View>
-
-        <View style={[styles.editorial, wide && styles.wideEditorial]}>
-          {signedIn && (
-            <Text style={[styles.signedIn, { color: tokens.textMuted }]}>
-              {ptBR.signedIn}
-            </Text>
-          )}
-
-          <View style={[styles.welcome, wide && styles.wideWelcome]}>
-            <Text style={[styles.welcomeEyebrow, { color: tokens.accent }]}>
-              {ptBR.findStory}
-            </Text>
-            <Text
-              accessibilityRole="header"
-              style={[
-                styles.welcomeTitle,
-                wide && styles.wideWelcomeTitle,
-                { color: tokens.text, fontFamily: tokens.headingFont },
-              ]}
-            >
-              {welcomeParts[0]}
-              <Text style={{ color: tokens.accent }}>
-                {ptBR.welcomeHighlight}
+              <Text
+                style={[
+                  styles.promptText,
+                  { color: tokens.textMuted, fontFamily: tokens.bodyFont },
+                ]}
+              >
+                {ptBR.findStory}
               </Text>
-              {welcomeParts[1]}
-            </Text>
-            <Text
-              style={[
-                styles.welcomeDescription,
-                !wide && styles.mobileWelcomeDescription,
-                { color: tokens.textMuted, fontFamily: tokens.bodyFont },
-              ]}
-            >
-              {appearance === 'night'
-                ? ptBR.nightDescription
-                : ptBR.dayDescription}
-            </Text>
-          </View>
-
-          <View
-            accessibilityLabel={ptBR.findStory}
-            style={[
-              styles.prompt,
-              {
-                backgroundColor: tokens.surfaceRaised,
-                borderColor: tokens.border,
-              },
-            ]}
-          >
-            <Text style={[styles.promptIcon, { color: tokens.accent }]}>✦</Text>
-            <Text
-              style={[
-                styles.promptText,
-                { color: tokens.textMuted, fontFamily: tokens.bodyFont },
-              ]}
-            >
-              {ptBR.findStory}
-            </Text>
-          </View>
-
-          {categoryError && (
-            <View style={styles.message}>
-              <Text accessibilityRole="alert" style={{ color: tokens.text }}>
-                {ptBR.catalogError}
-              </Text>
-              <ActionButton
-                label={ptBR.retry}
-                tokens={tokens}
-                onPress={() => setCategoryReload((value) => value + 1)}
-              />
             </View>
-          )}
-          {!categories && !categoryError && (
-            <Text style={{ color: tokens.textMuted }}>
-              {ptBR.filtersLoading}
-            </Text>
-          )}
-          {categories && (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              style={styles.quickFilters}
-              contentContainerStyle={styles.choices}
-            >
-              {dimensions.flatMap((dimension) =>
-                categories[dimension].map((category) => (
-                  <FilterButton
-                    key={`${dimension}:${category.slug}`}
-                    accessibilityLabel={`${ptBR.dimensions[dimension]}: ${ptBR.categoryLabel(dimension, category.slug, category.name)}`}
-                    label={ptBR.categoryLabel(
-                      dimension,
-                      category.slug,
-                      category.name,
-                    )}
-                    selected={filters[dimension] === category.slug}
-                    tokens={tokens}
-                    onPress={() =>
-                      selectFilter(
-                        dimension,
-                        filters[dimension] === category.slug
-                          ? null
-                          : category.slug,
-                      )
-                    }
-                  />
-                )),
-              )}
-            </ScrollView>
-          )}
 
-          {status === 'loading' && (
-            <Text
-              accessibilityLiveRegion="polite"
-              style={{ color: tokens.textMuted }}
-            >
-              {ptBR.catalogLoading}
-            </Text>
-          )}
-          {status === 'error' && (
-            <View style={styles.message}>
-              <Text accessibilityRole="alert" style={{ color: tokens.text }}>
-                {ptBR.catalogError}
-              </Text>
-              <ActionButton
-                label={ptBR.retry}
-                tokens={tokens}
-                onPress={() => setStoryReload((value) => value + 1)}
-              />
-            </View>
-          )}
-          {status === 'ready' && result && result.items.length === 0 && (
-            <View style={styles.empty}>
-              <Text style={[styles.emptyTitle, { color: tokens.text }]}>
-                {ptBR.catalogEmpty}
-              </Text>
-              <ActionButton
-                label={ptBR.clearFilters}
-                tokens={tokens}
-                onPress={clearFilters}
-              />
-            </View>
-          )}
-
-          {status === 'ready' && featuredStory && (
-            <>
-              <FeaturedStory
-                appearance={appearance}
-                story={featuredStory}
-                wide={wide}
-                tokens={tokens}
-                onPress={() => onOpenStory(featuredStory.id)}
-              />
-              {supportingStories.length > 0 && (
-                <View style={styles.supportingSection}>
-                  <Text
-                    accessibilityRole="header"
-                    style={[
-                      styles.supportingTitle,
-                      { color: tokens.text, fontFamily: tokens.headingFont },
-                    ]}
-                  >
-                    {ptBR.moreStories}
-                  </Text>
-                  <View style={[styles.cards, wide && styles.wideCards]}>
-                    {supportingStories.map((story) => (
-                      <StoryCard
-                        appearance={appearance}
-                        key={story.id}
-                        story={story}
-                        wide={wide}
-                        tokens={tokens}
-                        onPress={() => onOpenStory(story.id)}
-                      />
-                    ))}
-                  </View>
-                </View>
-              )}
-              <View style={styles.pagination}>
-                <ActionButton
-                  disabled={page <= 1}
-                  label={ptBR.previousPage}
-                  tokens={tokens}
-                  onPress={() => setPage((value) => value - 1)}
-                />
-                <Text style={{ color: tokens.textMuted }}>
-                  {ptBR.pageLabel(page, pageCount)}
+            {categoryError && (
+              <View style={styles.message}>
+                <Text accessibilityRole="alert" style={{ color: tokens.text }}>
+                  {ptBR.catalogError}
                 </Text>
                 <ActionButton
-                  disabled={page >= pageCount}
-                  label={ptBR.nextPage}
+                  label={ptBR.retry}
                   tokens={tokens}
-                  onPress={() => setPage((value) => value + 1)}
+                  onPress={() => setCategoryReload((value) => value + 1)}
                 />
               </View>
-            </>
-          )}
+            )}
+            {!categories && !categoryError && (
+              <Text style={{ color: tokens.textMuted }}>
+                {ptBR.filtersLoading}
+              </Text>
+            )}
+            {categories && (
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                style={styles.quickFilters}
+                contentContainerStyle={styles.choices}
+              >
+                {dimensions.flatMap((dimension) =>
+                  categories[dimension].map((category) => (
+                    <FilterButton
+                      key={`${dimension}:${category.slug}`}
+                      accessibilityLabel={`${ptBR.dimensions[dimension]}: ${ptBR.categoryLabel(dimension, category.slug, category.name)}`}
+                      label={ptBR.categoryLabel(
+                        dimension,
+                        category.slug,
+                        category.name,
+                      )}
+                      selected={filters[dimension] === category.slug}
+                      tokens={tokens}
+                      onPress={() =>
+                        selectFilter(
+                          dimension,
+                          filters[dimension] === category.slug
+                            ? null
+                            : category.slug,
+                        )
+                      }
+                    />
+                  )),
+                )}
+              </ScrollView>
+            )}
+
+            {status === 'loading' && (
+              <Text
+                accessibilityLiveRegion="polite"
+                style={{ color: tokens.textMuted }}
+              >
+                {ptBR.catalogLoading}
+              </Text>
+            )}
+            {status === 'error' && (
+              <View style={styles.message}>
+                <Text accessibilityRole="alert" style={{ color: tokens.text }}>
+                  {ptBR.catalogError}
+                </Text>
+                <ActionButton
+                  label={ptBR.retry}
+                  tokens={tokens}
+                  onPress={() => setStoryReload((value) => value + 1)}
+                />
+              </View>
+            )}
+            {status === 'ready' && result && result.items.length === 0 && (
+              <View style={styles.empty}>
+                <Text style={[styles.emptyTitle, { color: tokens.text }]}>
+                  {ptBR.catalogEmpty}
+                </Text>
+                <ActionButton
+                  label={ptBR.clearFilters}
+                  tokens={tokens}
+                  onPress={clearFilters}
+                />
+              </View>
+            )}
+
+            {status === 'ready' && featuredStory && (
+              <>
+                <FeaturedStory
+                  appearance={appearance}
+                  story={featuredStory}
+                  wide={wide}
+                  tokens={tokens}
+                  onPress={() => onOpenStory(featuredStory.id)}
+                />
+                {supportingStories.length > 0 && (
+                  <View style={styles.supportingSection}>
+                    <Text
+                      accessibilityRole="header"
+                      style={[
+                        styles.supportingTitle,
+                        { color: tokens.text, fontFamily: tokens.headingFont },
+                      ]}
+                    >
+                      {ptBR.moreStories}
+                    </Text>
+                    <View style={[styles.cards, wide && styles.wideCards]}>
+                      {supportingStories.map((story) => (
+                        <StoryCard
+                          appearance={appearance}
+                          key={story.id}
+                          story={story}
+                          wide={wide}
+                          tokens={tokens}
+                          onPress={() => onOpenStory(story.id)}
+                        />
+                      ))}
+                    </View>
+                  </View>
+                )}
+                <View style={styles.pagination}>
+                  <ActionButton
+                    disabled={page <= 1}
+                    label={ptBR.previousPage}
+                    tokens={tokens}
+                    onPress={() => setPage((value) => value - 1)}
+                  />
+                  <Text style={{ color: tokens.textMuted }}>
+                    {ptBR.pageLabel(page, pageCount)}
+                  </Text>
+                  <ActionButton
+                    disabled={page >= pageCount}
+                    label={ptBR.nextPage}
+                    tokens={tokens}
+                    onPress={() => setPage((value) => value + 1)}
+                  />
+                </View>
+              </>
+            )}
+          </View>
         </View>
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
@@ -735,6 +744,7 @@ const styles = StyleSheet.create({
   metadata: { alignItems: 'center', flexDirection: 'row', gap: 9 },
   message: { alignItems: 'center', gap: 12, paddingVertical: 12 },
   page: { flex: 1 },
+  sceneRoot: { flex: 1 },
   pageContent: {
     alignItems: 'center',
     flexGrow: 1,

@@ -26,12 +26,16 @@ export const ptBR = {
   signedIn: 'Acesso do responsável ativo',
   findStory: 'Encontre uma história',
   dayWelcome: 'Bom dia. Que história vai acolher o seu coração hoje?',
-  nightWelcome: 'Feche os olhos. Que história vai acolher o seu coração esta noite?',
+  nightWelcome:
+    'Feche os olhos. Que história vai acolher o seu coração esta noite?',
   welcomeHighlight: 'acolher o seu coração',
-  dayDescription: 'Histórias delicadas para imaginar, descobrir e compartilhar.',
-  nightDescription: 'Uma pausa tranquila para ouvir juntinho e deixar a imaginação seguir.',
+  dayDescription:
+    'Histórias delicadas para imaginar, descobrir e compartilhar.',
+  nightDescription:
+    'Uma pausa tranquila para ouvir juntinho e deixar a imaginação seguir.',
   featuredStory: 'História em destaque',
-  featuredDescription: 'Um convite para imaginar, sonhar e compartilhar um momento especial.',
+  featuredDescription:
+    'Um convite para imaginar, sonhar e compartilhar um momento especial.',
   moreStories: 'Mais histórias para descobrir',
   themeDay: 'Modo diurno',
   themeNight: 'Modo noturno',
@@ -63,6 +67,9 @@ export const ptBR = {
     categoryLabels[`${dimension}:${slug}`] ?? fallback,
   listenToStory: 'Ouvir esta história',
   backToStory: 'Voltar à história',
+  openPlayer: 'Abrir reprodutor completo',
+  playbackProgress: (position: string, duration: string) =>
+    `Reprodução ${position} de ${duration}`,
   nowPlaying: 'Agora ouvindo',
   nightIllustration: 'Lua e estrelas no céu noturno',
   audioLoading: 'Carregando áudio…',

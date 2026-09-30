@@ -215,7 +215,7 @@ T7
 #### T7: Add the persistent compact playback dock
 
 **What**: Render a responsive floating dock from `App` using the existing selected story and `usePlayback` state on catalog/detail routes.
-**Where**: `apps/mobile/src/App.tsx`
+**Where**: `apps/mobile/src/App.tsx`, `apps/mobile/src/features/player/PlaybackDock.tsx`, `apps/mobile/src/locales/pt-BR.ts`, `apps/mobile/src/features/catalog/detail/StoryDetailScreen.tsx`
 **Depends on**: T6
 **Reuses**: The existing single playback hook and its current actions/status.
 **Requirement**: UI21-05, UI21-06
@@ -227,11 +227,15 @@ T7
 
 **Done when**:
 
-- [ ] Dock appears only after a story is selected and remains visible on catalog/detail while preserving full-player navigation.
-- [ ] Dock identity, progress, loading/error, and play/pause state reflect the same playback instance.
-- [ ] Dock controls meet 44px target size and do not cover page controls at 390×844 or 1280×800.
-- [ ] Browser flows prove catalog → detail → play → catalog/dock → full player retains the story and position.
-- [ ] Full lint, typecheck, web export, and Playwright MCP visual/interaction matrix pass.
+- [x] Dock appears only after a story is selected and remains visible on catalog/detail while preserving full-player navigation.
+- [x] Dock identity, progress, loading/error, and play/pause state reflect the same playback instance.
+- [x] Dock controls meet 44px target size and do not cover page controls at 390×844 or 1280×800.
+- [x] Browser flows prove catalog → detail → play → catalog/dock → full player retains the story and position.
+- [x] Full lint, typecheck, web export, and Playwright MCP visual/interaction matrix pass.
+
+**Verification**: Playwright MCP confirmed the dock is absent before selection and appears on catalog/detail afterward; toggled dock play/pause and error retry; checked its 48px controls and progressbar semantics; verified the detail listen action ends above the dock at 390×844; and compared day/night screenshots at both viewports. After returning from the player, the dock announced `0:04` and reopening the full player showed `0:04` with no additional media requests, confirming shared playback state. Full checks and screenshots are in `docs/validation/stage-2.1-ui-followup.md`.
+
+The adult login route was also opened by accessible name, keyboard tab order and Enter submission were exercised, and returning from the rejected real API login retained night appearance.
 
 **Tests**: Playwright MCP integrated real API and media flow, both themes/viewports, keyboard/accessibility, and browser error/network review.
 **Gate**: build
@@ -256,7 +260,7 @@ Phase 3: T7
 | T4: Rebuild catalog composition | One screen with its reusable illustration and localized copy | ✅ Complete |
 | T5: Restyle story detail | One screen, reusing the catalog artwork | ✅ Complete |
 | T6: Restyle full player | One screen reusing shared story artwork | ✅ Complete |
-| T7: Add persistent dock | One app-shell component/integration | ✅ Atomic |
+| T7: Add persistent dock | App shell, dock presentation, and route-space adjustment | ✅ Complete |
 
 ## Diagram-Definition Cross-Check
 

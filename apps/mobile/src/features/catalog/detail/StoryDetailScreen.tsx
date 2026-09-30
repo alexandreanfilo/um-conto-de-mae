@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   actionText: { fontSize: 15, fontWeight: '600' },
-  artwork: { height: 280 },
+  artwork: { height: 250 },
   back: {
     alignItems: 'center',
     alignSelf: 'flex-start',
@@ -290,6 +290,11 @@ const styles = StyleSheet.create({
   title: { fontSize: 34, fontWeight: '700', lineHeight: 42 },
   wideArtwork: { height: 500, width: '45%' },
   wideCopy: { flex: 1, justifyContent: 'center', padding: 20 },
-  wideDetail: { alignItems: 'center', flexDirection: 'row', gap: 16, padding: 20 },
+  wideDetail: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 16,
+    padding: 20,
+  },
   wideShell: { maxWidth: 1200 },
 });

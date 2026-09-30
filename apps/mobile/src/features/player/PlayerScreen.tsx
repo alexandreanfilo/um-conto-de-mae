@@ -123,7 +123,10 @@ export function PlayerScreen({
               <View
                 style={[
                   styles.error,
-                  { backgroundColor: tokens.background, borderColor: tokens.border },
+                  {
+                    backgroundColor: tokens.background,
+                    borderColor: tokens.border,
+                  },
                 ]}
               >
                 <Text accessibilityRole="alert" style={{ color: tokens.text }}>
@@ -137,7 +140,10 @@ export function PlayerScreen({
                   <Text
                     style={[
                       styles.controlText,
-                      { color: tokens.accentText, fontFamily: tokens.labelFont },
+                      {
+                        color: tokens.accentText,
+                        fontFamily: tokens.labelFont,
+                      },
                     ]}
                   >
                     {ptBR.retryAudio}
@@ -288,8 +294,19 @@ const styles = StyleSheet.create({
   },
   controlsPanel: { flex: 1, gap: 18, justifyContent: 'center', width: '100%' },
   disabled: { opacity: 0.45 },
-  error: { alignItems: 'center', borderRadius: 20, borderWidth: 1, gap: 12, padding: 16 },
-  eyebrow: { fontSize: 13, fontWeight: '700', letterSpacing: 1.8, textTransform: 'uppercase' },
+  error: {
+    alignItems: 'center',
+    borderRadius: 20,
+    borderWidth: 1,
+    gap: 12,
+    padding: 16,
+  },
+  eyebrow: {
+    fontSize: 13,
+    fontWeight: '700',
+    letterSpacing: 1.8,
+    textTransform: 'uppercase',
+  },
   mainControl: {
     alignItems: 'center',
     borderRadius: 36,
@@ -301,8 +318,20 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   pageContent: { paddingHorizontal: 16, paddingVertical: 24 },
   playbackState: { fontSize: 14, textAlign: 'center' },
-  player: { alignItems: 'center', borderRadius: 32, borderWidth: 1, gap: 22, padding: 20 },
-  retry: { alignItems: 'center', borderRadius: 999, justifyContent: 'center', minHeight: 44, paddingHorizontal: 18 },
+  player: {
+    alignItems: 'center',
+    borderRadius: 32,
+    borderWidth: 1,
+    gap: 22,
+    padding: 20,
+  },
+  retry: {
+    alignItems: 'center',
+    borderRadius: 999,
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: 18,
+  },
   shell: { alignSelf: 'center', gap: 24, width: '100%' },
   skip: {
     alignItems: 'center',
@@ -320,6 +349,11 @@ const styles = StyleSheet.create({
   timeline: { marginTop: 4, width: '100%' },
   times: { flexDirection: 'row', justifyContent: 'space-between' },
   title: { fontSize: 32, fontWeight: '700', textAlign: 'center' },
-  widePlayer: { alignItems: 'center', flexDirection: 'row', gap: 40, padding: 40 },
+  widePlayer: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 40,
+    padding: 40,
+  },
   wideShell: { maxWidth: 1120 },
 });

@@ -13,10 +13,11 @@ import {
 
 import type { StoryDetailResponse } from '@story/contracts';
 
-import { AppearanceProvider } from './theme/AppearanceContext';
+import { AppearanceProvider, useAppearance } from './theme/AppearanceContext';
 import { LoginScreen } from './features/auth/LoginScreen';
 import { StoryDetailScreen } from './features/catalog/detail/StoryDetailScreen';
 import { CatalogScreen } from './features/catalog/list/CatalogScreen';
+import { PlaybackDock } from './features/player/PlaybackDock';
 import { PlayerScreen } from './features/player/PlayerScreen';
 import { usePlayback } from './features/player/usePlayback';
 
@@ -28,6 +29,16 @@ export function App() {
     NunitoSans_600SemiBold,
     NunitoSans_700Bold,
   });
+  if (!fontsLoaded && !fontError) return null;
+
+  return (
+    <AppearanceProvider>
+      <AppContent />
+    </AppearanceProvider>
+  );
+}
+
+function AppContent() {
   const [screen, setScreen] = useState<
     'catalog' | 'login' | 'detail' | 'player'
   >('catalog');
@@ -36,13 +47,14 @@ export function App() {
   const [selectedStory, setSelectedStory] =
     useState<StoryDetailResponse | null>(null);
   const playback = usePlayback();
-
-  if (!fontsLoaded && !fontError) return null;
+  const { tokens } = useAppearance();
 
   return (
-    <AppearanceProvider>
-      <SafeAreaView style={styles.safeArea}>
-        <View style={screen === 'catalog' ? styles.visible : styles.hidden}>
+    <SafeAreaView
+      style={[styles.safeArea, { backgroundColor: tokens.background }]}
+    >
+      <View style={styles.appShell}>
+        <View style={screen === 'catalog' ? styles.activeRoute : styles.hidden}>
           <CatalogScreen
             onAdultAccount={() => setScreen('login')}
             onOpenStory={(id) => {
@@ -53,43 +65,60 @@ export function App() {
           />
         </View>
         {screen === 'login' && (
-          <LoginScreen
-            onBack={() => setScreen('catalog')}
-            onSignedIn={() => {
-              setSignedIn(true);
-              setScreen('catalog');
-            }}
-          />
+          <View style={styles.activeRoute}>
+            <LoginScreen
+              onBack={() => setScreen('catalog')}
+              onSignedIn={() => {
+                setSignedIn(true);
+                setScreen('catalog');
+              }}
+            />
+          </View>
         )}
         {screen === 'detail' && selectedStoryId && (
-          <StoryDetailScreen
-            id={selectedStoryId}
-            onBack={() => setScreen('catalog')}
-            onListen={(story) => {
-              setSelectedStory(story);
-              playback.select(story);
-              setScreen('player');
-            }}
-          />
+          <View style={styles.activeRoute}>
+            <StoryDetailScreen
+              id={selectedStoryId}
+              onBack={() => setScreen('catalog')}
+              onListen={(story) => {
+                setSelectedStory(story);
+                playback.select(story);
+                setScreen('player');
+              }}
+            />
+          </View>
         )}
         {screen === 'player' && selectedStory && (
-          <PlayerScreen
+          <View style={styles.activeRoute}>
+            <PlayerScreen
+              story={selectedStory}
+              status={playback.status}
+              onBack={() => setScreen('detail')}
+              onPlay={() => void playback.play()}
+              onPause={playback.pause}
+              onSeek={(position) => void playback.seek(position)}
+              onRetry={playback.retry}
+            />
+          </View>
+        )}
+        {selectedStory && (screen === 'catalog' || screen === 'detail') && (
+          <PlaybackDock
             story={selectedStory}
             status={playback.status}
-            onBack={() => setScreen('detail')}
             onPlay={() => void playback.play()}
             onPause={playback.pause}
-            onSeek={(position) => void playback.seek(position)}
             onRetry={playback.retry}
+            onOpenPlayer={() => setScreen('player')}
           />
         )}
-      </SafeAreaView>
-    </AppearanceProvider>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   hidden: { display: 'none' },
-  safeArea: { backgroundColor: '#FAF7F2', flex: 1 },
-  visible: { flex: 1 },
+  activeRoute: { flex: 1 },
+  appShell: { flex: 1 },
+  safeArea: { flex: 1 },
 });

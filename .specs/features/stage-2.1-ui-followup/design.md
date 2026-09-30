@@ -69,10 +69,10 @@ graph TD
 ### Persistent playback dock
 
 - **Purpose**: Keep compact story identity, progress, and playback controls visible on catalog/detail while a story is selected.
-- **Location**: `apps/mobile/src/App.tsx`.
-- **Interface**: Receives the selected story and current `PlaybackStatus`; calls existing `onPlay`, `onPause`, `onSeek`, `onOpenPlayer` callbacks.
+- **Location**: `apps/mobile/src/App.tsx`, `apps/mobile/src/features/player/PlaybackDock.tsx`.
+- **Interface**: Receives the selected story and current `PlaybackStatus`; calls existing playback callbacks and opens the full player route.
 - **Dependencies**: Existing app-level `usePlayback()` state.
-- **Reuses**: Existing playback owner; no second adapter or audio element.
+- **Reuses**: Existing playback owner; no second adapter or audio element. The dock occupies normal app-shell layout space below the active route so it does not overlay screen controls.
 
 ## Data Models
 

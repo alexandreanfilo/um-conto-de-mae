@@ -2,7 +2,7 @@
 
 **Parent feature:** [Stage 2 Listening](../stage-2-listening/spec.md)
 **Reference source:** Google Stitch project `7311711338158675536`; the four confirmed screens are copied under `references/`.
-**Status:** Approved by the user's instruction to proceed on September 30, 2026.
+**Status:** Implementation complete; independent verification is pending.
 
 ## Problem Statement
 
@@ -10,9 +10,9 @@ The Stage 2 listening flows work, but their visual hierarchy and playback contro
 
 ## Goals
 
-- [ ] Reproduce the four references' responsive visual hierarchy: desktop and mobile in day and night themes.
-- [ ] Keep real catalog and playback behavior available through the redesigned screens, including persistent compact playback during catalog/detail navigation.
-- [ ] Verify the affected flows in a running Expo web app through Playwright MCP at mobile and desktop viewports.
+- [x] Reproduce the four references' responsive visual hierarchy: desktop and mobile in day and night themes.
+- [x] Keep real catalog and playback behavior available through the redesigned screens, including persistent compact playback during catalog/detail navigation.
+- [x] Verify the affected flows in a running Expo web app through Playwright MCP at mobile and desktop viewports.
 
 ## Out of Scope
 
@@ -108,18 +108,18 @@ The Stage 2 listening flows work, but their visual hierarchy and playback contro
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| UI21-01 | P1: Browse stories in Stitch visual system | Design | Pending |
-| UI21-02 | P1: Browse stories in Stitch visual system | Design | Pending |
-| UI21-03 | P1: Switch between day/night appearances | Design | Implementing |
-| UI21-04 | P1: Switch between day/night appearances | Design | Implementing |
-| UI21-05 | P1: Keep playback available while browsing | Design | Pending |
-| UI21-06 | P1: Keep playback available while browsing | Design | Pending |
-| UI21-07 | P2: Preserve adult and accessibility flows | Design | Pending |
+| UI21-01 | P1: Browse stories in Stitch visual system | T4 | Verified |
+| UI21-02 | P1: Browse stories in Stitch visual system | T4 | Verified |
+| UI21-03 | P1: Switch between day/night appearances | T2–T7 | Verified |
+| UI21-04 | P1: Switch between day/night appearances | T1, T3 | Verified |
+| UI21-05 | P1: Keep playback available while browsing | T6–T7 | Verified |
+| UI21-06 | P1: Keep playback available while browsing | T7 | Verified |
+| UI21-07 | P2: Preserve adult and accessibility flows | T4–T7 | Verified |
 
-**Coverage:** 7 total, 0 mapped to tasks, 7 unmapped.
+**Coverage:** 7 total, 7 mapped to execution tasks, 0 unmapped.
 
 ## Success Criteria
 
-- [ ] All four Stitch references have corresponding Playwright MCP captures at desktop and mobile sizes in day and night themes.
-- [ ] The real catalog/filter/detail/audio flow works through the redesigned UI.
-- [ ] No unexpected browser console errors or failed requests occur in the verified flows.
+- [x] All four Stitch references have corresponding Playwright MCP captures at desktop and mobile sizes in day and night themes.
+- [x] The real catalog/filter/detail/audio flow works through the redesigned UI.
+- [x] No unexpected browser console errors or failed requests occur in the verified flows; controlled rejection tests are identified in the validation record.

@@ -23,3 +23,23 @@
 - `validation/stage-2.1-ui-followup/catalog-night-mobile.png` (full-page capture)
 
 These screenshots are compared visually with the four supplied local Stitch exports under `.specs/features/stage-2.1-ui-followup/references/`.
+
+## T5: Story detail
+
+**Environment**: Same running Expo web app, backend API, containerized Playwright MCP, and 390×844 / 1280×800 CSS-pixel viewports as T4.
+
+| Flow | Outcome |
+| --- | --- |
+| Open the featured story from the live catalog | Passed. The detail screen rendered the backend title, synopsis, 11-minute duration, author, source credit, and category. |
+| Day and night responsive presentation | Passed. Reviewed screenshots at both viewports and both appearances. Both themes use the selected appearance tokens and shared story artwork. |
+| Return to catalog | Passed. The `playful` filter remained selected after opening and returning from the story detail. |
+| Detail failure states | Passed. A controlled abort exposed the themed error and retry; retry succeeded against the real detail API. A controlled HTTP 404 exposed the localized missing state. |
+| Listen action | Passed. `Ouvir esta história` was activated for the same selected story and entered the app's full player screen. |
+| Browser console | No application errors in the successful detail flow. Controlled abort checks generated expected network errors. |
+
+Screenshots:
+
+- `validation/stage-2.1-ui-followup/detail-day-desktop.png`
+- `validation/stage-2.1-ui-followup/detail-night-desktop.png`
+- `validation/stage-2.1-ui-followup/detail-day-mobile.png`
+- `validation/stage-2.1-ui-followup/detail-night-mobile.png`

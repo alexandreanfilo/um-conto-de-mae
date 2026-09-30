@@ -176,10 +176,12 @@ T7
 
 **Done when**:
 
-- [ ] Detail renders real title, synopsis, duration, categories, author, and source credit in both themes.
-- [ ] Back returns to the same catalog filters and page; listen selects the same story in the single playback owner.
-- [ ] Loading, missing, and retry states use the selected appearance.
-- [ ] Playwright MCP verifies detail entry, back, listen, and both theme variants.
+- [x] Detail renders real title, synopsis, duration, categories, author, and source credit in both themes.
+- [x] Back returns to the same catalog filters and page; listen selects the same story in the single playback owner.
+- [x] Loading, missing, and retry states use the selected appearance.
+- [x] Playwright MCP verifies detail entry, back, listen, and both theme variants.
+
+**Verification**: Playwright MCP opened the live Antônio story detail from a filtered catalog, reviewed desktop and mobile screenshots in both themes, confirmed title/synopsis/author/source/category/duration from the API, returned to the retained `playful` filter, and exercised `Ouvir esta história`. A controlled detail-request abort exposed the themed retry state and recovered against the real API; a controlled 404 rendered the missing state. Outcomes and screenshots: `docs/validation/stage-2.1-ui-followup.md`.
 
 **Tests**: Playwright MCP real API detail flow and navigation.
 **Gate**: quick
@@ -250,7 +252,7 @@ Phase 3: T7
 | T2: Define shared day/night palettes | One context module | ✅ Atomic |
 | T3: Load bundled typefaces and mount appearance state | App root | ✅ Atomic |
 | T4: Rebuild catalog composition | One screen with its reusable illustration and localized copy | ✅ Complete |
-| T5: Restyle story detail | One screen | ✅ Atomic |
+| T5: Restyle story detail | One screen, reusing the catalog artwork | ✅ Complete |
 | T6: Restyle full player | One screen | ✅ Atomic |
 | T7: Add persistent dock | One app-shell component/integration | ✅ Atomic |
 

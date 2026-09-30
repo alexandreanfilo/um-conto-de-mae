@@ -116,8 +116,7 @@ export function CatalogScreen({
     : 1;
   const featuredStory = result?.items[0];
   const supportingStories = result?.items.slice(1) ?? [];
-  const welcome =
-    appearance === 'night' ? ptBR.nightWelcome : ptBR.dayWelcome;
+  const welcome = appearance === 'night' ? ptBR.nightWelcome : ptBR.dayWelcome;
   const welcomeParts = welcome.split(ptBR.welcomeHighlight);
 
   return (
@@ -127,13 +126,18 @@ export function CatalogScreen({
     >
       <View style={[styles.shell, wide && styles.wideShell]}>
         <View
-          style={[styles.header, wide ? styles.wideHeader : styles.mobileHeader]}
+          style={[
+            styles.header,
+            wide ? styles.wideHeader : styles.mobileHeader,
+          ]}
         >
           <View style={styles.brand}>
             <View
               style={[styles.brandMark, { backgroundColor: tokens.surface }]}
             >
-              <Text style={[styles.brandMarkText, { color: tokens.accent }]}>✦</Text>
+              <Text style={[styles.brandMarkText, { color: tokens.accent }]}>
+                ✦
+              </Text>
             </View>
             <Text
               accessibilityRole="header"
@@ -277,7 +281,10 @@ export function CatalogScreen({
         )}
 
         {status === 'loading' && (
-          <Text accessibilityLiveRegion="polite" style={{ color: tokens.textMuted }}>
+          <Text
+            accessibilityLiveRegion="polite"
+            style={{ color: tokens.textMuted }}
+          >
             {ptBR.catalogLoading}
           </Text>
         )}
@@ -453,15 +460,20 @@ function StoryCard({
   tokens: ReturnType<typeof useAppearance>['tokens'];
   onPress: () => void;
 }) {
+  const [focused, setFocused] = useState(false);
+
   return (
     <Pressable
       accessibilityLabel={ptBR.openStory(story.title)}
       accessibilityRole="button"
+      onBlur={() => setFocused(false)}
+      onFocus={() => setFocused(true)}
       onPress={onPress}
       style={[
         styles.card,
         wide && styles.wideCard,
         { backgroundColor: tokens.surface, borderColor: tokens.border },
+        focused && { borderColor: tokens.accent, borderWidth: 3, padding: 12 },
       ]}
     >
       <StoryArtwork
@@ -472,7 +484,10 @@ function StoryCard({
       />
       <Text
         accessibilityRole="header"
-        style={[styles.cardTitle, { color: tokens.text, fontFamily: tokens.headingFont }]}
+        style={[
+          styles.cardTitle,
+          { color: tokens.text, fontFamily: tokens.headingFont },
+        ]}
       >
         {story.title}
       </Text>
@@ -645,12 +660,22 @@ const styles = StyleSheet.create({
   cardMeta: { fontSize: 14 },
   cardTitle: { fontSize: 19, fontWeight: '700' },
   cards: { gap: 16 },
-  choices: { alignItems: 'center', flexDirection: 'row', gap: 8, paddingRight: 16 },
+  choices: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+    paddingRight: 16,
+  },
   disabled: { opacity: 0.45 },
   duration: { fontSize: 14, fontWeight: '700' },
   empty: { alignItems: 'center', gap: 16, paddingVertical: 32 },
   emptyTitle: { fontSize: 18, textAlign: 'center' },
-  eyebrow: { fontSize: 12, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' },
+  eyebrow: {
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+  },
   featuredCard: { borderRadius: 32, borderWidth: 1, overflow: 'hidden' },
   featuredCopy: { gap: 14, padding: 24 },
   featuredDescription: { fontSize: 16, lineHeight: 24 },
@@ -668,7 +693,11 @@ const styles = StyleSheet.create({
   filterLabel: { fontSize: 13, fontWeight: '600' },
   filterText: { fontSize: 13, fontWeight: '600' },
   filters: { gap: 14 },
-  header: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  header: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
   headerActions: { alignItems: 'center', flexDirection: 'row', gap: 10 },
   metadata: { alignItems: 'center', flexDirection: 'row', gap: 9 },
   message: { alignItems: 'center', gap: 12, paddingVertical: 12 },
@@ -679,23 +708,73 @@ const styles = StyleSheet.create({
     paddingBottom: 120,
     paddingHorizontal: 16,
   },
-  pagination: { alignItems: 'center', flexDirection: 'row', gap: 16, justifyContent: 'center', paddingVertical: 20 },
+  pagination: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 16,
+    justifyContent: 'center',
+    paddingVertical: 20,
+  },
   signedIn: { fontSize: 13, textAlign: 'right' },
-  shell: { alignSelf: 'center', gap: 24, maxWidth: 1200, paddingTop: 16, width: '100%' },
+  shell: {
+    alignSelf: 'center',
+    gap: 24,
+    maxWidth: 1200,
+    paddingTop: 16,
+    width: '100%',
+  },
   supportingSection: { gap: 18 },
   supportingTitle: { fontSize: 23, fontWeight: '700' },
-  themeOption: { alignItems: 'center', borderRadius: 999, justifyContent: 'center', minHeight: 44, paddingHorizontal: 12 },
+  themeOption: {
+    alignItems: 'center',
+    borderRadius: 999,
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: 12,
+  },
   themeOptionText: { fontSize: 12, fontWeight: '600' },
-  themeOptions: { alignItems: 'center', backgroundColor: 'rgba(128,128,128,0.08)', borderRadius: 999, flexDirection: 'row', padding: 3 },
-  welcome: { alignItems: 'center', gap: 12, paddingHorizontal: 8, paddingVertical: 10 },
-  welcomeDescription: { fontSize: 16, lineHeight: 24, maxWidth: 660, textAlign: 'center' },
-  welcomeEyebrow: { fontSize: 13, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase' },
-  welcomeTitle: { fontSize: 32, fontWeight: '700', lineHeight: 40, maxWidth: 740, textAlign: 'center' },
+  themeOptions: {
+    alignItems: 'center',
+    backgroundColor: 'rgba(128,128,128,0.08)',
+    borderRadius: 999,
+    flexDirection: 'row',
+    padding: 3,
+  },
+  welcome: {
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 8,
+    paddingVertical: 10,
+  },
+  welcomeDescription: {
+    fontSize: 16,
+    lineHeight: 24,
+    maxWidth: 660,
+    textAlign: 'center',
+  },
+  welcomeEyebrow: {
+    fontSize: 13,
+    fontWeight: '700',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+  },
+  welcomeTitle: {
+    fontSize: 32,
+    fontWeight: '700',
+    lineHeight: 40,
+    maxWidth: 740,
+    textAlign: 'center',
+  },
   wideCards: { flexDirection: 'row', flexWrap: 'wrap' },
   wideCard: { width: '32%' },
   wideFeaturedArtwork: { height: 360, width: '47%' },
   wideFeaturedCard: { alignItems: 'center', flexDirection: 'row' },
-  wideFilters: { alignItems: 'flex-end', flexDirection: 'row', flexWrap: 'wrap', gap: 18 },
+  wideFilters: {
+    alignItems: 'flex-end',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 18,
+  },
   wideHeader: { paddingHorizontal: 12 },
   wideShell: { gap: 30, paddingTop: 24 },
   wideWelcomeTitle: { fontSize: 44, lineHeight: 54 },

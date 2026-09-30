@@ -114,7 +114,7 @@ The Stage 2 listening flows work, but their visual hierarchy and playback contro
 | UI21-04 | P1: Switch between day/night appearances | T1, T3 | Verified |
 | UI21-05 | P1: Keep playback available while browsing | T6–T7 | Verified |
 | UI21-06 | P1: Keep playback available while browsing | T7 | Verified |
-| UI21-07 | P2: Preserve adult and accessibility flows | T4–T7 | Verified |
+| UI21-07 | P2: Preserve adult and accessibility flows | T4–T9 | Verified |
 
 **Coverage:** 7 total, 7 mapped to execution tasks, 0 unmapped.
 

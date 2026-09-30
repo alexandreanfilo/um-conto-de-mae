@@ -98,6 +98,14 @@ The day/night radio controls also received keyboard focus in order and exposed t
 
 The only appearance selector is in the catalog, matching the supplied Stitch header. Playwright toggled each radio and read `aria-checked="true"`; the catalog title computed to `PlusJakartaSans_700Bold`. After opening detail and player, the night artwork computed to `rgb(16, 27, 52)` and the day artwork to `rgb(221, 234, 240)`. Navigation back to the catalog retained the selected appearance. The test verifies propagation from the supplied catalog selector instead of expecting duplicate controls on detail/player screens. The flow logged no browser errors.
 
+## T9: Story card focus and action targets
+
+**Environment**: The freshly exported Expo web app was served from `apps/mobile/dist-web` at localhost:8081, with the live backend at localhost:3000. Chromium interacted through Playwright MCP at 390×844 and 1280×800.
+
+At 390×844, Playwright focused the Piquenique story card. Its computed border changed from a neutral 1px border to a 3px accent border (`rgb(232, 141, 103)`), and its measured target remained 358×266px. Enter opened that story's detail view. Both bundled fonts loaded; a normal catalog visit produced no console errors.
+
+The mobile detail actions measured 185×44px for Back and 324×52px for Listen. The player actions measured 165×44px for Back, 76×48px for each skip, and 72×72px for play/pause. After returning to detail, the dock's play/pause and full-player actions each measured 48×48px. At 1280×800, all 23 catalog buttons and appearance radios measured at least 44px on each axis; the smallest height was 44px. The theme and filter controls were also keyboard-activated in the independent replay, with a visible browser focus outline.
+
 ## Full repository gates
 
 | Command                                                                                                                                        | Outcome                                                           |

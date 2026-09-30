@@ -271,15 +271,41 @@ The adult login route was also opened by accessible name, keyboard tab order and
 **Tests**: Playwright MCP catalog → detail → player route checks in both appearances.
 **Gate**: quick
 
+### Phase 5: Accessibility correction
+
+#### T9: Show visible keyboard focus on story cards
+
+**What**: Give supporting story cards a visible focus border while preserving their keyboard navigation and the responsive card layout.
+**Where**: `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`, `docs/validation/stage-2.1-ui-followup.md`
+**Depends on**: T8
+**Reuses**: Existing `StoryCard` pressable and appearance accent.
+**Requirement**: UI21-07
+
+**Tools**:
+
+- MCP: Playwright MCP
+- Skill: `tlc-spec-driven`
+
+**Done when**:
+
+- [x] Focused story cards show a visible border in the active appearance.
+- [x] Enter still opens the selected story and the card remains at least 44px in both dimensions.
+
+**Verification**: In the 390×844 Playwright MCP run, focusing the Piquenique card changed its computed border from 1px neutral to 3px accent (`rgb(232, 141, 103)`); its dimensions were 358×266px. Enter opened the story detail. Lint, typecheck, and Expo web export passed.
+
+**Tests**: Playwright MCP focus, keyboard activation, and measured target size against the running web app.
+**Gate**: build
+
 ## Phase Execution Map
 
 ```
-Phase 1 → Phase 2 → Phase 3 → Phase 4
+Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5
 
 Phase 1: T1 → T2 → T3
 Phase 2: T4 → T5 → T6
 Phase 3: T7
 Phase 4: T8
+Phase 5: T9
 ```
 
 ## Task Granularity Check
@@ -294,6 +320,7 @@ Phase 4: T8
 | T6: Restyle full player | One screen reusing shared story artwork | ✅ Complete |
 | T7: Add persistent dock | App shell, dock presentation, and route-space adjustment | ✅ Complete |
 | T8: Align theme route verification | One acceptance-test clarification with route validation | ✅ Complete |
+| T9: Show story-card focus | One screen component and browser evidence | ✅ Atomic |
 
 ## Diagram-Definition Cross-Check
 
@@ -307,6 +334,7 @@ Phase 4: T8
 | T6 | T5 | T5 → T6 | ✅ Match |
 | T7 | T6 | T6 → T7 | ✅ Match |
 | T8 | T7 | T7 → T8 | ✅ Match |
+| T9 | T8 | T8 → T9 | ✅ Match |
 
 ## Test Co-location Validation
 
@@ -320,3 +348,4 @@ Phase 4: T8
 | T6 | Player integration | Playwright MCP | Playwright MCP | ✅ Match |
 | T7 | App-shell dock integration | Playwright MCP | Playwright MCP | ✅ Match |
 | T8 | Appearance route propagation | Playwright MCP | Playwright MCP | ✅ Match |
+| T9 | Catalog card accessibility | Playwright MCP + build | Playwright MCP + web export | ✅ Match |

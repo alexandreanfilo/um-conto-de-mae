@@ -17,25 +17,43 @@ export interface PublishedStoryCandidate {
 }
 
 export interface PublishedStoryCandidateRepository {
-  findCandidates(filters: StoryListFilters, includeDevelopmentFixtures: boolean): Promise<PublishedStoryCandidate[]>;
+  findCandidates(
+    filters: StoryListFilters,
+    includeDevelopmentFixtures: boolean,
+    search?: string,
+  ): Promise<PublishedStoryCandidate[]>;
 }
 
 export class InvalidStoryListQueryError extends Error {
-  constructor() { super('Story list query is invalid.'); }
+  constructor() {
+    super('Story list query is invalid.');
+  }
 }
 
 export interface ParsedStoryListQuery {
   page: number;
   pageSize: number;
   filters: StoryListFilters;
+  search?: string;
 }
 
 const queryDimensions: Record<string, CategoryDimension> = {
-  emotion: 'EMOTION', timeOfDay: 'TIME_OF_DAY', classicCharacter: 'CLASSIC_CHARACTER',
+  emotion: 'EMOTION',
+  timeOfDay: 'TIME_OF_DAY',
+  classicCharacter: 'CLASSIC_CHARACTER',
 };
 
-export function parseStoryListQuery(input: Record<string, unknown>): ParsedStoryListQuery {
-  if (Object.keys(input).some((key) => !['page', 'pageSize', ...Object.keys(queryDimensions)].includes(key))) {
+export function parseStoryListQuery(
+  input: Record<string, unknown>,
+): ParsedStoryListQuery {
+  if (
+    Object.keys(input).some(
+      (key) =>
+        !['page', 'pageSize', 'q', ...Object.keys(queryDimensions)].includes(
+          key,
+        ),
+    )
+  ) {
     throw new InvalidStoryListQueryError();
   }
   const page = parseBoundedInteger(input.page, 1, Number.MAX_SAFE_INTEGER, 1);
@@ -49,14 +67,33 @@ export function parseStoryListQuery(input: Record<string, unknown>): ParsedStory
     }
     filters[dimension] = value;
   }
-  return { page, pageSize, filters };
+  const search = parseSearch(input.q);
+  return { page, pageSize, filters, ...(search ? { search } : {}) };
 }
 
-function parseBoundedInteger(value: unknown, min: number, max: number, defaultValue: number): number {
+function parseSearch(value: unknown): string | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'string' || /\p{Cc}/u.test(value)) {
+    throw new InvalidStoryListQueryError();
+  }
+  const normalized = value.trim().replace(/\s+/gu, ' ');
+  if (Array.from(normalized).length > 100)
+    throw new InvalidStoryListQueryError();
+  return normalized || undefined;
+}
+
+function parseBoundedInteger(
+  value: unknown,
+  min: number,
+  max: number,
+  defaultValue: number,
+): number {
   if (value === undefined) return defaultValue;
-  if (typeof value !== 'string' || !/^[1-9]\d*$/.test(value)) throw new InvalidStoryListQueryError();
+  if (typeof value !== 'string' || !/^[1-9]\d*$/.test(value))
+    throw new InvalidStoryListQueryError();
   const parsed = Number(value);
-  if (!Number.isSafeInteger(parsed) || parsed < min || parsed > max) throw new InvalidStoryListQueryError();
+  if (!Number.isSafeInteger(parsed) || parsed < min || parsed > max)
+    throw new InvalidStoryListQueryError();
   return parsed;
 }
 
@@ -68,18 +105,38 @@ export class StoryListQuery {
   ) {}
 
   async list(query: ParsedStoryListQuery): Promise<StoryListResponse> {
-    const candidates = await this.stories.findCandidates(query.filters, this.includeDevelopmentFixtures);
-    const tracks = new Map((await this.audio.findReady(candidates.map((story) => story.publishedTrackId)))
-      .map((track) => [track.id, track]));
+    const candidates = await this.stories.findCandidates(
+      query.filters,
+      this.includeDevelopmentFixtures,
+      query.search,
+    );
+    const tracks = new Map(
+      (
+        await this.audio.findReady(
+          candidates.map((story) => story.publishedTrackId),
+        )
+      ).map((track) => [track.id, track]),
+    );
     const publicStories = candidates.flatMap((story) => {
       const track = tracks.get(story.publishedTrackId);
       if (!track || track.storyId !== story.id) return [];
-      return [{ id: story.id, title: story.title, author: story.author,
-        durationMs: track.durationMs, artworkUrl: null,
-        publishedAt: story.publishedAt.toISOString() }];
+      return [
+        {
+          id: story.id,
+          title: story.title,
+          author: story.author,
+          durationMs: track.durationMs,
+          artworkUrl: null,
+          publishedAt: story.publishedAt.toISOString(),
+        },
+      ];
     });
     const offset = (query.page - 1) * query.pageSize;
-    return { items: publicStories.slice(offset, offset + query.pageSize),
-      page: query.page, pageSize: query.pageSize, total: publicStories.length };
+    return {
+      items: publicStories.slice(offset, offset + query.pageSize),
+      page: query.page,
+      pageSize: query.pageSize,
+      total: publicStories.length,
+    };
   }
 }

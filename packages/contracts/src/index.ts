@@ -16,5 +16,6 @@ export type {
   StoryCategory,
   StoryDetailResponse,
   StoryListResponse,
+  StoryListQueryParams,
   StorySummary,
 } from './catalog';

@@ -6,7 +6,10 @@ export interface PublicCategory {
   slug: string;
 }
 
-export type PublicCategoriesResponse = Record<CategoryDimension, PublicCategory[]>;
+export type PublicCategoriesResponse = Record<
+  CategoryDimension,
+  PublicCategory[]
+>;
 
 export interface StorySummary {
   id: string;
@@ -22,6 +25,15 @@ export interface StoryListResponse {
   page: number;
   pageSize: number;
   total: number;
+}
+
+export interface StoryListQueryParams {
+  page?: number;
+  pageSize?: number;
+  emotion?: string;
+  timeOfDay?: string;
+  classicCharacter?: string;
+  q?: string;
 }
 
 export interface StoryCategory extends PublicCategory {

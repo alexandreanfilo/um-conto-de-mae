@@ -435,13 +435,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → independent veri
 **Depends on**: T12
 **Reuses**: Catalog ownership, current eligibility rules and list response.
 **Requirement**: UI21-11, UI21-14
-**Status**: Planned
+**Status**: Complete
 
 **Done when**:
 
-- [ ] Valid, empty, malformed and oversized queries have documented behavior and stable errors.
-- [ ] Search excludes unpublished stories, composes with filters and pagination, and retains the list contract.
-- [ ] Catalog unit and integration tests pass; real API responses show expected matches and no matches.
+- [x] Valid, empty, malformed and oversized queries have documented behavior and stable errors.
+- [x] Search excludes unpublished stories, composes with filters and pagination, and retains the list contract.
+- [x] Catalog unit and integration tests pass; real API responses show expected matches and no matches.
+
+**Verification**: The Catalog parser and use case passed 22 focused unit tests; all 243 backend unit tests passed. The HTTP/Prisma integration suite passed 28 tests using a PostgreSQL Testcontainers instance, including title/synopsis matches, no matches, combined filters, pagination, publication eligibility, malformed queries, and OpenAPI. Backend and contracts typecheck/lint passed. Commands and assertions are recorded in `docs/validation/stage-2.1-ui-followup.md`.
 
 **Tests**: Affected Catalog unit tests, backend full unit suite, integration tests, typecheck and lint; document actual commands/results.
 **Gate**: full

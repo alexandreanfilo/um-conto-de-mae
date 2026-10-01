@@ -148,6 +148,10 @@ The Stage 2 listening flows work. The first Stage 2.1 delivery passed its then-c
 - IF reduced motion is requested THEN no starfield, floating art, cursor trail, or soundwave animation continues.
 - IF search and category filters produce zero matches THEN the real empty state appears and clearing the query or filters is possible.
 
+## Search Query Semantics
+
+The optional public `q` parameter is a single string. The API trims its ends, collapses internal whitespace, and limits the normalized value to 100 Unicode code points. An omitted or blank value means no text filter. A repeated parameter, control character, or normalized value above the limit returns the existing `400 VALIDATION_ERROR` response. Matching is case-insensitive across published story titles and synopses. Text and category filters compose before eligibility checks and pagination; the response shape and ordering stay unchanged.
+
 ## Requirement Traceability
 
 | Requirement ID | Story | Phase | Status |
@@ -162,7 +166,7 @@ The Stage 2 listening flows work. The first Stage 2.1 delivery passed its then-c
 | UI21-08 | P1: Match four compositions | T11, T17 | T11 responsive proportions verified; final fidelity pending T17 |
 | UI21-09 | P1: Match four compositions | T12, T15 | T12 ambient and pointer motion verified; artwork motion pending T15 |
 | UI21-10 | P1: Match four compositions | T15 | Planned |
-| UI21-11 | P1: Search existing catalog | T13, T14 | Planned |
+| UI21-11 | P1: Search existing catalog | T13, T14 | T13 API, contract, and tests verified; capsule pending T14 |
 | UI21-12 | P1: Playback and navigation | T16 | Planned |
 | UI21-13 | P1: Playback and navigation | T17 | Planned |
 | UI21-14 | P1: Playback and navigation | T11–T17 | T11 layout and T12 motion checks verified; full matrix pending |

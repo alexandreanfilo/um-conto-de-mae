@@ -221,6 +221,12 @@ The first independent Verifier report found two evidence gaps: UI21-04's origina
 
 The [controlled artwork script](stage-2.1-ui-followup-revision/t17-approved-artwork-fixture.js) fetched the real catalog response (HTTP 200) and supplied a simple inline SVG URL only to the first response item through Playwright routing. It asserted that both the featured frame (356×184px) and dock thumbnail (52×52px) loaded that exact URL, used `background-size: cover`, and filled their frames. Removing the route and reloading restored the original fallback in both places. This fixture supplements the real catalog flow; it does not assign artwork rights or change persisted story data. The [independent re-verification](../../.specs/features/stage-2.1-ui-followup/validation.md) passed all 14 revised web criteria, the repository gates, 243 backend unit tests, 28 catalog integration tests, and two isolated fault mutations.
 
+## T19: Header controls and welcome eyebrow
+
+The exported Expo web app and real backend ran at `localhost:8081` and `localhost:3000/api/v1` through containerized Playwright MCP. The [T19 assertion script](stage-2.1-ui-followup-revision/t19-header-check.js) selected day and night at 390×844, measured transparent button backgrounds, 1px borders, sun/moon icons, selected text colors, a 44px minimum target, visible keyboard focus, and the bordered transparent “Encontre uma história” pill. The selected accessible radio state followed each theme. The top adult button was absent; the mobile navigation opened and left login. At 1280×800, a discreet footer link opened and left login. Both documents matched their viewport widths. The normal session had no console errors; Chromium logged its existing verbose warning about the login password field outside a form. [Mobile night](stage-2.1-ui-followup-revision/t19-mobile-night.png) and [desktop day](stage-2.1-ui-followup-revision/t19-desktop-day.png) captures were inspected.
+
+Mobile typecheck, lint, and Expo web export passed. The desktop footer link was explicitly accepted by the user as the way to preserve login after removing the top control.
+
 ## Full repository gates
 
 | Command                                                                                                                                        | Outcome                                                           |

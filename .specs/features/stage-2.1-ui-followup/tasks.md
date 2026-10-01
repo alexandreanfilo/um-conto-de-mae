@@ -557,13 +557,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → previous
 **Depends on**: T18
 **Reuses**: Appearance context, supported login route and current accessible radio state.
 **Requirement**: UI21-16, UI21-17, UI21-18
-**Status**: Pending
+**Status**: Complete
 
 **Done when**:
 
-- [ ] Day/night controls have icons, transparent backgrounds, borders, and text/icon selected emphasis at both viewports.
-- [ ] The top adult button is absent, login remains reachable, and the eyebrow shares the header pill treatment.
-- [ ] Live Playwright MCP checks theme, login, focus, 44px controls and both viewports with no regression.
+- [x] Day/night controls have icons, transparent backgrounds, borders, and text/icon selected emphasis at both viewports.
+- [x] The top adult button is absent, login remains reachable, and the eyebrow shares the header pill treatment.
+- [x] Live Playwright MCP checks theme, login, focus, 44px controls and both viewports with no regression.
+
+**Verification**: `t19-header-check.js` passed through the live Expo web app. The selected day/night radios had transparent backgrounds, 1px borders, sun/moon glyphs and distinct accent text; the eyebrow shared that treatment. Both radio targets met 44px, keyboard focus was visible, and 390px/1280px documents had no overflow. The header account button was absent; mobile navigation and the user-approved desktop footer link entered and left login. Mobile lint, typecheck and web export passed. See `docs/validation/stage-2.1-ui-followup.md` and T19 captures.
 
 **Tests**: Playwright MCP against Expo web and real login route; mobile lint/typecheck/web export.
 **Gate**: full

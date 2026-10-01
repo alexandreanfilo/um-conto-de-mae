@@ -187,9 +187,9 @@ The optional public `q` parameter is a single string. The API trims its ends, co
 | UI21-13 | P1: Playback and navigation | T17 | Supported mobile actions and route state verified in T17 |
 | UI21-14 | P1: Playback and navigation | T11–T18 | Web matrix and repository gates passed; independent PASS for web, native runtime pending separately |
 | UI21-15 | Second Stitch review: logo | T23 | Pending supplied logo export |
-| UI21-16 | Second Stitch review: appearance controls | T19 | Pending |
-| UI21-17 | Second Stitch review: adult entry | T19 | Pending |
-| UI21-18 | Second Stitch review: eyebrow | T19 | Pending |
+| UI21-16 | Second Stitch review: appearance controls | T19 | Live day/night controls and accessible state verified; independent verdict pending |
+| UI21-17 | Second Stitch review: adult entry | T19 | Top control removed; mobile nav and approved desktop footer entry verified; independent verdict pending |
+| UI21-18 | Second Stitch review: eyebrow | T19 | Transparent bordered pill verified; independent verdict pending |
 | UI21-19 | Second Stitch review: search icons | T20 | Pending |
 | UI21-20 | Second Stitch review: category pills | T20 | Pending |
 | UI21-21 | Second Stitch review: featured padding | T21 | Pending |

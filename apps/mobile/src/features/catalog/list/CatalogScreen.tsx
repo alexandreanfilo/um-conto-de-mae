@@ -204,6 +204,7 @@ export function CatalogScreen({
               >
                 <ThemeOption
                   accessibilityLabel={ptBR.themeDay}
+                  icon="☀"
                   visibleLabel={wide ? ptBR.themeDay : ptBR.themeDayShort}
                   selected={appearance === 'day'}
                   tokens={tokens}
@@ -211,19 +212,13 @@ export function CatalogScreen({
                 />
                 <ThemeOption
                   accessibilityLabel={ptBR.themeNight}
+                  icon="☾"
                   visibleLabel={wide ? ptBR.themeNight : ptBR.themeNightShort}
                   selected={appearance === 'night'}
                   tokens={tokens}
                   onPress={() => setAppearance('night')}
                 />
               </View>
-              <ActionButton
-                accessibilityLabel={ptBR.adultAccount}
-                compact={!wide}
-                label={wide ? ptBR.adultAccount : '◯'}
-                tokens={tokens}
-                onPress={onAdultAccount}
-              />
             </View>
           </View>
 
@@ -235,9 +230,16 @@ export function CatalogScreen({
             )}
 
             <View style={[styles.welcome, wide && styles.wideWelcome]}>
-              <Text style={[styles.welcomeEyebrow, { color: tokens.accent }]}>
-                {ptBR.findStory}
-              </Text>
+              <View
+                style={[
+                  styles.welcomeEyebrowFrame,
+                  { borderColor: tokens.border },
+                ]}
+              >
+                <Text style={[styles.welcomeEyebrow, { color: tokens.accent }]}>
+                  {ptBR.findStory}
+                </Text>
+              </View>
               <Text
                 accessibilityRole="header"
                 style={[
@@ -464,6 +466,22 @@ export function CatalogScreen({
                 </View>
               </>
             )}
+            {wide && (
+              <Pressable
+                accessibilityRole="link"
+                onPress={onAdultAccount}
+                style={styles.accountFooter}
+              >
+                <Text
+                  style={[
+                    styles.accountFooterText,
+                    { color: tokens.textMuted, fontFamily: tokens.labelFont },
+                  ]}
+                >
+                  {ptBR.adultAccount}
+                </Text>
+              </Pressable>
+            )}
           </View>
         </View>
       </ScrollView>
@@ -631,12 +649,14 @@ function StoryCard({
 
 function ThemeOption({
   accessibilityLabel,
+  icon,
   visibleLabel,
   selected,
   tokens,
   onPress,
 }: {
   accessibilityLabel: string;
+  icon: string;
   visibleLabel: string;
   selected: boolean;
   tokens: ReturnType<typeof useAppearance>['tokens'];
@@ -651,14 +671,23 @@ function ThemeOption({
       onPress={onPress}
       style={[
         styles.themeOption,
-        selected && { backgroundColor: tokens.accent },
+        { borderColor: selected ? tokens.accent : tokens.border },
       ]}
     >
+      <Text
+        accessible={false}
+        style={[
+          styles.themeOptionIcon,
+          { color: selected ? tokens.accent : tokens.textMuted },
+        ]}
+      >
+        {icon}
+      </Text>
       <Text
         style={[
           styles.themeOptionText,
           {
-            color: selected ? tokens.accentText : tokens.textMuted,
+            color: selected ? tokens.accent : tokens.textMuted,
             fontFamily: tokens.labelFont,
           },
         ]}
@@ -767,6 +796,12 @@ const styles = StyleSheet.create({
   },
   actionText: { fontSize: 14, fontWeight: '600' },
   actionIcon: { fontSize: 24, lineHeight: 28 },
+  accountFooter: {
+    alignSelf: 'center',
+    justifyContent: 'center',
+    minHeight: 44,
+  },
+  accountFooterText: { fontSize: 12, textDecorationLine: 'underline' },
   author: { flexShrink: 1, fontSize: 15 },
   brand: { alignItems: 'center', flexDirection: 'row', gap: 12, flexShrink: 1 },
   brandMark: {
@@ -882,18 +917,21 @@ const styles = StyleSheet.create({
   themeOption: {
     alignItems: 'center',
     borderRadius: 999,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 5,
     justifyContent: 'center',
     minHeight: 44,
     minWidth: 44,
     paddingHorizontal: 12,
   },
+  themeOptionIcon: { fontSize: 16, lineHeight: 20 },
   themeOptionText: { fontSize: 12, fontWeight: '600' },
   themeOptions: {
     alignItems: 'center',
-    backgroundColor: 'rgba(128,128,128,0.08)',
     borderRadius: 999,
     flexDirection: 'row',
-    padding: 3,
+    gap: 8,
   },
   welcome: {
     alignItems: 'center',
@@ -912,6 +950,14 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 1.2,
     textTransform: 'uppercase',
+  },
+  welcomeEyebrowFrame: {
+    alignItems: 'center',
+    borderRadius: 999,
+    borderWidth: 1,
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: 16,
   },
   welcomeTitle: {
     fontSize: 25,

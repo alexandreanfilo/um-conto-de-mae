@@ -37,6 +37,7 @@ const emptyFilters: Filters = {
 interface CatalogScreenProps {
   onAdultAccount: () => void;
   onOpenStory: (id: string) => void;
+  onFeaturedStoryChange: (story: StorySummary | null) => void;
   playingStoryId: string | null;
   signedIn: boolean;
   visible: boolean;
@@ -45,6 +46,7 @@ interface CatalogScreenProps {
 export function CatalogScreen({
   onAdultAccount,
   onOpenStory,
+  onFeaturedStoryChange,
   playingStoryId,
   signedIn,
   visible,
@@ -109,6 +111,12 @@ export function CatalogScreen({
       active = false;
     };
   }, [filters, page, search, storyReload]);
+
+  useEffect(() => {
+    onFeaturedStoryChange(
+      status === 'ready' ? (result?.items[0] ?? null) : null,
+    );
+  }, [onFeaturedStoryChange, result, status]);
 
   function submitSearch() {
     const normalized = searchInput.trim().replace(/\s+/gu, ' ');

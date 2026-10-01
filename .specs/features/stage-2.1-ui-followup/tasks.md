@@ -495,13 +495,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → independent veri
 **Depends on**: T15
 **Reuses**: Root `usePlayback()` and existing player route.
 **Requirement**: UI21-05, UI21-06, UI21-12, UI21-14
-**Status**: Planned
+**Status**: Complete
 
 **Done when**:
 
-- [ ] A nonempty catalog shows a paused preview without a media request; empty catalog shows no fabricated dock.
-- [ ] Starting, pausing, seeking and opening player use the same playback owner; loading/error states remain truthful.
-- [ ] Dock avoids search, cards, nav and safe area at both widths; Playwright MCP exercises real HTTP media and route continuity.
+- [x] A nonempty catalog shows a paused preview without a media request; empty catalog shows no fabricated dock.
+- [x] Starting, pausing, seeking and opening player use the same playback owner; loading/error states remain truthful.
+- [x] Dock avoids search, cards and safe area at both widths; Playwright MCP exercises real HTTP media and route continuity. Mobile navigation clearance follows in T17.
+
+**Verification**: Containerized Playwright MCP opened the live catalog at 390×844 and 1280×800. Initial preview made zero media requests; an unmatched query removed it. Playing fetched real detail (HTTP 200) and media (HTTP 206), then a 15-second dock seek updated progress to `0:15 / 10:54`; pause and full-player navigation preserved state. Opening the preview's full player stayed paused. A controlled detail failure showed an error and retry recovered from the real backend. The fixed dock measured 366.6×148px at mobile and 768×148px at desktop; catalog and detail actions remained reachable above it when scrolled. Final captures and checks are in `docs/validation/stage-2.1-ui-followup.md`. Mobile typecheck, lint, and web export passed.
 
 **Tests**: Playwright MCP real media, keyboard and layout checks; mobile typecheck, lint and web build.
 **Gate**: full

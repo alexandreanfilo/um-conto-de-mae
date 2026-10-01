@@ -80,6 +80,8 @@ export const ptBR = {
   audioUnavailable: 'Áudio indisponível',
   audioPlaying: 'Reproduzindo',
   audioPaused: 'Pausado',
+  previewReady: 'Pronto para ouvir',
+  previewUnavailable: 'História indisponível',
   retryAudio: 'Tentar reproduzir novamente',
   playAudio: 'Reproduzir história',
   pauseAudio: 'Pausar história',

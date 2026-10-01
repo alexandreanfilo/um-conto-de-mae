@@ -40,7 +40,7 @@ export function usePlayback() {
   }, [getAdapter]);
 
   const select = useCallback(
-    (story: StoryDetailResponse) => {
+    (story: StoryDetailResponse, autoplay = true) => {
       if (selectedId.current !== story.id) {
         selectedId.current = story.id;
         selectedUrl.current = catalogApi.mediaUrl(story.finalMediaId);
@@ -48,7 +48,7 @@ export function usePlayback() {
         setStatus({ ...initialPlaybackStatus, loading: true });
         getAdapter().load(selectedUrl.current, selectedMetadata.current);
       }
-      void play();
+      if (autoplay) void play();
     },
     [getAdapter, play],
   );

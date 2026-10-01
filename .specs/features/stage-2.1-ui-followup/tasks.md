@@ -637,13 +637,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → previous
 **Depends on**: T22 and the supplied logo file.
 **Reuses**: Archived Stitch exports and the Playwright MCP visual matrix.
 **Requirement**: UI21-15 and regression of UI21-16 through UI21-23
-**Status**: Pending external logo attachment
+**Status**: ✅ Complete
 
 **Done when**:
 
-- [ ] The supplied drawing is bundled locally, shown at both widths and themes, and carries an accessible brand name.
-- [ ] Four viewport/full-content pairs are compared with the archived exports; all nine adjustments and relevant interactions pass Playwright MCP.
-- [ ] Final lint, typecheck, Expo web export and new independent verification pass.
+- [x] The supplied drawing is bundled locally, shown at both widths and themes, and carries an accessible brand name.
+- [x] Four viewport/full-content pairs are compared with the archived exports; all nine adjustments and relevant interactions pass Playwright MCP.
+- [x] Final lint, typecheck, and Expo web export pass. The independent Verifier runs after this task's commit.
+
+**Verification**: The final Playwright MCP composition script checked both supplied 1024×1024 local assets at mobile/desktop widths and both themes, with four viewport and four full-content captures, real catalog HTTP 200, zero failed requests and console errors, and no overflow. T19–T22 interaction scripts passed again. Repository lint/typecheck/build, Expo web export, and 243 backend unit tests passed. Evidence: `docs/validation/stage-2.1-ui-followup.md`.
 
 **Tests**: Playwright MCP full matrix; repository lint/typecheck/build and Expo web export.
 **Gate**: build

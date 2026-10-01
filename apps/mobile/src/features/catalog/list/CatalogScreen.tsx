@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  Image,
   Platform,
   Pressable,
   ScrollView,
@@ -18,6 +19,8 @@ import type {
   StorySummary,
 } from '@story/contracts';
 
+import stitchLogoDay from '../../../../assets/stitch-logo-day.png';
+import stitchLogoNight from '../../../../assets/stitch-logo-night.png';
 import { ptBR } from '../../../locales/pt-BR';
 import { useAppearance } from '../../../theme/AppearanceContext';
 import { catalogApi } from '../../../services/api/client';
@@ -162,19 +165,18 @@ export function CatalogScreen({
             ]}
           >
             <View style={[styles.brand, !wide && styles.mobileBrand]}>
-              <View
-                style={[
-                  styles.brandMark,
-                  !wide && styles.mobileBrandMark,
-                  {
-                    backgroundColor: tokens.surfaceRaised,
-                    borderColor: tokens.border,
-                  },
-                ]}
-              >
-                <Text style={[styles.brandMarkText, { color: tokens.accent }]}>
-                  ✦
-                </Text>
+              <View style={[styles.brandMark, !wide && styles.mobileBrandMark]}>
+                <Image
+                  accessibilityLabel={ptBR.applicationTitle}
+                  accessibilityRole="image"
+                  source={
+                    appearance === 'night' ? stitchLogoNight : stitchLogoDay
+                  }
+                  style={[
+                    styles.brandArtwork,
+                    !wide && styles.mobileBrandArtwork,
+                  ]}
+                />
               </View>
               <Text
                 accessibilityRole="header"
@@ -817,13 +819,19 @@ const styles = StyleSheet.create({
   brand: { alignItems: 'center', flexDirection: 'row', gap: 12, flexShrink: 1 },
   brandMark: {
     alignItems: 'center',
-    borderWidth: 1,
     borderRadius: 18,
     height: 44,
     justifyContent: 'center',
+    overflow: 'hidden',
     width: 44,
   },
-  brandMarkText: { fontSize: 23 },
+  brandArtwork: {
+    height: 76,
+    left: -16,
+    position: 'absolute',
+    top: -12,
+    width: 76,
+  },
   brandTitle: { fontSize: 18, fontWeight: '700' },
   card: {
     borderRadius: 28,
@@ -1038,6 +1046,7 @@ const styles = StyleSheet.create({
   mobileHeader: { minHeight: 64 },
   mobileBrand: { gap: 6 },
   mobileBrandMark: { borderRadius: 10, height: 32, width: 32 },
+  mobileBrandArtwork: { height: 56, left: -12, top: -9, width: 56 },
   mobileBrandTitle: { flexShrink: 1, fontSize: 12 },
   mobileHeaderActions: { gap: 5 },
   mobileWelcomeDescription: { fontSize: 13, lineHeight: 19 },

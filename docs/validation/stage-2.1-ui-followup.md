@@ -174,6 +174,19 @@ The real HTTP integration test is the API evidence for T13. The live Expo web se
 
 **Gate:** `@story/contracts build`, `@story/mobile typecheck`, `@story/mobile lint`, and `@story/mobile build:web` passed on the final T14 code. The preview server responded with 204 for its favicon request during the final normal session.
 
+## T15: Original artwork and motion
+
+**Environment:** Fresh Expo web export and live backend at the T14 URLs, Chromium through Playwright MCP. The [day desktop](stage-2.1-ui-followup-revision/t15-desktop-day.png), [night desktop](stage-2.1-ui-followup-revision/t15-desktop-night.png), and [active mobile](stage-2.1-ui-followup-revision/t15-mobile-active.png) captures show the real `Antônio` story's original fallback illustration. The reference's remote story images remain unapproved prototype assets, so none were assigned to catalog fixtures. The same code-native scene fills each art frame and the dock thumbnail; approved image URLs use `cover` inside the same clipped frame.
+
+| UI21-09/UI21-10/UI21-14 check | Playwright MCP result                                                                                                                                                                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Featured float                | The labeled featured art moved from y=461.92 to y=459.24 over 1.2 seconds. Emulating reduced motion returned it to y=462 and kept it there across 500ms.                                                                                                                       |
+| Active wave                   | After opening the real `Antônio` detail and starting playback, the catalog showed five soundwave bars for the active story. The first bar's computed transform changed from scaleY 0.605 to 1.111 over 300ms. With reduced motion, it stayed at 0.6; pausing removed the bars. |
+| Identity, media, and frame    | The live catalog and detail returned HTTP 200; the actual media stream returned HTTP 206 Partial Content. At 390px, the featured illustration measured 356×184px and document width remained 390px. No Stitch story artwork or fictional title replaced the API identity.      |
+| Console                       | The first animation export warned that `useNativeDriver` is unavailable on web. The implementation now uses the JS driver on web, and the final session reported zero errors or warnings.                                                                                      |
+
+**Gate:** `@story/mobile typecheck`, `@story/mobile lint`, and `@story/mobile build:web` passed after the animation driver correction. Native motion uses the platform accessibility setting and app active state, but a native development build was unavailable for runtime verification.
+
 ## Full repository gates
 
 | Command                                                                                                                                        | Outcome                                                           |

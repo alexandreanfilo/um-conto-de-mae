@@ -37,13 +37,17 @@ const emptyFilters: Filters = {
 interface CatalogScreenProps {
   onAdultAccount: () => void;
   onOpenStory: (id: string) => void;
+  playingStoryId: string | null;
   signedIn: boolean;
+  visible: boolean;
 }
 
 export function CatalogScreen({
   onAdultAccount,
   onOpenStory,
+  playingStoryId,
   signedIn,
+  visible,
 }: CatalogScreenProps) {
   const { width } = useWindowDimensions();
   const wide = width >= 768;
@@ -391,7 +395,9 @@ export function CatalogScreen({
             {status === 'ready' && featuredStory && (
               <>
                 <FeaturedStory
+                  active={visible && featuredStory.id === playingStoryId}
                   appearance={appearance}
+                  float={visible}
                   story={featuredStory}
                   wide={wide}
                   tokens={tokens}
@@ -411,6 +417,7 @@ export function CatalogScreen({
                     <View style={[styles.cards, wide && styles.wideCards]}>
                       {supportingStories.map((story) => (
                         <StoryCard
+                          active={visible && story.id === playingStoryId}
                           appearance={appearance}
                           key={story.id}
                           story={story}
@@ -449,13 +456,17 @@ export function CatalogScreen({
 }
 
 function FeaturedStory({
+  active,
   appearance,
+  float,
   story,
   wide,
   tokens,
   onPress,
 }: {
+  active: boolean;
   appearance: 'day' | 'night';
+  float: boolean;
   story: StorySummary;
   wide: boolean;
   tokens: ReturnType<typeof useAppearance>['tokens'];
@@ -475,8 +486,10 @@ function FeaturedStory({
       ]}
     >
       <StoryArtwork
+        active={active}
         appearance={appearance}
         artworkUrl={story.artworkUrl}
+        float={float}
         label={ptBR.artworkFor(story.title)}
         style={[styles.featuredArtwork, wide && styles.wideFeaturedArtwork]}
       />
@@ -527,12 +540,14 @@ function FeaturedStory({
 }
 
 function StoryCard({
+  active,
   appearance,
   story,
   wide,
   tokens,
   onPress,
 }: {
+  active: boolean;
   appearance: 'day' | 'night';
   story: StorySummary;
   wide: boolean;
@@ -561,6 +576,7 @@ function StoryCard({
       ]}
     >
       <StoryArtwork
+        active={active}
         appearance={appearance}
         artworkUrl={story.artworkUrl}
         label={ptBR.artworkFor(story.title)}

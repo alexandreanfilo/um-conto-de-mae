@@ -475,13 +475,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → independent veri
 **Depends on**: T14
 **Reuses**: Existing fallback artwork, appearance and playback state.
 **Requirement**: UI21-09, UI21-10, UI21-14
-**Status**: Planned
+**Status**: Complete
 
 **Done when**:
 
-- [ ] Art and thumbnails keep the reference aspect/crop without assigning unapproved Stitch story art to fixtures.
-- [ ] Float/wave effects animate only in their applicable states and stop for reduced motion.
-- [ ] Playwright MCP checks day/night cards, missing-art fallback, animation frames and real story identity.
+- [x] Art and thumbnails keep the reference aspect/crop without assigning unapproved Stitch story art to fixtures.
+- [x] Float/wave effects animate only in their applicable states and stop for reduced motion.
+- [x] Playwright MCP checks day/night cards, missing-art fallback, animation frames and real story identity.
+
+**Verification**: The existing original boat scene fills the featured frame, cards, and dock thumbnail while remote Stitch prototype art remains unused. Containerized Playwright MCP observed featured-art movement from y=461.92 to 459.24, a stable y=462 under reduced motion, five active wave bars changing transform during real audio playback, stable bars under reduced motion, and zero wave bars after pause. Real catalog/detail and audio requests returned HTTP 200/206. Day/night desktop and active mobile captures are saved in `docs/validation/stage-2.1-ui-followup-revision/`; the final session had zero browser console errors or warnings. Mobile typecheck, lint, and web export passed.
 
 **Tests**: Playwright MCP visual/content/motion check; mobile typecheck, lint and web build.
 **Gate**: full

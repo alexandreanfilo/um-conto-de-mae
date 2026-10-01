@@ -61,7 +61,11 @@ function AppContent() {
               setSelectedStoryId(id);
               setScreen('detail');
             }}
+            playingStoryId={
+              playback.status.playing ? (selectedStory?.id ?? null) : null
+            }
             signedIn={signedIn}
+            visible={screen === 'catalog'}
           />
         </View>
         {screen === 'login' && (

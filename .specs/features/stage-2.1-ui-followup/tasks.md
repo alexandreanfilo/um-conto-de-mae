@@ -617,13 +617,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → previous
 **Depends on**: T21
 **Reuses**: One app-level `usePlayback` owner and appearance context.
 **Requirement**: UI21-22, UI21-05, UI21-06
-**Status**: Pending
+**Status**: ✅ Complete
 
 **Done when**:
 
-- [ ] Dock layout follows the requested progress/content hierarchy, is shorter than the prior 148px mobile dock, and clears navigation/story controls.
-- [ ] Seek, play/pause, preview and full-player actions keep real media state; the toggle changes the shared appearance.
-- [ ] Playwright MCP verifies real HTTP 206 media, progress, route continuity, focus and both viewport sizes.
+- [x] Dock layout follows the requested progress/content hierarchy, is shorter than the prior 148px mobile dock, and clears navigation/story controls.
+- [x] Seek, play/pause, preview and full-player actions keep real media state; the toggle changes the shared appearance.
+- [x] Playwright MCP verifies real HTTP 206 media, progress, route continuity, focus and both viewport sizes.
+
+**Verification**: The live Playwright MCP check measured a 101px dock at 390px and 1280px, correct top progress and control order, 44px targets, clear mobile navigation, white-to-yellow gradient, paused preview, shared appearance, real HTTP 206 media, 15-second seek, pause, full-player route continuity, and zero console errors. Mobile lint, typecheck, and Expo web export passed. Evidence: `docs/validation/stage-2.1-ui-followup.md` and `stage-2.1-ui-followup-revision/t22-dock-check.js`.
 
 **Tests**: Playwright MCP against Expo web and real media; mobile lint/typecheck/web export.
 **Gate**: full

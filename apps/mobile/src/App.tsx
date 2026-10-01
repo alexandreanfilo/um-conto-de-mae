@@ -78,7 +78,7 @@ function AppContent() {
   const dockVisible = Boolean(
     dockStory && (screen === 'catalog' || screen === 'detail'),
   );
-  const routeBottom = (dockVisible ? 164 : 0) + (mobile ? 72 : 0);
+  const routeBottom = (dockVisible ? 124 : 0) + (mobile ? 72 : 0);
 
   async function activatePreview(autoplay: boolean) {
     if (!featuredStory || previewLoading) return;

@@ -597,13 +597,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → previous
 **Depends on**: T20
 **Reuses**: Existing Catalog ordering and `pageSize` contract.
 **Requirement**: UI21-11, UI21-21, UI21-23
-**Status**: Pending
+**Status**: Complete
 
 **Done when**:
 
-- [ ] Featured image/copy have visible spacing from the frame border at mobile and desktop widths.
-- [ ] At most six recent supporting stories appear under a centered bordered title, with no pagination controls.
-- [ ] The API request uses `page=1&pageSize=7`; Playwright MCP verifies real ordering, category/search continuity, and empty states.
+- [x] Featured image/copy have visible spacing from the frame border at mobile and desktop widths.
+- [x] At most six recent supporting stories appear under a centered bordered title, with no pagination controls.
+- [x] The API request uses `page=1&pageSize=7`; Playwright MCP verifies real ordering, category/search continuity, and empty states.
+
+**Verification**: `t21-recent-stories-check.js` passed against the real Catalog API. The request used `page=1&pageSize=7`, and response dates descended; six supporting card labels matched response items 2–7. The featured art had a 13px inset at both widths, the supporting heading was centered in a transparent bordered pill, and no pagination controls rendered despite an eighth eligible story. Search and category composition retained the seven-item request and showed the real empty state. Zero console errors and no mobile overflow. Mobile lint, typecheck and export passed; see the T21 validation section and captures.
 
 **Tests**: Playwright MCP against Expo web and real Catalog API; mobile lint/typecheck/web export.
 **Gate**: full

@@ -64,7 +64,6 @@ export function CatalogScreen({
   const [categoryError, setCategoryError] = useState(false);
   const [categoryReload, setCategoryReload] = useState(0);
   const [filters, setFilters] = useState<Filters>(emptyFilters);
-  const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [result, setResult] = useState<StoryListResponse | null>(null);
@@ -95,7 +94,8 @@ export function CatalogScreen({
     setStatus('loading');
     void catalogApi
       .stories({
-        page,
+        page: 1,
+        pageSize: 7,
         emotion: filters.EMOTION ?? undefined,
         timeOfDay: filters.TIME_OF_DAY ?? undefined,
         classicCharacter: filters.CLASSIC_CHARACTER ?? undefined,
@@ -115,7 +115,7 @@ export function CatalogScreen({
     return () => {
       active = false;
     };
-  }, [filters, page, search, storyReload]);
+  }, [filters, search, storyReload]);
 
   useEffect(() => {
     onFeaturedStoryChange(
@@ -127,30 +127,23 @@ export function CatalogScreen({
     const normalized = searchInput.trim().replace(/\s+/gu, ' ');
     setSearchInput(normalized);
     setSearch(normalized);
-    setPage(1);
   }
 
   function clearSearch() {
     setSearchInput('');
     setSearch('');
-    setPage(1);
   }
 
   function selectFilter(dimension: CategoryDimension, slug: string | null) {
     setFilters((current) => ({ ...current, [dimension]: slug }));
-    setPage(1);
   }
 
   function clearFilters() {
     setFilters(emptyFilters);
-    setPage(1);
   }
 
-  const pageCount = result
-    ? Math.max(1, Math.ceil(result.total / result.pageSize))
-    : 1;
   const featuredStory = result?.items[0];
-  const supportingStories = result?.items.slice(1) ?? [];
+  const supportingStories = result?.items.slice(1, 7) ?? [];
   const welcome = appearance === 'night' ? ptBR.nightWelcome : ptBR.dayWelcome;
   const welcomeParts = welcome.split(ptBR.welcomeHighlight);
 
@@ -449,18 +442,25 @@ export function CatalogScreen({
                 />
                 {supportingStories.length > 0 && (
                   <View style={styles.supportingSection}>
-                    <Text
-                      accessibilityRole="header"
+                    <View
                       style={[
-                        styles.supportingTitle,
-                        {
-                          color: tokens.text,
-                          fontFamily: editorialHeadingFont,
-                        },
+                        styles.supportingTitleFrame,
+                        { borderColor: tokens.border },
                       ]}
                     >
-                      {ptBR.moreStories}
-                    </Text>
+                      <Text
+                        accessibilityRole="header"
+                        style={[
+                          styles.supportingTitle,
+                          {
+                            color: tokens.accent,
+                            fontFamily: tokens.labelFont,
+                          },
+                        ]}
+                      >
+                        {ptBR.moreStories}
+                      </Text>
+                    </View>
                     <View style={[styles.cards, wide && styles.wideCards]}>
                       {supportingStories.map((story) => (
                         <StoryCard
@@ -476,23 +476,6 @@ export function CatalogScreen({
                     </View>
                   </View>
                 )}
-                <View style={styles.pagination}>
-                  <ActionButton
-                    disabled={page <= 1}
-                    label={ptBR.previousPage}
-                    tokens={tokens}
-                    onPress={() => setPage((value) => value - 1)}
-                  />
-                  <Text style={{ color: tokens.textMuted }}>
-                    {ptBR.pageLabel(page, pageCount)}
-                  </Text>
-                  <ActionButton
-                    disabled={page >= pageCount}
-                    label={ptBR.nextPage}
-                    tokens={tokens}
-                    onPress={() => setPage((value) => value + 1)}
-                  />
-                </View>
               </>
             )}
             {wide && (
@@ -874,11 +857,13 @@ const styles = StyleSheet.create({
   featuredCard: {
     borderRadius: 28,
     borderWidth: 1,
+    gap: 12,
     overflow: 'hidden',
+    padding: 12,
     shadowOffset: { width: 0, height: 16 },
     shadowRadius: 28,
   },
-  featuredCopy: { flex: 1, gap: 10, minWidth: 0, padding: 18 },
+  featuredCopy: { flex: 1, gap: 10, minWidth: 0, padding: 8 },
   featuredDescription: { fontSize: 16, lineHeight: 24 },
   featuredTitle: { fontSize: 24, fontWeight: '700', lineHeight: 31 },
   featuredArtwork: { height: 184 },
@@ -906,13 +891,6 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     paddingBottom: 120,
     paddingHorizontal: 16,
-  },
-  pagination: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 16,
-    justifyContent: 'center',
-    paddingVertical: 20,
   },
   signedIn: { fontSize: 13, textAlign: 'right' },
   shell: {
@@ -981,7 +959,22 @@ const styles = StyleSheet.create({
     width: 2,
   },
   supportingSection: { gap: 18 },
-  supportingTitle: { fontSize: 23, fontWeight: '700' },
+  supportingTitle: {
+    fontSize: 13,
+    fontWeight: '700',
+    letterSpacing: 1.2,
+    textAlign: 'center',
+    textTransform: 'uppercase',
+  },
+  supportingTitleFrame: {
+    alignItems: 'center',
+    alignSelf: 'center',
+    borderRadius: 999,
+    borderWidth: 1,
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: 18,
+  },
   themeOption: {
     alignItems: 'center',
     borderRadius: 999,

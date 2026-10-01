@@ -39,7 +39,7 @@ export const ptBR = {
   featuredStory: 'História em destaque',
   featuredDescription:
     'Um convite para imaginar, sonhar e compartilhar um momento especial.',
-  moreStories: 'Mais histórias para descobrir',
+  moreStories: 'Mais histórias pra descobrir',
   themeDay: 'Modo diurno',
   themeNight: 'Modo noturno',
   themeDayShort: 'Dia',

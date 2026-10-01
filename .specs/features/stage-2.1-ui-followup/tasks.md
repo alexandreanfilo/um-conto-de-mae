@@ -577,13 +577,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → previous
 **Depends on**: T19
 **Reuses**: Existing typed search and category API, state and accessible labels.
 **Requirement**: UI21-19, UI21-20
-**Status**: Pending
+**Status**: Complete
 
 **Done when**:
 
-- [ ] Search has one left decorative mic and a right actionable magnifier with the requested visual roles.
-- [ ] Category selection emphasizes border/text without filling chips; Enter/button and filter requests still use the real API.
-- [ ] Playwright MCP verifies style, accessibility tree, real request, empty state and both viewport widths.
+- [x] Search has one left decorative mic and a right actionable magnifier with the requested visual roles.
+- [x] Category selection emphasizes border/text without filling chips; Enter/button and filter requests still use the real API.
+- [x] Playwright MCP verifies style, accessibility tree, real request, empty state and both viewport widths.
+
+**Verification**: `t20-search-check.js` passed through live Expo web and the real Catalog API. It measured the left 44×44px yellow gradient mic, right 44×44px light magnifier, transparent chips with selected border/text emphasis and `aria-pressed=true`. Enter and button searches returned HTTP 200, including a combined category query and empty/clear flow. Mobile and desktop captures showed no overflow; the script recorded zero console errors. Mobile lint, typecheck and export passed.
 
 **Tests**: Playwright MCP against Expo web and real Catalog API; mobile lint/typecheck/web export.
 **Gate**: full

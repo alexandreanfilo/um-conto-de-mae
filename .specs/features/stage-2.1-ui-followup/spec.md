@@ -190,8 +190,8 @@ The optional public `q` parameter is a single string. The API trims its ends, co
 | UI21-16 | Second Stitch review: appearance controls | T19 | Live day/night controls and accessible state verified; independent verdict pending |
 | UI21-17 | Second Stitch review: adult entry | T19 | Top control removed; mobile nav and approved desktop footer entry verified; independent verdict pending |
 | UI21-18 | Second Stitch review: eyebrow | T19 | Transparent bordered pill verified; independent verdict pending |
-| UI21-19 | Second Stitch review: search icons | T20 | Pending |
-| UI21-20 | Second Stitch review: category pills | T20 | Pending |
+| UI21-19 | Second Stitch review: search icons | T20 | Left gradient microphone and right named magnifier verified with real search; independent verdict pending |
+| UI21-20 | Second Stitch review: category pills | T20 | Transparent selected/unselected chips and real filter verified; independent verdict pending |
 | UI21-21 | Second Stitch review: featured padding | T21 | Pending |
 | UI21-22 | Second Stitch review: playback dock | T22 | Pending |
 | UI21-23 | Second Stitch review: recent stories | T21 | Pending |

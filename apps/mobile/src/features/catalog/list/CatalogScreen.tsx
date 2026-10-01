@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -8,6 +9,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import type { ViewStyle } from 'react-native';
 
 import type {
   CategoryDimension,
@@ -70,6 +72,7 @@ export function CatalogScreen({
     'loading',
   );
   const [storyReload, setStoryReload] = useState(0);
+  const [searchFocused, setSearchFocused] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -276,12 +279,25 @@ export function CatalogScreen({
                 },
               ]}
             >
-              <Text
+              <View
                 accessible={false}
-                style={[styles.promptIcon, { color: tokens.accent }]}
+                pointerEvents="none"
+                testID="search-microphone"
+                style={[
+                  styles.promptMicrophone,
+                  { backgroundColor: '#FFC85E' },
+                  Platform.OS === 'web' &&
+                    ({
+                      backgroundImage:
+                        'linear-gradient(135deg, #FFF2A8 0%, #FFD15E 52%, #F3A746 100%)',
+                    } as ViewStyle),
+                ]}
               >
-                ✦
-              </Text>
+                <View style={styles.microphoneHead} />
+                <View style={styles.microphoneArc} />
+                <View style={styles.microphoneStem} />
+                <View style={styles.microphoneBase} />
+              </View>
               <TextInput
                 accessibilityLabel={ptBR.searchStories}
                 enterKeyHint="search"
@@ -301,20 +317,33 @@ export function CatalogScreen({
                 ]}
                 value={searchInput}
               />
-              <Text
-                accessible={false}
-                style={[styles.promptMic, { color: tokens.textMuted }]}
-              >
-                🎙
-              </Text>
-              <ActionButton
+              <Pressable
                 accessibilityLabel={ptBR.searchStories}
-                compact
-                icon
-                label="⌕"
-                tokens={tokens}
+                accessibilityRole="button"
+                onBlur={() => setSearchFocused(false)}
+                onFocus={() => setSearchFocused(true)}
                 onPress={submitSearch}
-              />
+                style={[
+                  styles.searchButton,
+                  {
+                    backgroundColor: tokens.surface,
+                    borderColor: searchFocused ? tokens.accent : tokens.border,
+                    borderWidth: searchFocused ? 3 : 1,
+                  },
+                ]}
+              >
+                <View
+                  accessible={false}
+                  style={[styles.searchLens, { borderColor: tokens.accent }]}
+                />
+                <View
+                  accessible={false}
+                  style={[
+                    styles.searchHandle,
+                    { backgroundColor: tokens.accent },
+                  ]}
+                />
+              </Pressable>
             </View>
 
             {categoryError && (
@@ -765,7 +794,6 @@ function FilterButton({
       style={[
         styles.filterButton,
         {
-          backgroundColor: selected ? tokens.accent : tokens.surface,
           borderColor: selected ? tokens.accent : tokens.border,
         },
       ]}
@@ -774,7 +802,7 @@ function FilterButton({
         style={[
           styles.filterText,
           {
-            color: selected ? tokens.accentText : tokens.text,
+            color: selected ? tokens.accent : tokens.text,
             fontFamily: tokens.labelFont,
           },
         ]}
@@ -909,9 +937,49 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.09,
     shadowRadius: 20,
   },
-  promptIcon: { fontSize: 22 },
+  promptMicrophone: {
+    alignItems: 'center',
+    borderRadius: 12,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
+  },
   promptText: { flex: 1, fontSize: 14, minWidth: 0 },
-  promptMic: { fontSize: 20 },
+  microphoneHead: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 5,
+    height: 12,
+    width: 7,
+  },
+  microphoneArc: {
+    borderBottomWidth: 2,
+    borderColor: '#FFFFFF',
+    borderLeftWidth: 2,
+    borderRightWidth: 2,
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8,
+    height: 8,
+    marginTop: -2,
+    width: 15,
+  },
+  microphoneStem: { backgroundColor: '#FFFFFF', height: 4, width: 2 },
+  microphoneBase: { backgroundColor: '#FFFFFF', height: 2, width: 10 },
+  searchButton: {
+    alignItems: 'center',
+    borderRadius: 12,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
+  },
+  searchLens: { borderRadius: 8, borderWidth: 2, height: 15, width: 15 },
+  searchHandle: {
+    borderRadius: 2,
+    height: 8,
+    marginLeft: 16,
+    marginTop: -2,
+    transform: [{ rotate: '-45deg' }],
+    width: 2,
+  },
   supportingSection: { gap: 18 },
   supportingTitle: { fontSize: 23, fontWeight: '700' },
   themeOption: {

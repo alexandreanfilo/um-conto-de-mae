@@ -227,6 +227,10 @@ The exported Expo web app and real backend ran at `localhost:8081` and `localhos
 
 Mobile typecheck, lint, and Expo web export passed. The desktop footer link was explicitly accepted by the user as the way to preserve login after removing the top control.
 
+## T20: Search capsule and category pills
+
+The [T20 Playwright MCP script](stage-2.1-ui-followup-revision/t20-search-check.js) ran against the exported Expo web app and real Catalog API. At 390×844, it found exactly one decorative microphone on the left, with a computed 135° yellow gradient, 44×44px rounded-square bounds, and no button role. The right named search button was 44×44px with a light surface and accent magnifier. Unselected and selected category chips both had transparent backgrounds; the selected chip changed its border/text to the accent and exposed `aria-pressed=true`. Enter submitted `q=piquenique` with `emotion=playful` to the real API and returned zero; removing the filter restored the result. The visible magnifier submitted a second unmatched query and the localized empty/clear flow worked. The page widths stayed 390px and 1280px, and the session reported zero console errors. [Mobile](stage-2.1-ui-followup-revision/t20-mobile-day.png) and [desktop](stage-2.1-ui-followup-revision/t20-desktop-day.png) captures were inspected. Mobile lint, typecheck and Expo web export passed.
+
 ## Full repository gates
 
 | Command                                                                                                                                        | Outcome                                                           |

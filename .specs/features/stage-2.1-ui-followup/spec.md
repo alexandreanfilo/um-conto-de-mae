@@ -166,7 +166,7 @@ The optional public `q` parameter is a single string. The API trims its ends, co
 | UI21-08 | P1: Match four compositions | T11, T17 | T11 responsive proportions verified; final fidelity pending T17 |
 | UI21-09 | P1: Match four compositions | T12, T15 | T12 ambient and pointer motion verified; artwork motion pending T15 |
 | UI21-10 | P1: Match four compositions | T15 | Planned |
-| UI21-11 | P1: Search existing catalog | T13, T14 | T13 API, contract, and tests verified; capsule pending T14 |
+| UI21-11 | P1: Search existing catalog | T13, T14 | T13 API and T14 live capsule verified; final regression pending T17 |
 | UI21-12 | P1: Playback and navigation | T16 | Planned |
 | UI21-13 | P1: Playback and navigation | T17 | Planned |
 | UI21-14 | P1: Playback and navigation | T11–T17 | T11 layout and T12 motion checks verified; full matrix pending |

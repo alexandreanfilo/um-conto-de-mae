@@ -4,6 +4,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   useWindowDimensions,
   View,
 } from 'react-native';
@@ -54,6 +55,8 @@ export function CatalogScreen({
   const [categoryReload, setCategoryReload] = useState(0);
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [page, setPage] = useState(1);
+  const [searchInput, setSearchInput] = useState('');
+  const [search, setSearch] = useState('');
   const [result, setResult] = useState<StoryListResponse | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(
     'loading',
@@ -85,6 +88,7 @@ export function CatalogScreen({
         emotion: filters.EMOTION ?? undefined,
         timeOfDay: filters.TIME_OF_DAY ?? undefined,
         classicCharacter: filters.CLASSIC_CHARACTER ?? undefined,
+        q: search || undefined,
       })
       .then(
         (value) => {
@@ -100,7 +104,20 @@ export function CatalogScreen({
     return () => {
       active = false;
     };
-  }, [filters, page, storyReload]);
+  }, [filters, page, search, storyReload]);
+
+  function submitSearch() {
+    const normalized = searchInput.trim().replace(/\s+/gu, ' ');
+    setSearchInput(normalized);
+    setSearch(normalized);
+    setPage(1);
+  }
+
+  function clearSearch() {
+    setSearchInput('');
+    setSearch('');
+    setPage(1);
+  }
 
   function selectFilter(dimension: CategoryDimension, slug: string | null) {
     setFilters((current) => ({ ...current, [dimension]: slug }));
@@ -235,7 +252,6 @@ export function CatalogScreen({
             </View>
 
             <View
-              accessibilityLabel={ptBR.findStory}
               style={[
                 styles.prompt,
                 {
@@ -244,17 +260,42 @@ export function CatalogScreen({
                 },
               ]}
             >
-              <Text style={[styles.promptIcon, { color: tokens.accent }]}>
+              <Text
+                accessible={false}
+                style={[styles.promptIcon, { color: tokens.accent }]}
+              >
                 ✦
               </Text>
-              <Text
+              <TextInput
+                accessibilityLabel={ptBR.searchStories}
+                enterKeyHint="search"
+                onChangeText={(value) =>
+                  setSearchInput(Array.from(value).slice(0, 100).join(''))
+                }
+                onSubmitEditing={submitSearch}
+                placeholder={ptBR.searchPlaceholder}
+                placeholderTextColor={tokens.textMuted}
+                returnKeyType="search"
                 style={[
                   styles.promptText,
-                  { color: tokens.textMuted, fontFamily: tokens.bodyFont },
+                  { color: tokens.text, fontFamily: tokens.bodyFont },
                 ]}
+                value={searchInput}
+              />
+              <Text
+                accessible={false}
+                style={[styles.promptMic, { color: tokens.textMuted }]}
               >
-                {ptBR.findStory}
+                🎙
               </Text>
+              <ActionButton
+                accessibilityLabel={ptBR.searchStories}
+                compact
+                icon
+                label="⌕"
+                tokens={tokens}
+                onPress={submitSearch}
+              />
             </View>
 
             {categoryError && (
@@ -337,6 +378,13 @@ export function CatalogScreen({
                   tokens={tokens}
                   onPress={clearFilters}
                 />
+                {search.length > 0 && (
+                  <ActionButton
+                    label={ptBR.clearSearch}
+                    tokens={tokens}
+                    onPress={clearSearch}
+                  />
+                )}
               </View>
             )}
 
@@ -584,6 +632,7 @@ function ActionButton({
   accessibilityLabel,
   compact = false,
   disabled = false,
+  icon = false,
   label,
   tokens,
   onPress,
@@ -591,6 +640,7 @@ function ActionButton({
   accessibilityLabel?: string;
   compact?: boolean;
   disabled?: boolean;
+  icon?: boolean;
   label: string;
   tokens: ReturnType<typeof useAppearance>['tokens'];
   onPress: () => void;
@@ -612,6 +662,7 @@ function ActionButton({
       <Text
         style={[
           styles.actionText,
+          icon && styles.actionIcon,
           { color: tokens.accentText, fontFamily: tokens.labelFont },
         ]}
       >
@@ -674,6 +725,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 22,
   },
   actionText: { fontSize: 14, fontWeight: '600' },
+  actionIcon: { fontSize: 24, lineHeight: 28 },
   author: { flexShrink: 1, fontSize: 15 },
   brand: { alignItems: 'center', flexDirection: 'row', gap: 12, flexShrink: 1 },
   brandMark: {
@@ -782,7 +834,8 @@ const styles = StyleSheet.create({
     shadowRadius: 20,
   },
   promptIcon: { fontSize: 22 },
-  promptText: { fontSize: 14 },
+  promptText: { flex: 1, fontSize: 14, minWidth: 0 },
+  promptMic: { fontSize: 20 },
   supportingSection: { gap: 18 },
   supportingTitle: { fontSize: 23, fontWeight: '700' },
   themeOption: {

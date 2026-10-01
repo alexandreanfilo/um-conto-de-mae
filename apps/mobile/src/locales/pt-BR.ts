@@ -25,6 +25,9 @@ export const ptBR = {
   loginUnavailable: 'Não foi possível entrar agora. Tente novamente.',
   signedIn: 'Acesso do responsável ativo',
   findStory: 'Encontre uma história',
+  searchPlaceholder: 'Busque pelo nome ou pela história',
+  searchStories: 'Buscar histórias',
+  clearSearch: 'Limpar busca',
   dayWelcome: 'Bom dia. Que história vai acolher o seu coração hoje?',
   nightWelcome:
     'Feche os olhos. Que história vai acolher o seu coração esta noite?',
@@ -47,7 +50,7 @@ export const ptBR = {
   filtersLoading: 'Carregando filtros…',
   allCategories: 'Todas',
   clearFilters: 'Limpar filtros',
-  catalogEmpty: 'Nenhuma história encontrada com estes filtros.',
+  catalogEmpty: 'Nenhuma história encontrada para esta busca ou filtro.',
   previousPage: 'Anterior',
   nextPage: 'Próxima',
   pageLabel: (page: number, total: number) => `Página ${page} de ${total}`,

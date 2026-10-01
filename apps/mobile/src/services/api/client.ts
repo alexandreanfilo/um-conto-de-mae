@@ -5,16 +5,9 @@ import type {
   LoginResponse,
   PublicCategoriesResponse,
   StoryDetailResponse,
+  StoryListQueryParams,
   StoryListResponse,
 } from '@story/contracts';
-
-export interface StoryFilters {
-  page?: number;
-  pageSize?: number;
-  emotion?: string;
-  timeOfDay?: string;
-  classicCharacter?: string;
-}
 
 export class ApiClientError extends Error {
   constructor(
@@ -57,7 +50,7 @@ export function createApiClient(
         body: JSON.stringify(body),
       }),
     categories: () => request<PublicCategoriesResponse>('/categories'),
-    stories: (filters: StoryFilters = {}) => {
+    stories: (filters: StoryListQueryParams = {}) => {
       const params = new URLSearchParams();
       const values: Record<string, string | number | undefined> = {
         page: filters.page,
@@ -65,6 +58,7 @@ export function createApiClient(
         emotion: filters.emotion,
         timeOfDay: filters.timeOfDay,
         classicCharacter: filters.classicCharacter,
+        q: filters.q,
       };
       for (const [key, value] of Object.entries(values)) {
         if (value !== undefined) params.set(key, String(value));

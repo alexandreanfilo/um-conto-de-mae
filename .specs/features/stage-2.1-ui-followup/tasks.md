@@ -455,13 +455,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → independent veri
 **Depends on**: T13
 **Reuses**: Current list state and typed API.
 **Requirement**: UI21-11, UI21-14
-**Status**: Planned
+**Status**: Complete
 
 **Done when**:
 
-- [ ] Enter and submit issue real `q` requests with current filters; paging persists the query and a new submission resets to page 1.
-- [ ] Empty and failure states expose localized clear/retry paths; no fake story, voice action or generated result appears.
-- [ ] Playwright MCP exercises matching, no-match, combined filters, paging, controlled failure and keyboard behavior.
+- [x] Enter and submit issue real `q` requests with current filters; paging persists the query and a new submission resets to page 1.
+- [x] Empty and failure states expose localized clear/retry paths; no fake story, voice action or generated result appears.
+- [x] Playwright MCP exercises matching, no-match, combined filters, paging, controlled failure and keyboard behavior.
+
+**Verification**: Containerized Playwright MCP exercised the exported Expo web app with the rebuilt live Catalog API. Real HTTP 200 responses covered Enter submission, button submission, matching and unmatched terms, category composition, clearing the query, retry after a controlled failure, and preserving the query after detail/back navigation. A supplemental controlled 13-result response exercised page 2 and reset to page 1; backend real pagination is covered by T13 integration. At 390×844 and 1280×800 the search action measured 44×48px and the document had no horizontal overflow. Normal navigation logged zero console errors or warnings. Mobile typecheck, lint and web export passed. Detailed evidence and captures are in `docs/validation/stage-2.1-ui-followup.md`.
 
 **Tests**: Playwright MCP live search/API and controlled failure checks; mobile typecheck, lint and web build.
 **Gate**: full

@@ -7,7 +7,7 @@ Implement these tasks with the `tlc-spec-driven` skill: activate it by name and 
 ---
 
 **Design**: `.specs/features/stage-2.1-ui-followup/design.md`
-**Status**: T1–T10 are historical completions; T11–T17 implementation and T18 verifier-gap evidence are complete. Independent re-verification is pending.
+**Status**: T1–T10 are historical completions; T11–T18 and independent re-verification are complete for the Expo web scope.
 
 ## Test Coverage Matrix
 
@@ -382,7 +382,7 @@ Phase 5: T9 → T10
 
 ## Reopened execution: Stitch fidelity
 
-The previous T1–T10 results and validation remain historical evidence. These tasks implement the revised criteria in [spec.md](./spec.md) and are incomplete until their own verification is recorded. One atomic Conventional Commit per task; run the independent Verifier after T17. Do not close this feature based on the archived PASS.
+The previous T1–T10 results and validation remain historical evidence. These tasks implement the revised criteria in [spec.md](./spec.md). Each task has an atomic Conventional Commit. The first independent Verifier ran after T17 and reported two evidence gaps; T18 resolved them, and the second independent report records PASS in [validation.md](./validation.md).
 
 ```text
 T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → independent re-verification
@@ -515,7 +515,7 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → independ
 **Depends on**: T16
 **Reuses**: Current routes, appearance state and archived Stitch references.
 **Requirement**: UI21-07, UI21-08, UI21-13, UI21-14
-**Status**: Complete; independent verification pending
+**Status**: Complete; independent verification PASS
 
 **Done when**:
 
@@ -535,7 +535,7 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → independ
 **Depends on**: T17 and the first independent Verifier report.
 **Reuses**: Running Expo web app, real Catalog response, original fallback, and Playwright MCP session.
 **Requirement**: UI21-04, UI21-10
-**Status**: Complete; independent re-verification pending
+**Status**: Complete; independent re-verification PASS
 
 **Done when**:
 

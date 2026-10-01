@@ -2,7 +2,7 @@
 
 **Parent feature:** [Stage 2 Listening](../stage-2-listening/spec.md)
 **Reference source:** Google Stitch project `7311711338158675536`; screenshots and exported HTML for all four confirmed screens are copied under `references/`. See [reference-audit.md](./reference-audit.md).
-**Status:** Reopened on 2026-09-30; revised fidelity requirements await implementation and independent verification. The previous PASS is archived in [validation-initial.md](./validation-initial.md).
+**Status:** Revised Expo web requirements implemented and independently verified PASS on 2026-10-01 in [validation.md](./validation.md). The earlier PASS and first revised FAIL are archived in [validation-initial.md](./validation-initial.md) and [validation-revision-initial.md](./validation-revision-initial.md).
 
 ## Problem Statement
 
@@ -13,10 +13,10 @@ The Stage 2 listening flows work. The first Stage 2.1 delivery passed its then-c
 - [x] Deliver the first responsive day/night catalog, detail, player, and dock revision under the original criteria.
 - [x] Keep real catalog and playback behavior available through the redesigned screens, including persistent compact playback during catalog/detail navigation.
 - [x] Verify the original affected flows in a running Expo web app through Playwright MCP at mobile and desktop viewports.
-- [ ] Match the four exported Stitch compositions at full-page desktop and mobile sizes, including hierarchy, typography, artwork, glass, glows, background, and dock placement.
-- [ ] Implement the reference's observable motion with reduced-motion behavior and platform-appropriate fallbacks.
-- [ ] Make the visible search capsule query the real published catalog and retain filters, pagination, and explicit empty/error states.
-- [ ] Reverify the changed UI and search API against the live backend, then obtain a new independent verdict.
+- [x] Match the four exported Stitch compositions at full-page desktop and mobile sizes, including hierarchy, typography, artwork, glass, glows, background, and dock placement, with the documented original artwork and supported-navigation substitutions.
+- [x] Implement the reference's observable motion with reduced-motion behavior and platform-appropriate fallbacks within the verified web scope.
+- [x] Make the visible search capsule query the real published catalog and retain filters, pagination, and explicit empty/error states.
+- [x] Reverify the changed UI and search API against the live backend, then obtain a new independent verdict.
 
 ## Out of Scope
 
@@ -159,19 +159,19 @@ The optional public `q` parameter is a single string. The API trims its ends, co
 | UI21-01 | P1: Browse stories in Stitch visual system | T4, T11 | Reverified in T11 with live catalog and filter navigation |
 | UI21-02 | P1: Browse stories in Stitch visual system | T4, T11 | Reverified in T11 at 390px without horizontal overflow |
 | UI21-03 | P1: Switch between day/night appearances | T2–T7 | Verified |
-| UI21-04 | P1: Switch between day/night appearances | T1, T3, T18 | Mobile and desktop role-specific fonts measured in T18; independent re-verification pending |
+| UI21-04 | P1: Switch between day/night appearances | T1, T3, T18 | Mobile and desktop role-specific fonts measured in T18; independent PASS |
 | UI21-05 | P1: Keep playback available while browsing | T6–T7, T16 | Reverified in T16 with paused preview, real playback, seek, and route continuity |
 | UI21-06 | P1: Keep playback available while browsing | T7, T16 | Reverified in T16 with live media and single playback owner |
 | UI21-07 | P2: Preserve adult and accessibility flows | T4–T10, T17 | Reverified in T17 with mobile nav, real 401 login, focus and control bounds |
 | UI21-08 | P1: Match four compositions | T11, T17 | Four revised capture pairs reviewed in T17; approved story art remains unavailable |
-| UI21-09 | P1: Match four compositions | T12, T15 | Ambient, pointer, artwork float, and active wave verified; final comparison pending T17 |
-| UI21-10 | P1: Match four compositions | T15, T18 | Original fallback and controlled approved-image fixture verified in T18; independent re-verification pending |
-| UI21-11 | P1: Search existing catalog | T13, T14 | T13 API and T14 live capsule verified; final regression pending T17 |
-| UI21-12 | P1: Playback and navigation | T16 | T16 preview and floating dock verified; final nav clearance pending T17 |
+| UI21-09 | P1: Match four compositions | T12, T15 | Ambient, pointer, artwork float, and active wave verified; independent PASS |
+| UI21-10 | P1: Match four compositions | T15, T18 | Original fallback and controlled approved-image fixture verified in T18; independent PASS |
+| UI21-11 | P1: Search existing catalog | T13, T14 | T13 API and T14 live capsule verified; independent PASS |
+| UI21-12 | P1: Playback and navigation | T16 | T16 preview and floating dock verified; independent PASS |
 | UI21-13 | P1: Playback and navigation | T17 | Supported mobile actions and route state verified in T17 |
-| UI21-14 | P1: Playback and navigation | T11–T17 | Web matrix and repository gates passed; native runtime and independent verdict pending |
+| UI21-14 | P1: Playback and navigation | T11–T18 | Web matrix and repository gates passed; independent PASS for web, native runtime pending separately |
 
-**Coverage:** 14 total, 14 mapped to execution tasks, 0 unmapped. Seven original requirements have historical evidence; the seven revised requirements have no implementation verdict yet.
+**Coverage:** 14 total, 14 mapped to execution tasks, 0 unmapped. All 14 have an independent PASS for the revised Expo web scope in [validation.md](./validation.md).
 
 ## Success Criteria
 
@@ -181,4 +181,4 @@ The optional public `q` parameter is a single string. The API trims its ends, co
 - [x] Four revised full-page compositions meet the measurable reference audit, including stars, glow, search, artwork, motion, dock, and mobile layout. Original fallback art and supported-only navigation are the documented prototype differences.
 - [x] Search uses the real published catalog and keeps filters, pagination, and empty/error behavior.
 - [x] Reduced-motion, pointer/touch, keyboard, media, and navigation behavior pass the revised Expo web verification matrix; native development-build checks remain outside this web verdict.
-- [ ] A new independent Verifier records PASS for the reopened requirements.
+- [x] A new independent Verifier records PASS for the reopened requirements.

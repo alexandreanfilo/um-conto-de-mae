@@ -7,7 +7,7 @@ Implement these tasks with the `tlc-spec-driven` skill: activate it by name and 
 ---
 
 **Design**: `.specs/features/stage-2.1-ui-followup/design.md`
-**Status**: Reopened; T1–T10 are historical completions, T11–T17 await implementation.
+**Status**: T1–T10 are historical completions; T11–T17 implementation is complete and independent verification is pending.
 
 ## Test Coverage Matrix
 
@@ -515,13 +515,15 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → independent veri
 **Depends on**: T16
 **Reuses**: Current routes, appearance state and archived Stitch references.
 **Requirement**: UI21-07, UI21-08, UI21-13, UI21-14
-**Status**: Planned
+**Status**: Complete; independent verification pending
 
 **Done when**:
 
-- [ ] Every actionable mobile nav item works, no unsupported feature is exposed as a dead action, and forward/back retain query, filters, appearance and playback position.
-- [ ] Four full-page comparisons, viewport captures, measured controls, reduced-motion behavior, browser console/network and real search/media flows are recorded.
-- [ ] Repository lint, typecheck and Expo web build pass; independent verification is requested after the task commit.
+- [x] Every actionable mobile nav item works, no unsupported feature is exposed as a dead action, and forward/back retain query, filters, appearance and playback position.
+- [x] Four full-page comparisons, viewport captures, measured controls, reduced-motion behavior, browser console/network and real search/media flows are recorded.
+- [x] Repository lint, typecheck and Expo web build pass; independent verification is requested after the task commit.
+
+**Verification**: The live Expo web app was exercised through containerized Playwright MCP at 390×844 and 1280×800. The committed `docs/validation/stage-2.1-ui-followup-revision/t17-final-check.js` passed against the real Catalog, Auth, and media APIs. Four day/night viewport and full-content pairs were captured and compared to the archived Stitch exports. At mobile width, all 23 visible actions/radios met the 44px minimum, the dock ended at y=760 above the navigation at y=776, keyboard focus remained visible, and reduced-motion artwork stayed at y=386. Real search returned HTTP 200, invalid login returned its expected HTTP 401, and media returned HTTP 206 with a 15-second seek. No unexpected console error occurred. `pnpm lint`, `pnpm typecheck`, `pnpm build`, Expo web export, and 243 backend unit tests passed. Native development-build behavior remains unverified; see `docs/validation/stage-2.1-ui-followup.md`.
 
 **Tests**: Playwright MCP complete revised matrix, backend search test evidence, lint/typecheck/build; independent verifier follows the commit.
 **Gate**: build

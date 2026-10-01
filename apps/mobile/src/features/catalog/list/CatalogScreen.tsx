@@ -54,6 +54,8 @@ export function CatalogScreen({
   const { width } = useWindowDimensions();
   const wide = width >= 768;
   const { appearance, setAppearance, tokens } = useAppearance();
+  const editorialHeadingFont = wide ? 'Quicksand_700Bold' : tokens.headingFont;
+  const editorialBodyFont = wide ? 'Lora_400Regular_Italic' : tokens.bodyFont;
   const [categories, setCategories] = useState<PublicCategoriesResponse | null>(
     null,
   );
@@ -183,7 +185,7 @@ export function CatalogScreen({
                 style={[
                   styles.brandTitle,
                   !wide && styles.mobileBrandTitle,
-                  { color: tokens.text, fontFamily: tokens.headingFont },
+                  { color: tokens.text, fontFamily: editorialHeadingFont },
                 ]}
               >
                 {ptBR.applicationTitle}
@@ -241,7 +243,7 @@ export function CatalogScreen({
                 style={[
                   styles.welcomeTitle,
                   wide && styles.wideWelcomeTitle,
-                  { color: tokens.text, fontFamily: tokens.headingFont },
+                  { color: tokens.text, fontFamily: editorialHeadingFont },
                 ]}
               >
                 {welcomeParts[0]}
@@ -254,7 +256,7 @@ export function CatalogScreen({
                 style={[
                   styles.welcomeDescription,
                   !wide && styles.mobileWelcomeDescription,
-                  { color: tokens.textMuted, fontFamily: tokens.bodyFont },
+                  { color: tokens.textMuted, fontFamily: editorialBodyFont },
                 ]}
               >
                 {appearance === 'night'
@@ -290,7 +292,10 @@ export function CatalogScreen({
                 returnKeyType="search"
                 style={[
                   styles.promptText,
-                  { color: tokens.text, fontFamily: tokens.bodyFont },
+                  {
+                    color: tokens.text,
+                    fontFamily: wide ? 'Quicksand_500Medium' : tokens.bodyFont,
+                  },
                 ]}
                 value={searchInput}
               />
@@ -417,7 +422,10 @@ export function CatalogScreen({
                       accessibilityRole="header"
                       style={[
                         styles.supportingTitle,
-                        { color: tokens.text, fontFamily: tokens.headingFont },
+                        {
+                          color: tokens.text,
+                          fontFamily: editorialHeadingFont,
+                        },
                       ]}
                     >
                       {ptBR.moreStories}
@@ -509,7 +517,10 @@ function FeaturedStory({
           accessibilityRole="header"
           style={[
             styles.featuredTitle,
-            { color: tokens.text, fontFamily: tokens.headingFont },
+            {
+              color: tokens.text,
+              fontFamily: wide ? 'Quicksand_700Bold' : tokens.headingFont,
+            },
           ]}
         >
           {story.title}
@@ -532,7 +543,10 @@ function FeaturedStory({
         <Text
           style={[
             styles.featuredDescription,
-            { color: tokens.textMuted, fontFamily: tokens.bodyFont },
+            {
+              color: tokens.textMuted,
+              fontFamily: wide ? 'Lora_400Regular_Italic' : tokens.bodyFont,
+            },
           ]}
         >
           {ptBR.featuredDescription}
@@ -594,7 +608,10 @@ function StoryCard({
         accessibilityRole="header"
         style={[
           styles.cardTitle,
-          { color: tokens.text, fontFamily: tokens.headingFont },
+          {
+            color: tokens.text,
+            fontFamily: wide ? 'Quicksand_700Bold' : tokens.headingFont,
+          },
         ]}
       >
         {story.title}
@@ -867,6 +884,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     justifyContent: 'center',
     minHeight: 44,
+    minWidth: 44,
     paddingHorizontal: 12,
   },
   themeOptionText: { fontSize: 12, fontWeight: '600' },
@@ -903,7 +921,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   wideCards: { flexDirection: 'row', flexWrap: 'wrap' },
-  wideCard: { width: '32%' },
+  wideCard: { width: '31.5%' },
   wideFeaturedArtwork: { height: 250, width: '47%' },
   wideFeaturedCard: { alignItems: 'center', flexDirection: 'row' },
   wideHeader: { paddingHorizontal: 12 },

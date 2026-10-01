@@ -7,10 +7,10 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 ## Handoff
 
 - **Feature**: `stage-2.1-ui-followup` at `.specs/features/stage-2.1-ui-followup/`.
-- **Phase / Task**: Stage 2.1 reopened for Stitch fidelity on 2026-09-30. T1–T10 remain complete under the original criteria; T11–T17 are planned and unimplemented. The previous independent PASS is archived in `validation-initial.md`; current `validation.md` is PENDING.
-- **Completed**: Four Stitch JPEGs and HTML exports are archived; `reference-audit.md` records the missing stars, glows, search, artwork, motion, dock and mobile composition. Revised spec, design and atomic tasks define a measurable path to implementation. The original catalog/detail/player flows and previous browser evidence remain historical baseline only.
-- **In-progress**: Revised Stage 2.1 planning is documented; implementation has not begun.
-- **Next step**: Start T11 responsive composition, then execute T12–T17 with Playwright MCP and backend search tests as specified; request independent verification after the final task commit.
-- **Blockers**: No blocker to the proposed defaults. Product review is needed before assigning Stitch story-specific artwork or adding unsupported mobile destinations.
-- **Uncommitted files**: None expected after the planning commit; check `git status` before implementation.
+- **Phase / Task**: Stage 2.1 reopened for Stitch fidelity on 2026-09-30. T1–T10 remain historical; T11–T17 have been implemented with atomic commits. The previous independent PASS is archived in `validation-initial.md`; the revised `validation.md` is pending a fresh Verifier verdict.
+- **Completed**: Responsive catalog, ambient effects, real published-story search, original fallback artwork motion, paused preview and glass playback dock, supported mobile navigation, four revised capture pairs, backend search integration, and final lint/typecheck/build/unit gates. `docs/validation/stage-2.1-ui-followup.md` records the live Playwright MCP flows and controlled fixtures.
+- **In-progress**: Independent feature verification and discrimination sensor remain.
+- **Next step**: Dispatch the fresh Verifier after the T17 commit, then run `validate_state.py` and address any ranked gaps.
+- **Blockers**: Native development-build verification is unavailable. Stitch story-specific artwork has no recorded approval; the original fallback remains in use. Unsupported prototype destinations remain absent.
+- **Uncommitted files**: None expected after the T17 commit; check `git status` before verification.
 - **Branch**: `main`

@@ -162,14 +162,14 @@ The optional public `q` parameter is a single string. The API trims its ends, co
 | UI21-04 | P1: Switch between day/night appearances | T1, T3 | Verified |
 | UI21-05 | P1: Keep playback available while browsing | T6–T7, T16 | Reverified in T16 with paused preview, real playback, seek, and route continuity |
 | UI21-06 | P1: Keep playback available while browsing | T7, T16 | Reverified in T16 with live media and single playback owner |
-| UI21-07 | P2: Preserve adult and accessibility flows | T4–T10, T17 | Previously verified; regression recheck pending |
-| UI21-08 | P1: Match four compositions | T11, T17 | T11 responsive proportions verified; final fidelity pending T17 |
+| UI21-07 | P2: Preserve adult and accessibility flows | T4–T10, T17 | Reverified in T17 with mobile nav, real 401 login, focus and control bounds |
+| UI21-08 | P1: Match four compositions | T11, T17 | Four revised capture pairs reviewed in T17; approved story art remains unavailable |
 | UI21-09 | P1: Match four compositions | T12, T15 | Ambient, pointer, artwork float, and active wave verified; final comparison pending T17 |
 | UI21-10 | P1: Match four compositions | T15 | Original fallback and matched card/thumbnail frame verified; approved story art unavailable |
 | UI21-11 | P1: Search existing catalog | T13, T14 | T13 API and T14 live capsule verified; final regression pending T17 |
 | UI21-12 | P1: Playback and navigation | T16 | T16 preview and floating dock verified; final nav clearance pending T17 |
-| UI21-13 | P1: Playback and navigation | T17 | Planned |
-| UI21-14 | P1: Playback and navigation | T11–T17 | T11 layout and T12 motion checks verified; full matrix pending |
+| UI21-13 | P1: Playback and navigation | T17 | Supported mobile actions and route state verified in T17 |
+| UI21-14 | P1: Playback and navigation | T11–T17 | Web matrix and repository gates passed; native runtime and independent verdict pending |
 
 **Coverage:** 14 total, 14 mapped to execution tasks, 0 unmapped. Seven original requirements have historical evidence; the seven revised requirements have no implementation verdict yet.
 
@@ -178,7 +178,7 @@ The optional public `q` parameter is a single string. The API trims its ends, co
 - [x] All four Stitch references have corresponding Playwright MCP captures at desktop and mobile sizes in day and night themes.
 - [x] The real catalog/filter/detail/audio flow works through the redesigned UI.
 - [x] No unexpected browser console errors or failed requests occur in the verified flows; controlled rejection tests are identified in the validation record.
-- [ ] Four revised full-page compositions meet the measurable reference audit, including stars, glow, search, artwork, motion, dock, and mobile layout.
-- [ ] Search uses the real published catalog and keeps filters, pagination, and empty/error behavior.
-- [ ] Reduced-motion, pointer/touch, keyboard, media, and navigation behavior pass the revised verification matrix.
+- [x] Four revised full-page compositions meet the measurable reference audit, including stars, glow, search, artwork, motion, dock, and mobile layout. Original fallback art and supported-only navigation are the documented prototype differences.
+- [x] Search uses the real published catalog and keeps filters, pagination, and empty/error behavior.
+- [x] Reduced-motion, pointer/touch, keyboard, media, and navigation behavior pass the revised Expo web verification matrix; native development-build checks remain outside this web verdict.
 - [ ] A new independent Verifier records PASS for the reopened requirements.

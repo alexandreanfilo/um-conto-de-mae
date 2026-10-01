@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import type { ViewStyle } from 'react-native';
 
 import type { StorySummary } from '@story/contracts';
@@ -42,6 +49,7 @@ export function PlaybackDock({
   onOpenPlayer,
 }: PlaybackDockProps) {
   const { appearance, tokens } = useAppearance();
+  const { width } = useWindowDimensions();
   const [focusedControl, setFocusedControl] = useState<string | null>(null);
   const duration = status.duration ?? story.durationMs / 1000;
   const position = preview ? 0 : status.position;
@@ -134,7 +142,11 @@ export function PlaybackDock({
             numberOfLines={1}
             style={[
               styles.title,
-              { color: tokens.text, fontFamily: tokens.headingFont },
+              {
+                color: tokens.text,
+                fontFamily:
+                  width >= 768 ? 'Quicksand_700Bold' : tokens.headingFont,
+              },
             ]}
           >
             {story.title}

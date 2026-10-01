@@ -7,7 +7,7 @@ Implement these tasks with the `tlc-spec-driven` skill: activate it by name and 
 ---
 
 **Design**: `.specs/features/stage-2.1-ui-followup/design.md`
-**Status**: T1–T18 and their earlier verification remain historical. T19–T23 implement the user's nine-point Stitch review and await a new independent verdict.
+**Status**: T1–T23 complete. The revised Expo web scope has an independent PASS in `validation.md`; native development-build verification remains separate.
 
 ## Test Coverage Matrix
 

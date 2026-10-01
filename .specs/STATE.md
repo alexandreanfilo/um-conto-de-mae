@@ -7,10 +7,10 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 ## Handoff
 
 - **Feature**: `stage-2.1-ui-followup` at `.specs/features/stage-2.1-ui-followup/`.
-- **Phase / Task**: Stage 2.1 reopened for the user's nine-point Stitch review. T11–T18 and their independent PASS are historical; T19–T23 are planned in `tasks.md`. The prior report is archived as `validation-first-review-pass.md`; the new `validation.md` awaits implementation and an independent Verifier.
-- **Completed**: Earlier responsive catalog, real search, playback, day/night captures and gates. The new spec and five-task plan cover logo, header, search, categories, featured frame, six recent stories, and dock layout.
-- **In-progress**: T19, header appearance controls and eyebrow. The exact Stitch logo asset is expected from the user for T23; other tasks can proceed.
-- **Next step**: Implement T19–T22 in order with Playwright MCP evidence and atomic commits, then install the supplied logo in T23 and rerun the full independent verification.
-- **Blockers**: Exact logo asset pending attachment. Native development-build verification remains separately scoped. Story-specific artwork still lacks recorded approval.
-- **Uncommitted files**: Spec, tasks, STATE, and validation archive/rename are part of the pending planning commit; reconcile with `git status` on resume.
+- **Phase / Task**: Stage 2.1 UI follow-up complete for Expo web. T19–T23 address the nine-point Stitch review; the fresh independent Verifier issued PASS in `validation.md` after the prior T1–T18 PASS archived in `validation-first-review-pass.md`.
+- **Completed**: Supplied day/night logo, header and search/category pills, featured padding, six recent stories without pagination, compact dock, real API/media interactions, eight final captures, repository gates, 243 backend unit tests, and two killed isolated mutations.
+- **In-progress**: None for the revised Expo web scope.
+- **Next step**: Validate native-only playback and visual behavior in a development build when that separately scoped environment is available.
+- **Blockers**: Native development-build environment unavailable. Story-specific artwork still lacks recorded approval; the original fallback remains in use.
+- **Uncommitted files**: None after the verification documentation commit.
 - **Branch**: `main`

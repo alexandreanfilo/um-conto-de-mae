@@ -182,21 +182,21 @@ The optional public `q` parameter is a single string. The API trims its ends, co
 | UI21-08 | P1: Match four compositions | T11, T17 | Four revised capture pairs reviewed in T17; approved story art remains unavailable |
 | UI21-09 | P1: Match four compositions | T12, T15 | Ambient, pointer, artwork float, and active wave verified; independent PASS |
 | UI21-10 | P1: Match four compositions | T15, T18 | Original fallback and controlled approved-image fixture verified in T18; independent PASS |
-| UI21-11 | P1: Search existing catalog | T13, T14, T21 | API search and seven-result display cap verified without pagination; independent verdict pending |
+| UI21-11 | P1: Search existing catalog | T13, T14, T21 | API search and seven-result display cap verified without pagination; independent PASS for web |
 | UI21-12 | P1: Playback and navigation | T16 | T16 preview and floating dock verified; independent PASS |
 | UI21-13 | P1: Playback and navigation | T17 | Supported mobile actions and route state verified in T17 |
 | UI21-14 | P1: Playback and navigation | T11–T18 | Web matrix and repository gates passed; independent PASS for web, native runtime pending separately |
-| UI21-15 | Second Stitch review: logo | T23 | Supplied day/night drawings bundled and checked at both widths; independent verdict pending |
-| UI21-16 | Second Stitch review: appearance controls | T19 | Live day/night controls and accessible state verified; independent verdict pending |
-| UI21-17 | Second Stitch review: adult entry | T19 | Top control removed; mobile nav and approved desktop footer entry verified; independent verdict pending |
-| UI21-18 | Second Stitch review: eyebrow | T19 | Transparent bordered pill verified; independent verdict pending |
-| UI21-19 | Second Stitch review: search icons | T20 | Left gradient microphone and right named magnifier verified with real search; independent verdict pending |
-| UI21-20 | Second Stitch review: category pills | T20 | Transparent selected/unselected chips and real filter verified; independent verdict pending |
-| UI21-21 | Second Stitch review: featured padding | T21 | 13px inset measured at both widths; independent verdict pending |
-| UI21-22 | Second Stitch review: playback dock | T22 | Compact dock, real media, shared appearance and route continuity verified; independent verdict pending |
-| UI21-23 | Second Stitch review: recent stories | T21 | Newest six supporting cards and no pagination verified; independent verdict pending |
+| UI21-15 | Second Stitch review: logo | T23 | Supplied day/night drawings bundled and checked at both widths; independent PASS for web |
+| UI21-16 | Second Stitch review: appearance controls | T19 | Live day/night controls and accessible state verified; independent PASS for web |
+| UI21-17 | Second Stitch review: adult entry | T19 | Top control removed; mobile nav and approved desktop footer entry verified; independent PASS for web |
+| UI21-18 | Second Stitch review: eyebrow | T19 | Transparent bordered pill verified; independent PASS for web |
+| UI21-19 | Second Stitch review: search icons | T20 | Left gradient microphone and right named magnifier verified with real search; independent PASS for web |
+| UI21-20 | Second Stitch review: category pills | T20 | Transparent selected/unselected chips and real filter verified; independent PASS for web |
+| UI21-21 | Second Stitch review: featured padding | T21 | 13px inset measured at both widths; independent PASS for web |
+| UI21-22 | Second Stitch review: playback dock | T22 | Compact dock, real media, shared appearance and route continuity verified; independent PASS for web |
+| UI21-23 | Second Stitch review: recent stories | T21 | Newest six supporting cards and no pagination verified; independent PASS for web |
 
-**Coverage:** 23 total, 23 mapped to execution tasks, 0 unmapped. The first 14 have a prior independent PASS in [validation-first-review-pass.md](./validation-first-review-pass.md); UI21-11's display behavior and UI21-15 through UI21-23 require a new verdict.
+**Coverage:** 23 total, 23 mapped to execution tasks, 0 unmapped. The first 14 have a prior independent PASS in [validation-first-review-pass.md](./validation-first-review-pass.md); UI21-11's display behavior and UI21-15 through UI21-23 have a new web PASS in [validation.md](./validation.md). Native development-build verification remains separate.
 
 ## Success Criteria
 

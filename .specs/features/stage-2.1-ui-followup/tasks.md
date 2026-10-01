@@ -7,7 +7,7 @@ Implement these tasks with the `tlc-spec-driven` skill: activate it by name and 
 ---
 
 **Design**: `.specs/features/stage-2.1-ui-followup/design.md`
-**Status**: T1–T10 are historical completions; T11–T18 and independent re-verification are complete for the Expo web scope.
+**Status**: T1–T18 and their earlier verification remain historical. T19–T23 implement the user's nine-point Stitch review and await a new independent verdict.
 
 ## Test Coverage Matrix
 
@@ -21,7 +21,7 @@ Implement these tasks with the `tlc-spec-driven` skill: activate it by name and 
 | Expo screen and app-shell interactions | Playwright MCP | Every UI21 acceptance criterion and listed edge case exercised against running Expo web; real API for catalog/filter/detail/media; day/night at mobile and desktop viewports | Live Expo web app via Playwright MCP; record outcomes in `docs/validation/stage-2.1-ui-followup.md` | Playwright MCP session (manual interaction) |
 | Screen presentation | Playwright MCP + visual review | Catalog, detail, player, and dock match the four local reference compositions without overflow or obscured controls at 390×844 and 1280×800 | Running Expo web app via Playwright MCP | `EXPO_NO_TELEMETRY=1 EXPO_PUBLIC_API_URL=http://localhost:3000/api/v1 COREPACK_HOME=/tmp/story-corepack pnpm --filter @story/mobile build:web` |
 | Catalog text query | Backend unit + integration | Bounds/normalization, title/synopsis matching, publication visibility, combined filters, pagination and failures | `apps/backend/src/catalog/stories/list/*.spec.ts`, `apps/backend/test/*.integration-spec.ts` | `COREPACK_HOME=/tmp/story-corepack pnpm --filter @story/backend test:unit`; `COREPACK_HOME=/tmp/story-corepack pnpm --filter @story/backend test:integration` |
-| Search capsule and shared state | Playwright MCP + real API | Submit/Enter, query and filter persistence, paging, empty/error/retry, accessible name | Running Expo web app via Playwright MCP | Playwright MCP session (manual interaction) |
+| Search capsule and shared state | Playwright MCP + real API | Submit/Enter, query and filter persistence, seven-result display cap, empty/error/retry, accessible name | Running Expo web app via Playwright MCP | Playwright MCP session (manual interaction) |
 | Ambient and artwork motion | Playwright MCP visual/runtime review | Four full-page variants, separate motion frames, reduced motion, hidden tab, touch fallback, no overflow or console errors | Running Expo web app via Playwright MCP | Playwright MCP session (manual interaction) |
 | Floating dock and mobile navigation | Playwright MCP + real media | Paused preview, safe-area anchoring, route actions, single player, progress/seek, back navigation | Running Expo web app via Playwright MCP | Playwright MCP session (manual interaction) |
 
@@ -382,10 +382,10 @@ Phase 5: T9 → T10
 
 ## Reopened execution: Stitch fidelity
 
-The previous T1–T10 results and validation remain historical evidence. These tasks implement the revised criteria in [spec.md](./spec.md). Each task has an atomic Conventional Commit. The first independent Verifier ran after T17 and reported two evidence gaps; T18 resolved them, and the second independent report records PASS in [validation.md](./validation.md).
+The previous T1–T18 results and two verifier reports remain historical evidence. The second visual review adds T19–T23 below; its independent verdict will be written to a new `validation.md` after the last task. The prior PASS is archived in [validation-first-review-pass.md](./validation-first-review-pass.md).
 
 ```text
-T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → independent re-verification
+T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → previous PASS → T19 → T20 → T21 → T22 → T23 → new independent verification
 ```
 
 #### T11: Rebuild catalog proportions and responsive hierarchy
@@ -548,6 +548,98 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → independ
 **Tests**: Live Playwright MCP font and controlled artwork assertions; spec/task structural validators and documentation review.
 **Gate**: full
 
+### Phase 6: Second visual review
+
+#### T19: Align catalog header controls and eyebrow
+
+**What**: Render transparent sun/moon appearance controls with selected text/icon emphasis, remove the top adult button while retaining a supported login entry, and style the welcome eyebrow as the same bordered pill.
+**Where**: `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`, `apps/mobile/src/locales/pt-BR.ts`
+**Depends on**: T18
+**Reuses**: Appearance context, supported login route and current accessible radio state.
+**Requirement**: UI21-16, UI21-17, UI21-18
+**Status**: Pending
+
+**Done when**:
+
+- [ ] Day/night controls have icons, transparent backgrounds, borders, and text/icon selected emphasis at both viewports.
+- [ ] The top adult button is absent, login remains reachable, and the eyebrow shares the header pill treatment.
+- [ ] Live Playwright MCP checks theme, login, focus, 44px controls and both viewports with no regression.
+
+**Tests**: Playwright MCP against Expo web and real login route; mobile lint/typecheck/web export.
+**Gate**: full
+
+#### T20: Align search capsule and category chips
+
+**What**: Put a decorative microphone in a left yellow gradient square, give the right magnifier a light background with accent icon, remove the right microphone, and restyle category chips as transparent bordered pills.
+**Where**: `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`
+**Depends on**: T19
+**Reuses**: Existing typed search and category API, state and accessible labels.
+**Requirement**: UI21-19, UI21-20
+**Status**: Pending
+
+**Done when**:
+
+- [ ] Search has one left decorative mic and a right actionable magnifier with the requested visual roles.
+- [ ] Category selection emphasizes border/text without filling chips; Enter/button and filter requests still use the real API.
+- [ ] Playwright MCP verifies style, accessibility tree, real request, empty state and both viewport widths.
+
+**Tests**: Playwright MCP against Expo web and real Catalog API; mobile lint/typecheck/web export.
+**Gate**: full
+
+#### T21: Inset featured content and cap recent stories
+
+**What**: Add visible inset padding inside the featured frame, center the supporting heading in a bordered pill, request one featured and six supporting stories in publication order, and remove catalog pagination.
+**Where**: `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`, `apps/mobile/src/locales/pt-BR.ts`
+**Depends on**: T20
+**Reuses**: Existing Catalog ordering and `pageSize` contract.
+**Requirement**: UI21-11, UI21-21, UI21-23
+**Status**: Pending
+
+**Done when**:
+
+- [ ] Featured image/copy have visible spacing from the frame border at mobile and desktop widths.
+- [ ] At most six recent supporting stories appear under a centered bordered title, with no pagination controls.
+- [ ] The API request uses `page=1&pageSize=7`; Playwright MCP verifies real ordering, category/search continuity, and empty states.
+
+**Tests**: Playwright MCP against Expo web and real Catalog API; mobile lint/typecheck/web export.
+**Gate**: full
+
+#### T22: Recompose the floating playback dock
+
+**What**: Make the dock thinner, move white-to-yellow progress above content, place thumbnail/title and seek/play controls on one row, and add an icon-only appearance toggle at the right.
+**Where**: `apps/mobile/src/features/player/PlaybackDock.tsx`, `apps/mobile/src/App.tsx`
+**Depends on**: T21
+**Reuses**: One app-level `usePlayback` owner and appearance context.
+**Requirement**: UI21-22, UI21-05, UI21-06
+**Status**: Pending
+
+**Done when**:
+
+- [ ] Dock layout follows the requested progress/content hierarchy, is shorter than the prior 148px mobile dock, and clears navigation/story controls.
+- [ ] Seek, play/pause, preview and full-player actions keep real media state; the toggle changes the shared appearance.
+- [ ] Playwright MCP verifies real HTTP 206 media, progress, route continuity, focus and both viewport sizes.
+
+**Tests**: Playwright MCP against Expo web and real media; mobile lint/typecheck/web export.
+**Gate**: full
+
+#### T23: Install supplied logo and compare four final compositions
+
+**What**: Bundle the user's Stitch logo export, render it in the catalog header, and capture/review all four final day/night viewport and full-content compositions.
+**Where**: `apps/mobile/src/features/catalog/list/CatalogScreen.tsx`, `apps/mobile/assets/`, `docs/validation/stage-2.1-ui-followup.md`
+**Depends on**: T22 and the supplied logo file.
+**Reuses**: Archived Stitch exports and the Playwright MCP visual matrix.
+**Requirement**: UI21-15 and regression of UI21-16 through UI21-23
+**Status**: Pending external logo attachment
+
+**Done when**:
+
+- [ ] The supplied drawing is bundled locally, shown at both widths and themes, and carries an accessible brand name.
+- [ ] Four viewport/full-content pairs are compared with the archived exports; all nine adjustments and relevant interactions pass Playwright MCP.
+- [ ] Final lint, typecheck, Expo web export and new independent verification pass.
+
+**Tests**: Playwright MCP full matrix; repository lint/typecheck/build and Expo web export.
+**Gate**: build
+
 ## Reopened Task Cross-Check
 
 | Task | Dependency in plan | Requirement coverage | Required evidence |
@@ -560,3 +652,8 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → independ
 | T16 | T15 | UI21-05/06/12/14 | Playwright MCP + real media |
 | T17 | T16 | UI21-07/08/13/14 | Playwright MCP + final gates |
 | T18 | T17 | UI21-04/10 | Playwright MCP + spec evidence |
+| T19 | T18 | UI21-16/17/18 | Playwright MCP + real route |
+| T20 | T19 | UI21-19/20 | Playwright MCP + real API |
+| T21 | T20 | UI21-11/21/23 | Playwright MCP + real ordering |
+| T22 | T21 | UI21-22/05/06 | Playwright MCP + real media |
+| T23 | T22 and logo attachment | UI21-15/16–23 | Playwright MCP + final gates |

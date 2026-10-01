@@ -2,7 +2,7 @@
 
 **Parent feature:** [Stage 2 Listening](../stage-2-listening/spec.md)
 **Reference source:** Google Stitch project `7311711338158675536`; screenshots and exported HTML for all four confirmed screens are copied under `references/`. See [reference-audit.md](./reference-audit.md).
-**Status:** Revised Expo web requirements implemented and independently verified PASS on 2026-10-01 in [validation.md](./validation.md). The earlier PASS and first revised FAIL are archived in [validation-initial.md](./validation-initial.md) and [validation-revision-initial.md](./validation-revision-initial.md).
+**Status:** Reopened for the nine-point Stitch review on 2026-10-01. The previous revised Expo web PASS is archived in [validation-first-review-pass.md](./validation-first-review-pass.md); the new visual and behavior requirements await implementation and independent verification.
 
 ## Problem Statement
 
@@ -121,9 +121,9 @@ The Stage 2 listening flows work. The first Stage 2.1 delivery passed its then-c
 
 **Acceptance Criteria**:
 
-4. **UI21-11** — WHEN text is submitted by Enter or the visible submit control THEN the system SHALL send a trimmed, bounded `q` query to `GET /api/v1/stories`, combined with active category filters and page 1; WHEN paging or filters change THEN the current query SHALL remain active. The Catalog API SHALL search only eligible published story title/synopsis data and return its normal paginated contract. IF the query has no matches or fails THEN the screen SHALL show its localized empty or error/retry state. A microphone icon SHALL have no actionable role until voice input is implemented; no prototype-generated story or fabricated result may appear.
+4. **UI21-11** — WHEN text is submitted by Enter or the visible submit control THEN the system SHALL send a trimmed, bounded `q` query to `GET /api/v1/stories`, combined with active category filters and page 1; WHEN filters change THEN the current query SHALL remain active. The Catalog API SHALL search only eligible published story title/synopsis data and return its normal paginated contract. The catalog SHALL request seven results (one featured plus at most six supporting stories) and SHALL not render pagination controls. IF the query has no matches or fails THEN the screen SHALL show its localized empty or error/retry state. A microphone icon SHALL have no actionable role until voice input is implemented; no prototype-generated story or fabricated result may appear.
 
-**Independent Test**: Submit a matching and unmatched term on the live backend, combine a term with a category, page results, use keyboard submission, retry a controlled failure, and inspect the resulting requests and accessibility tree.
+**Independent Test**: Submit a matching and unmatched term on the live backend, combine a term with a category, confirm the first seven newest results and absence of pagination controls, use keyboard submission, retry a controlled failure, and inspect the resulting requests and accessibility tree.
 
 ### P1: Keep the Stitch playback and navigation affordances functional
 
@@ -136,6 +136,22 @@ The Stage 2 listening flows work. The first Stage 2.1 delivery passed its then-c
 7. **UI21-14** — WHILE interactive effects or glass layers are present THEN the system SHALL retain readable contrast, named controls, visible keyboard focus, minimum 44px touch targets, and a stable layout under reduced motion. The revised implementation SHALL pass live Playwright MCP checks at 390×844 and 1280×800, including full-page captures, relevant interactions, console errors, failed requests, and actual search/media API behavior; backend search behavior SHALL pass unit and integration tests.
 
 **Independent Test**: Navigate catalog → detail → player → catalog, use every supported mobile nav and dock action, exercise seek and pause against real HTTP media, then inspect focus, bounding boxes, errors, and reduced-motion state.
+
+## Second Stitch Review: Nine Visual and Behavior Adjustments
+
+These requirements supersede the corresponding earlier visual details. The four archived HTML and JPEG exports remain the reference. The linked Stitch pages are inaccessible in the current environment; their exported content is available under `references/`.
+
+1. **UI21-15** — WHEN the catalog header renders THEN its logo SHALL be a locally bundled drawing of the mother-and-children house/heart mark shown by Stitch, with an accessible brand name and no runtime dependency on the Stitch image URL. IF the exact exported raster is unavailable THEN an original vector recreation SHALL remain local and documented for replacement when the approved asset is supplied.
+2. **UI21-16** — WHEN day or night controls render in the catalog header THEN each SHALL show a sun or moon icon inside a transparent, bordered button; selection SHALL change the icon/text emphasis rather than fill the button background. The selected accessible radio state SHALL still follow the active appearance.
+3. **UI21-17** — WHILE the header renders THEN it SHALL omit the top adult-account button. The existing login flow SHALL remain available through a supported route outside that header, including the mobile navigation.
+4. **UI21-18** — WHEN the welcome eyebrow “Encontre uma história” renders THEN it SHALL use the same transparent bordered pill treatment as the day/night controls, with readable text in both themes.
+5. **UI21-19** — WHEN the search capsule renders THEN a decorative microphone SHALL appear in a bright yellow rounded-square gradient on the left, with no second microphone on the right. The actionable magnifier SHALL remain on the right with a light surface and accent-colored icon; Enter and button submission SHALL keep real catalog search behavior. The microphone SHALL have no button role.
+6. **UI21-20** — WHEN category chips render below search THEN they SHALL share the transparent, bordered pill treatment of the appearance controls; selection SHALL change border/text emphasis rather than use a filled background. Their API filter behavior and accessible pressed state SHALL remain intact.
+7. **UI21-21** — WHEN a featured story renders THEN its image and copy SHALL be inset from the frame border by visible padding at mobile and desktop widths, without clipping the original fallback or an approved image.
+8. **UI21-22** — WHEN the floating dock renders THEN it SHALL be shorter, place the progress track above its content with a white-to-yellow fill, show the thumbnail with story title beneath it, group back/play-pause/forward beside the title, and place an icon-only appearance toggle at the right. The toggle SHALL change the same app-level appearance; playback, seeking, preview, focus, accessibility, and safe-area clearance SHALL remain functional.
+9. **UI21-23** — WHEN the supporting-story section renders THEN “Mais histórias pra descobrir” SHALL be centered in the same transparent bordered pill style. The catalog SHALL show only the six most recent eligible supporting stories after the featured story, as returned by the existing publication-date ordering, and SHALL render no pagination controls.
+
+**Independent Test:** Compare day/night Expo web at 390×844 and 1280×800 with the local Stitch exports. Inspect computed border/background and gradient styles, exercise each theme control, Enter/button search, category filters, dock controls and appearance toggle, and inspect API query `page=1&pageSize=7` with no pagination controls. Confirm the seven returned stories are the newest eligible published items and there is no browser overflow or unexpected console/network failure.
 
 ## Edge Cases
 
@@ -166,12 +182,21 @@ The optional public `q` parameter is a single string. The API trims its ends, co
 | UI21-08 | P1: Match four compositions | T11, T17 | Four revised capture pairs reviewed in T17; approved story art remains unavailable |
 | UI21-09 | P1: Match four compositions | T12, T15 | Ambient, pointer, artwork float, and active wave verified; independent PASS |
 | UI21-10 | P1: Match four compositions | T15, T18 | Original fallback and controlled approved-image fixture verified in T18; independent PASS |
-| UI21-11 | P1: Search existing catalog | T13, T14 | T13 API and T14 live capsule verified; independent PASS |
+| UI21-11 | P1: Search existing catalog | T13, T14, T21 | API search verified; seven-result display cap and no-pagination revision pending T21 |
 | UI21-12 | P1: Playback and navigation | T16 | T16 preview and floating dock verified; independent PASS |
 | UI21-13 | P1: Playback and navigation | T17 | Supported mobile actions and route state verified in T17 |
 | UI21-14 | P1: Playback and navigation | T11–T18 | Web matrix and repository gates passed; independent PASS for web, native runtime pending separately |
+| UI21-15 | Second Stitch review: logo | T23 | Pending supplied logo export |
+| UI21-16 | Second Stitch review: appearance controls | T19 | Pending |
+| UI21-17 | Second Stitch review: adult entry | T19 | Pending |
+| UI21-18 | Second Stitch review: eyebrow | T19 | Pending |
+| UI21-19 | Second Stitch review: search icons | T20 | Pending |
+| UI21-20 | Second Stitch review: category pills | T20 | Pending |
+| UI21-21 | Second Stitch review: featured padding | T21 | Pending |
+| UI21-22 | Second Stitch review: playback dock | T22 | Pending |
+| UI21-23 | Second Stitch review: recent stories | T21 | Pending |
 
-**Coverage:** 14 total, 14 mapped to execution tasks, 0 unmapped. All 14 have an independent PASS for the revised Expo web scope in [validation.md](./validation.md).
+**Coverage:** 23 total, 23 mapped to execution tasks, 0 unmapped. The first 14 have a prior independent PASS in [validation-first-review-pass.md](./validation-first-review-pass.md); UI21-11's display behavior and UI21-15 through UI21-23 require a new verdict.
 
 ## Success Criteria
 
@@ -181,4 +206,5 @@ The optional public `q` parameter is a single string. The API trims its ends, co
 - [x] Four revised full-page compositions meet the measurable reference audit, including stars, glow, search, artwork, motion, dock, and mobile layout. Original fallback art and supported-only navigation are the documented prototype differences.
 - [x] Search uses the real published catalog and keeps filters, pagination, and empty/error behavior.
 - [x] Reduced-motion, pointer/touch, keyboard, media, and navigation behavior pass the revised Expo web verification matrix; native development-build checks remain outside this web verdict.
-- [x] A new independent Verifier records PASS for the reopened requirements.
+- [x] The first revised requirements received an independent PASS, archived in `validation-first-review-pass.md`.
+- [ ] The nine requested follow-up adjustments pass live Playwright MCP checks and a new independent Verifier.

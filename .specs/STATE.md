@@ -7,10 +7,10 @@ No new project-level decisions have been approved. `AGENTS.md` and `ROADMAP.md` 
 ## Handoff
 
 - **Feature**: `stage-2.1-ui-followup` at `.specs/features/stage-2.1-ui-followup/`.
-- **Phase / Task**: Stage 2.1 Stitch fidelity follow-up is complete for Expo web. T11–T18 have atomic commits; the second independent Verifier reported PASS for all 14 criteria in `.specs/features/stage-2.1-ui-followup/validation.md`, and `validate_state.py` passed.
-- **Completed**: Responsive catalog, ambient and artwork motion, real published-story search, original fallback and controlled approved-image rendering, paused preview and glass playback dock, supported mobile navigation, four day/night viewport and full-page capture pairs, and backend search integration. Final gates passed: lint, typecheck, Expo web export, 243 backend unit tests, 28 catalog integration tests, and two killed isolated mutations. `docs/validation/stage-2.1-ui-followup.md` records the live Playwright MCP flows.
-- **In-progress**: None for the revised Expo web scope.
-- **Next step**: If continuing Stage 2 delivery, take up the separately scoped native-listening development-build verification; obtain editorial approval before assigning story-specific art to persisted records.
-- **Blockers**: Native runtime verification needs a development build on affected platforms. Stitch story-specific artwork has no recorded approval, so real catalog stories use the original fallback. Unsupported prototype destinations remain absent by scope.
-- **Uncommitted files**: None expected after the validation commit; reconcile with `git status` on resume.
+- **Phase / Task**: Stage 2.1 reopened for the user's nine-point Stitch review. T11–T18 and their independent PASS are historical; T19–T23 are planned in `tasks.md`. The prior report is archived as `validation-first-review-pass.md`; the new `validation.md` awaits implementation and an independent Verifier.
+- **Completed**: Earlier responsive catalog, real search, playback, day/night captures and gates. The new spec and five-task plan cover logo, header, search, categories, featured frame, six recent stories, and dock layout.
+- **In-progress**: T19, header appearance controls and eyebrow. The exact Stitch logo asset is expected from the user for T23; other tasks can proceed.
+- **Next step**: Implement T19–T22 in order with Playwright MCP evidence and atomic commits, then install the supplied logo in T23 and rerun the full independent verification.
+- **Blockers**: Exact logo asset pending attachment. Native development-build verification remains separately scoped. Story-specific artwork still lacks recorded approval.
+- **Uncommitted files**: Spec, tasks, STATE, and validation archive/rename are part of the pending planning commit; reconcile with `git status` on resume.
 - **Branch**: `main`

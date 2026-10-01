@@ -77,7 +77,7 @@ graph TD
 - **Purpose**: Provide a shared day/night palette and load the reference typefaces before rendering.
 - **Location**: `apps/mobile/src/theme/AppearanceContext.tsx`, `apps/mobile/src/App.tsx`.
 - **Interface**: `AppearanceProvider`, `useAppearance()`, `Appearance = 'day' | 'night'`.
-- **Dependencies**: `expo-font`, `@expo-google-fonts/plus-jakarta-sans`, `@expo-google-fonts/nunito-sans`.
+- **Dependencies**: `expo-font`, `@expo-google-fonts/plus-jakarta-sans`, `@expo-google-fonts/nunito-sans`, `@expo-google-fonts/quicksand`, and `@expo-google-fonts/lora`.
 - **Reuses**: Existing Expo root app.
 
 ### Catalog composition

@@ -128,6 +128,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: P2 Accessibility 2; PlaybackDock.tsx:111-129 (mobile-ui)
 - last seen: 2026-09-30T20:57:15Z
 
+### L-020 - State viewport-specific typography roles in the acceptance criterion before asserting computed fonts
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `mobile` · harmful: 0
+- features: stage-2.1-ui-followup
+- evidence: UI21-04 (mobile)
+- last seen: 2026-10-01T17:30:49Z
+
+### L-021 - Exercise optional catalog artwork with a controlled response fixture and assert both image and fallback rendering
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `mobile` · harmful: 0
+- features: stage-2.1-ui-followup
+- evidence: UI21-10 (mobile)
+- last seen: 2026-10-01T17:30:54Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

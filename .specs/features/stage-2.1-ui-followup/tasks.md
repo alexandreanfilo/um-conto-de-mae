@@ -7,7 +7,7 @@ Implement these tasks with the `tlc-spec-driven` skill: activate it by name and 
 ---
 
 **Design**: `.specs/features/stage-2.1-ui-followup/design.md`
-**Status**: T1–T10 are historical completions; T11–T17 implementation is complete and independent verification is pending.
+**Status**: T1–T10 are historical completions; T11–T17 implementation and T18 verifier-gap evidence are complete. Independent re-verification is pending.
 
 ## Test Coverage Matrix
 
@@ -385,7 +385,7 @@ Phase 5: T9 → T10
 The previous T1–T10 results and validation remain historical evidence. These tasks implement the revised criteria in [spec.md](./spec.md) and are incomplete until their own verification is recorded. One atomic Conventional Commit per task; run the independent Verifier after T17. Do not close this feature based on the archived PASS.
 
 ```text
-T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → independent verification
+T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → T18 → independent re-verification
 ```
 
 #### T11: Rebuild catalog proportions and responsive hierarchy
@@ -528,6 +528,26 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → independent veri
 **Tests**: Playwright MCP complete revised matrix, backend search test evidence, lint/typecheck/build; independent verifier follows the commit.
 **Gate**: build
 
+#### T18: Resolve typography and artwork evidence gaps
+
+**What**: Reconcile the role-specific font requirement with the archived Stitch audit and exercise the approved-image rendering path through a controlled catalog response fixture.
+**Where**: `.specs/features/stage-2.1-ui-followup/spec.md`, `.specs/features/stage-2.1-ui-followup/design.md`, `docs/validation/stage-2.1-ui-followup-revision/t17-final-check.js`, `docs/validation/stage-2.1-ui-followup-revision/t17-approved-artwork-fixture.js`, `docs/validation/stage-2.1-ui-followup.md`
+**Depends on**: T17 and the first independent Verifier report.
+**Reuses**: Running Expo web app, real Catalog response, original fallback, and Playwright MCP session.
+**Requirement**: UI21-04, UI21-10
+**Status**: Complete; independent re-verification pending
+
+**Done when**:
+
+- [x] The spec states the mobile and desktop font roles recorded by the Stitch audit, and the browser asserts computed fonts for each role.
+- [x] A controlled artwork URL renders in the real featured frame and dock thumbnail with cover crop; removing it restores the original fallback.
+- [x] The rerun of the affected live Playwright MCP flows passes and the evidence is recorded without assigning unapproved art to a real story.
+
+**Verification**: The rerun of `t17-final-check.js` measured mobile Plus Jakarta/Nunito and desktop Quicksand/Lora roles while retaining real search HTTP 200, expected invalid-login HTTP 401, media HTTP 206, seek, and no unexpected console error. `t17-approved-artwork-fixture.js` augmented a real HTTP 200 catalog response in the browser; both featured and dock frames loaded the exact 120×80 SVG URL with `cover` and frame-filling bounds, then showed the original fallback after the route was removed. See `docs/validation/stage-2.1-ui-followup.md`.
+
+**Tests**: Live Playwright MCP font and controlled artwork assertions; spec/task structural validators and documentation review.
+**Gate**: full
+
 ## Reopened Task Cross-Check
 
 | Task | Dependency in plan | Requirement coverage | Required evidence |
@@ -539,3 +559,4 @@ T10 → T11 → T12 → T13 → T14 → T15 → T16 → T17 → independent veri
 | T15 | T14 | UI21-09/10/14 | Playwright MCP + build |
 | T16 | T15 | UI21-05/06/12/14 | Playwright MCP + real media |
 | T17 | T16 | UI21-07/08/13/14 | Playwright MCP + final gates |
+| T18 | T17 | UI21-04/10 | Playwright MCP + spec evidence |

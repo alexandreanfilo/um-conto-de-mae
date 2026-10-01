@@ -69,7 +69,7 @@ The Stage 2 listening flows work. The first Stage 2.1 delivery passed its then-c
 1. WHEN the user selects the day appearance control THEN the system SHALL apply the day palette and day artwork treatment to the current screen and subsequent screens.
 2. WHEN the user selects the night appearance control THEN the system SHALL apply the night palette and night artwork treatment to the current screen and subsequent screens.
 3. WHILE either appearance is active THEN the system SHALL expose the selected appearance through an accessible selected state and localized accessible name.
-4. The system SHALL use Plus Jakarta Sans for headings and controls and Nunito Sans for body copy.
+4. The system SHALL use Plus Jakarta Sans for mobile headings and action labels, and Nunito Sans for mobile body copy and the search field. On desktop, the selected editorial heading and search field SHALL use Quicksand and the selected editorial body copy SHALL use Lora, as recorded in `reference-audit.md`; other roles retain the shared type scale.
 
 **Independent Test**: Select day/night in the catalog, verify its accessible selected state and visible palette, then open detail and player to confirm the selected appearance carries across routes. Return to the catalog, switch appearance, and repeat the route check.
 
@@ -159,13 +159,13 @@ The optional public `q` parameter is a single string. The API trims its ends, co
 | UI21-01 | P1: Browse stories in Stitch visual system | T4, T11 | Reverified in T11 with live catalog and filter navigation |
 | UI21-02 | P1: Browse stories in Stitch visual system | T4, T11 | Reverified in T11 at 390px without horizontal overflow |
 | UI21-03 | P1: Switch between day/night appearances | T2–T7 | Verified |
-| UI21-04 | P1: Switch between day/night appearances | T1, T3 | Verified |
+| UI21-04 | P1: Switch between day/night appearances | T1, T3, T18 | Mobile and desktop role-specific fonts measured in T18; independent re-verification pending |
 | UI21-05 | P1: Keep playback available while browsing | T6–T7, T16 | Reverified in T16 with paused preview, real playback, seek, and route continuity |
 | UI21-06 | P1: Keep playback available while browsing | T7, T16 | Reverified in T16 with live media and single playback owner |
 | UI21-07 | P2: Preserve adult and accessibility flows | T4–T10, T17 | Reverified in T17 with mobile nav, real 401 login, focus and control bounds |
 | UI21-08 | P1: Match four compositions | T11, T17 | Four revised capture pairs reviewed in T17; approved story art remains unavailable |
 | UI21-09 | P1: Match four compositions | T12, T15 | Ambient, pointer, artwork float, and active wave verified; final comparison pending T17 |
-| UI21-10 | P1: Match four compositions | T15 | Original fallback and matched card/thumbnail frame verified; approved story art unavailable |
+| UI21-10 | P1: Match four compositions | T15, T18 | Original fallback and controlled approved-image fixture verified in T18; independent re-verification pending |
 | UI21-11 | P1: Search existing catalog | T13, T14 | T13 API and T14 live capsule verified; final regression pending T17 |
 | UI21-12 | P1: Playback and navigation | T16 | T16 preview and floating dock verified; final nav clearance pending T17 |
 | UI21-13 | P1: Playback and navigation | T17 | Supported mobile actions and route state verified in T17 |

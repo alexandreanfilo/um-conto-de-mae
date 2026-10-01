@@ -15,6 +15,27 @@ async (page) => {
   const navigation = page.getByRole('toolbar', { name: 'Navegação principal' });
   await navigation.waitFor();
   await page.getByText('Pronto para ouvir').waitFor();
+  const mobileFonts = await page.evaluate(() => {
+    const heading = [...document.querySelectorAll('h1')]
+      .find((element) => element.textContent.includes('Bom dia'));
+    const description = [...document.querySelectorAll('div')]
+      .find((element) => element.textContent === 'Histórias delicadas para imaginar, descobrir e compartilhar.');
+    const input = document.querySelector('input[placeholder]');
+    const action = document.querySelector('[role="radio"][aria-label="Modo diurno"]')
+      .querySelector('div');
+    return {
+      heading: getComputedStyle(heading).fontFamily,
+      description: getComputedStyle(description).fontFamily,
+      input: getComputedStyle(input).fontFamily,
+      action: getComputedStyle(action).fontFamily,
+    };
+  });
+  if (!mobileFonts.heading.includes('PlusJakartaSans') ||
+      !mobileFonts.action.includes('PlusJakartaSans') ||
+      !mobileFonts.description.includes('NunitoSans') ||
+      !mobileFonts.input.includes('NunitoSans')) {
+    throw Error(`Mobile typography does not match Stitch: ${JSON.stringify(mobileFonts)}`);
+  }
   if (mediaRequests.length !== 0) throw Error('The paused preview requested media');
   const navBounds = await navigation.boundingBox();
   const dockBounds = await page.getByRole('progressbar').evaluate((element) =>
@@ -147,6 +168,7 @@ async (page) => {
 
   return {
     mobileWidth: 390,
+    mobileFonts,
     dockBottom: dockBounds.bottom,
     navigationTop: navBounds.y,
     smallControls: smallControls.length,

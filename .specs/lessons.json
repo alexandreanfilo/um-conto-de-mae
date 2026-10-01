@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 20,
+  "next_id": 22,
   "lessons": [
     {
       "id": "L-001",
@@ -346,6 +346,42 @@
       ],
       "created": "2026-09-30T20:57:15Z",
       "last_seen": "2026-09-30T20:57:15Z"
+    },
+    {
+      "id": "L-020",
+      "key": "ac_gap::state viewport specific typography roles in the acceptance criterion before asserting computed fonts",
+      "text": "State viewport-specific typography roles in the acceptance criterion before asserting computed fonts",
+      "signal": "ac_gap",
+      "scope": "mobile",
+      "status": "candidate",
+      "features": [
+        "stage-2.1-ui-followup"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "UI21-04 (mobile)"
+      ],
+      "created": "2026-10-01T17:30:49Z",
+      "last_seen": "2026-10-01T17:30:49Z"
+    },
+    {
+      "id": "L-021",
+      "key": "ac_gap::exercise optional catalog artwork with a controlled response fixture and assert both image and fallback rendering",
+      "text": "Exercise optional catalog artwork with a controlled response fixture and assert both image and fallback rendering",
+      "signal": "ac_gap",
+      "scope": "mobile",
+      "status": "candidate",
+      "features": [
+        "stage-2.1-ui-followup"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "UI21-10 (mobile)"
+      ],
+      "created": "2026-10-01T17:30:54Z",
+      "last_seen": "2026-10-01T17:30:54Z"
     }
   ]
 }

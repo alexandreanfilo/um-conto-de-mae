@@ -65,6 +65,7 @@ export function usePlayback() {
           ...current,
           position: target,
           error: false,
+          ended: false,
         }));
       } catch {
         setStatus((current) => ({

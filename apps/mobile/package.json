@@ -9,9 +9,11 @@
     "lint": "eslint .",
     "start": "expo start",
     "web": "expo start --web",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test test/*.test.mjs"
   },
   "dependencies": {
+    "@expo-google-fonts/fredoka": "0.4.1",
     "@expo-google-fonts/lora": "0.4.2",
     "@expo-google-fonts/nunito-sans": "0.4.2",
     "@expo-google-fonts/plus-jakarta-sans": "0.4.2",

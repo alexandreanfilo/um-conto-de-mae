@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Image,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -83,12 +82,7 @@ export function LoginScreen({ onBack, onSignedIn }: LoginScreenProps) {
     fontFamily: tokens.bodyFont,
   };
   return (
-    <ScrollView
-      style={{ backgroundColor: tokens.background }}
-      contentContainerStyle={styles.page}
-      keyboardShouldPersistTaps="handled"
-      automaticallyAdjustKeyboardInsets
-    >
+    <View style={styles.page}>
       <View style={[styles.layout, wide && styles.wideLayout]}>
         {wide && (
           <View style={styles.illustratedSide}>
@@ -112,6 +106,7 @@ export function LoginScreen({ onBack, onSignedIn }: LoginScreenProps) {
             compact
             variant="soft"
             label={ptBR.backToCatalog}
+            icon="arrow-left"
             onPress={onBack}
             style={styles.back}
           />
@@ -174,7 +169,7 @@ export function LoginScreen({ onBack, onSignedIn }: LoginScreenProps) {
                   ? tokens.error
                   : focused === 'email'
                     ? tokens.focus
-                    : tokens.border,
+                    : 'transparent',
               },
             ]}
           />
@@ -203,7 +198,7 @@ export function LoginScreen({ onBack, onSignedIn }: LoginScreenProps) {
                   ? tokens.error
                   : focused === 'password'
                     ? tokens.focus
-                    : tokens.border,
+                    : 'transparent',
               },
             ]}
           >
@@ -235,6 +230,8 @@ export function LoginScreen({ onBack, onSignedIn }: LoginScreenProps) {
               compact
               variant="soft"
               label={showPassword ? ptBR.hidePassword : ptBR.showPassword}
+              icon={showPassword ? 'eye-off' : 'eye'}
+              iconOnly
               onPress={() => setShowPassword((current) => !current)}
               style={styles.visibility}
             />
@@ -260,6 +257,7 @@ export function LoginScreen({ onBack, onSignedIn }: LoginScreenProps) {
           )}
           <ActionButton
             label={loading ? ptBR.loginLoading : ptBR.signIn}
+            icon="arrow-right"
             disabled={loading}
             onPress={() => void signIn()}
           />
@@ -271,12 +269,13 @@ export function LoginScreen({ onBack, onSignedIn }: LoginScreenProps) {
           <ActionButton
             variant="soft"
             label={ptBR.browsePublicCatalog}
+            icon="book"
             onPress={onBack}
           />
           <Text style={[styles.closing, body]}>{ptBR.loginClosing}</Text>
         </View>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
@@ -314,6 +313,7 @@ const styles = StyleSheet.create({
   description: { fontSize: 16, lineHeight: 24 },
   label: { fontSize: 15 },
   input: {
+    outlineWidth: 0,
     borderWidth: 2,
     borderRadius: 20,
     minHeight: 54,
@@ -328,6 +328,9 @@ const styles = StyleSheet.create({
     paddingRight: 4,
   },
   passwordInput: {
+    borderWidth: 0,
+    outlineWidth: 0,
+    backgroundColor: 'transparent',
     flex: 1,
     minWidth: 0,
     minHeight: 54,

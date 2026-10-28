@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -68,6 +67,7 @@ export function CatalogScreen({
   );
   const [storyReload, setStoryReload] = useState(0);
   const [searchFocused, setSearchFocused] = useState(false);
+  const [featuredHovered, setFeaturedHovered] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -174,7 +174,7 @@ export function CatalogScreen({
           styles.search,
           {
             backgroundColor: tokens.surface,
-            borderColor: searchFocused ? tokens.focus : tokens.border,
+            borderColor: searchFocused ? tokens.focus : 'transparent',
           },
         ]}
       >
@@ -228,7 +228,15 @@ export function CatalogScreen({
                 key={dimension}
                 compact
                 variant={index === 0 ? 'lilac' : 'soft'}
-                label={`${ptBR.filterGroup[dimension]}${filters[dimension] ? ' ✓' : ' ⌄'}`}
+                label={`${ptBR.filterGroup[dimension]}${filters[dimension] ? ' ✓' : ''}`}
+                icon={
+                  dimension === 'EMOTION'
+                    ? 'heart'
+                    : dimension === 'TIME_OF_DAY'
+                      ? 'moment'
+                      : 'sparkles'
+                }
+                stacked
                 accessibilityLabel={ptBR.filterToggle(
                   ptBR.filterGroup[dimension],
                 )}
@@ -326,11 +334,8 @@ export function CatalogScreen({
   );
 
   return (
-    <View style={[styles.root, { backgroundColor: tokens.background }]}>
-      <ScrollView
-        contentContainerStyle={styles.pageContent}
-        keyboardShouldPersistTaps="handled"
-      >
+    <View style={styles.root}>
+      <View style={styles.pageContent}>
         <View style={styles.shell}>
           <View style={[styles.discovery, wide && styles.wideDiscovery]}>
             {introduction}
@@ -409,10 +414,13 @@ export function CatalogScreen({
               )}
               {featured && (
                 <View
+                  onPointerEnter={() => setFeaturedHovered(true)}
+                  onPointerLeave={() => setFeaturedHovered(false)}
                   style={[styles.featured, { backgroundColor: tokens.chip }]}
                 >
                   <StoryCover
                     story={featured}
+                    hovered={featuredHovered}
                     active={visible && featured.id === playingStoryId}
                     playheadSeconds={
                       featured.id === playingStoryId
@@ -453,6 +461,7 @@ export function CatalogScreen({
                     </Text>
                     <ActionButton
                       label={ptBR.finalStoryDetails}
+                      icon="book"
                       accessibilityLabel={ptBR.openStory(featured.title)}
                       onPress={() => onOpenStory(featured.id)}
                     />
@@ -463,7 +472,7 @@ export function CatalogScreen({
           </View>
           {!wide && supportingSection}
         </View>
-      </ScrollView>
+      </View>
     </View>
   );
 }
@@ -479,6 +488,7 @@ function SupportingStory({
 }) {
   const { tokens } = useAppearance();
   const [focused, setFocused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   return (
     <Pressable
       accessibilityRole="button"
@@ -486,6 +496,8 @@ function SupportingStory({
       onPress={onPress}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
       style={({ pressed }) => [
         styles.supportingStory,
         {
@@ -494,7 +506,12 @@ function SupportingStory({
         },
       ]}
     >
-      <StoryCover story={story} active={active} thumbnail />
+      <StoryCover
+        story={story}
+        active={active}
+        hovered={hovered || focused}
+        thumbnail
+      />
       <View style={styles.supportingCopy}>
         <Text
           style={[
@@ -568,7 +585,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
-  searchInput: { flex: 1, fontSize: 16, minWidth: 0, minHeight: 44 },
+  searchInput: {
+    flex: 1,
+    fontSize: 16,
+    minWidth: 0,
+    minHeight: 44,
+    borderWidth: 0,
+    outlineWidth: 0,
+    backgroundColor: 'transparent',
+  },
   filterSection: { gap: 12 },
   filterGroups: { flexDirection: 'row', gap: 6 },
   groupButton: { flex: 1, paddingHorizontal: 6 },

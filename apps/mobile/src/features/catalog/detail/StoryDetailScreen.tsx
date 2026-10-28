@@ -1,11 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import type { StoryDetailResponse } from '@story/contracts';
 
 import { ActionButton } from '../../../components/StoryControls';
@@ -13,15 +7,19 @@ import { StoryCover } from '../../../components/StoryCover';
 import { ptBR } from '../../../locales/pt-BR';
 import { ApiClientError, catalogApi } from '../../../services/api/client';
 import { useAppearance } from '../../../theme/AppearanceContext';
+import type { PlaybackStatus } from '../../player/playback-adapter';
+import { playbackAction } from '../../player/playback-presentation';
 
 interface StoryDetailScreenProps {
   id: string;
+  playbackStatus: PlaybackStatus | null;
   onBack: () => void;
   onListen: (story: StoryDetailResponse) => void;
 }
 
 export function StoryDetailScreen({
   id,
+  playbackStatus,
   onBack,
   onListen,
 }: StoryDetailScreenProps) {
@@ -59,16 +57,15 @@ export function StoryDetailScreen({
   }, [id, reload]);
 
   const body = { color: tokens.textMuted, fontFamily: tokens.bodyFont };
+  const action = playbackAction(playbackStatus);
   return (
-    <ScrollView
-      style={{ backgroundColor: tokens.background }}
-      contentContainerStyle={styles.page}
-    >
+    <View testID="story-detail" style={styles.page}>
       <View style={styles.shell}>
         <ActionButton
           compact
           variant="soft"
           label={ptBR.backToCatalog}
+          icon="arrow-left"
           onPress={onBack}
           style={styles.back}
         />
@@ -155,7 +152,9 @@ export function StoryDetailScreen({
                   {ptBR.authorCredit(story.author)}
                 </Text>
                 <ActionButton
-                  label={ptBR.listenToStory}
+                  label={action.label}
+                  icon={action.icon}
+                  disabled={action.disabled}
                   onPress={() => onListen(story)}
                 />
               </View>
@@ -176,7 +175,7 @@ export function StoryDetailScreen({
           </>
         )}
       </View>
-    </ScrollView>
+    </View>
   );
 }
 

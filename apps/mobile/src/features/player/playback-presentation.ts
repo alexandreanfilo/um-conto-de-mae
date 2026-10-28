@@ -15,6 +15,32 @@ export function playbackLabel(status: PlaybackStatus) {
   return status.playing ? ptBR.audioPlaying : ptBR.audioPaused;
 }
 
+export function playbackAction(status: PlaybackStatus | null) {
+  if (!status)
+    return {
+      label: ptBR.listenToStory,
+      icon: 'play' as const,
+      disabled: false,
+    };
+  if (status.error)
+    return {
+      label: ptBR.retryAudio,
+      icon: 'rotate-ccw' as const,
+      disabled: false,
+    };
+  if (status.playing)
+    return { label: ptBR.pauseAudio, icon: 'pause' as const, disabled: false };
+  if (status.loading)
+    return { label: ptBR.audioLoading, icon: 'play' as const, disabled: true };
+  if (status.ended)
+    return {
+      label: ptBR.replayStory,
+      icon: 'rotate-ccw' as const,
+      disabled: false,
+    };
+  return { label: ptBR.playAudio, icon: 'play' as const, disabled: false };
+}
+
 export interface SeekControlProps {
   position: number;
   duration: number;

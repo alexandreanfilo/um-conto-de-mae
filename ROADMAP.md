@@ -23,6 +23,18 @@ As etapas 1–4 compõem o MVP. As etapas 5–9 ficam planejadas como evolução
 
 The approved Pen `FINAL` frames now guide the next UI revision. The first increment updates semantic day/night tokens, Fredoka/Nunito Sans typography, shared presentation controls, local concept artwork and the responsive catalog. Existing API eligibility, result ordering and playback ownership remain unchanged. The subsequent listening/adult-access increment is implemented and its listed web flows have now been exercised through Playwright MCP. Earlier Stitch visual acceptance does not establish acceptance of this revision. See [the catalog decision](docs/decisions/0003-picture-book-catalog.md), [the listening decision](docs/decisions/0004-picture-book-listening.md), [the initial catalog record](docs/validation/picture-book-catalog-increment.md), and [the current MCP verification](docs/validation/pen-final-listening.md). Native verification and final user approval remain pending.
 
+### Visual polish — isolated 8082 preview
+
+The `ui/redesign-pendev` worktree now adds a viewport day/night sky, generated vector branding, colored Lucide/SVG icon medallions, borderless normal input surfaces and cover/button hover feedback. Playback remains authoritative and unchanged; decorative motion respects reduced motion and touch capabilities. Only the redesign preview on 8082 is updated; the legacy 8081 worktree remains intact. See [the motion/asset decision](docs/decisions/0005-illustrated-motion.md) and [actual MCP verification](docs/validation/visual-polish-8082.md). User visual review and real native-device verification remain pending.
+
+The subsequent user-requested refinement gives all four screens one viewport-height scroller with a fixed header/dock, and replaces the imagined mother silhouette with the original house/heart/family vector plus a book. Catalog offset, playback continuity and local input validation are preserved. See [the layout/brand decision](docs/decisions/0006-viewport-scroll-and-family-mark.md) and [the new MCP verification](docs/validation/viewport-scroll-family-8082.md). This remains an uncommitted 8082 preview pending visual review, not an update to 8081 or native-device approval.
+
+**Inline listening follow-up:** pressing listen now preserves the story page and its offset, revealing the persistent bottom player with reduced-motion-aware slide/fade feedback. Seek, skip, pause/resume, retry and replay live in that dock. The large `PlayerScreen` component and Pen designs are retained for later use, with no entry in active navigation. See [decision 0007](docs/decisions/0007-inline-listening-dock.md) and [actual MCP verification](docs/validation/inline-listening-8082.md). This supersedes automatic navigation to the full player; native-device and final visual approval remain pending.
+
+### Persistent restoration and recovery checkpoints
+
+The later 8082 refinements have been restored from successful source operations recorded in the original session into `/home/alexandreanfilo/um-conto-de-mae-ui-redesign-pendev`, preserving the separate main/8081 worktree. Favicon integration is protected by checkpoint `5379949`; restored motion, original-family branding, viewport scrolling and centered inline playback have fresh Playwright MCP verification. See [the recovery decision](docs/decisions/0008-persistent-refinement-restoration.md) and [current verification](docs/validation/restored-refinements-8082.md). Real native-device acceptance remains pending.
+
 ## 2. Arquitetura, stack e decisões de implementação
 
 | Tema | Proposta | Motivo e limite |

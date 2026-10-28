@@ -1,0 +1,5 @@
+Total messages: 4 (Errors: 2, Warnings: 0)
+Returning 2 messages for level "error"
+
+[ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:3000/api/v1/stories?page=1&pageSize=7:0
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/api/v1/stories/b8d9e06f-5315-4d00-a268-2b7106387604:0

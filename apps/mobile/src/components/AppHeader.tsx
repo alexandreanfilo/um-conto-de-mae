@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -8,8 +7,7 @@ import {
   View,
 } from 'react-native';
 
-import stitchLogoDay from '../../assets/stitch-logo-day.png';
-import stitchLogoNight from '../../assets/stitch-logo-night.png';
+import { BrandMark } from './BrandMark';
 import { ptBR } from '../locales/pt-BR';
 import { useAppearance } from '../theme/AppearanceContext';
 import { ActionButton } from './StoryControls';
@@ -29,7 +27,7 @@ export function AppHeader({
       <View style={styles.header}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={ptBR.backToCatalog}
+          accessibilityLabel={ptBR.brandHome}
           onPress={onCatalog}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -41,12 +39,7 @@ export function AppHeader({
             },
           ]}
         >
-          <Image
-            accessible={false}
-            resizeMode="contain"
-            source={appearance === 'night' ? stitchLogoNight : stitchLogoDay}
-            style={styles.logo}
-          />
+          <BrandMark compact={width < 600} />
           <Text
             style={[
               styles.title,
@@ -54,14 +47,17 @@ export function AppHeader({
               width < 600 && styles.smallTitle,
             ]}
           >
-            {ptBR.applicationTitle}
+            {ptBR.brandWordmark}
           </Text>
         </Pressable>
         <View style={styles.actions}>
           <ActionButton
             compact
             variant="soft"
-            label={appearance === 'night' ? '☀' : '☾'}
+            label={appearance === 'night' ? ptBR.themeDay : ptBR.themeNight}
+            icon={appearance === 'night' ? 'sun' : 'moon'}
+            iconOnly
+            style={styles.themeButton}
             labelSize={20}
             accessibilityLabel={
               appearance === 'night' ? ptBR.themeDay : ptBR.themeNight
@@ -73,7 +69,9 @@ export function AppHeader({
           <ActionButton
             compact
             variant="lilac"
-            label={width < 600 ? ptBR.adultAccountShort : ptBR.adultAccount}
+            label={ptBR.adultAccount}
+            icon="user"
+            iconOnly={width < 600}
             onPress={onAdultAccount}
             accessibilityLabel={ptBR.adultAccount}
           />
@@ -104,8 +102,8 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     padding: 2,
   },
-  logo: { width: 30, height: 36 },
-  title: { fontSize: 20, maxWidth: 180, flexShrink: 1 },
-  smallTitle: { fontSize: 16, maxWidth: 100 },
+  themeButton: { width: 52, paddingHorizontal: 0 },
+  title: { fontSize: 24, maxWidth: 180, flexShrink: 1, lineHeight: 26 },
+  smallTitle: { fontSize: 19, maxWidth: 120, lineHeight: 22 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 });

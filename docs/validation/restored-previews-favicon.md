@@ -1,5 +1,8 @@
 # Persistent previews and branded favicon
 
+> Historical checkpoint record. Current persistent-worktree restoration and fresh verification are documented in [restored-refinements-8082.md](restored-refinements-8082.md). Earlier temporary paths, test counts and preview status below describe that earlier checkpoint.
+
+
 ## Running versions
 
 - `http://localhost:8081/`: main `dc2b8de`, from `/home/alexandreanfilo/um-conto-de-mae`. No tracked or untracked source changes were made in main.

@@ -1,0 +1,8 @@
+7. [GET] http://localhost:3000/api/v1/categories => [200] OK
+8. [GET] http://localhost:3000/api/v1/stories?page=1&pageSize=7 => [200] OK
+11. [GET] http://localhost:3000/api/v1/stories?page=1&pageSize=7&emotion=calm => [200] OK
+12. [GET] http://localhost:3000/api/v1/stories?page=1&pageSize=7&emotion=calm&q=Piquenique => [200] OK
+19. [GET] http://localhost:3000/api/v1/categories => [200] OK
+20. [GET] http://localhost:3000/api/v1/stories?page=1&pageSize=7 => [200] OK
+
+Note: 16 static requests not shown, run with "static" option to see them.

@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import type { StorySummary } from '@story/contracts';
 
 import { ActionButton } from '../../components/StoryControls';
@@ -7,7 +13,12 @@ import { StoryCover } from '../../components/StoryCover';
 import { ptBR } from '../../locales/pt-BR';
 import { useAppearance } from '../../theme/AppearanceContext';
 import type { PlaybackStatus } from './playback-adapter';
-import { playbackClock, playbackLabel } from './playback-presentation';
+import {
+  playbackAction,
+  playbackClock,
+  playbackLabel,
+} from './playback-presentation';
+import { SeekControl } from './SeekControl';
 
 interface PlaybackDockProps {
   story: StorySummary;
@@ -15,7 +26,8 @@ interface PlaybackDockProps {
   onPlay: () => void;
   onPause: () => void;
   onRetry: () => void;
-  onOpenPlayer: () => void;
+  onSeek: (position: number) => void;
+  onOpenStory: () => void;
 }
 
 export function PlaybackDock({
@@ -24,18 +36,22 @@ export function PlaybackDock({
   onPlay,
   onPause,
   onRetry,
-  onOpenPlayer,
+  onSeek,
+  onOpenStory,
 }: PlaybackDockProps) {
   const { tokens } = useAppearance();
+  const { width } = useWindowDimensions();
+  const wide = width >= 768;
   const [focused, setFocused] = useState(false);
   const duration = status.duration ?? story.durationMs / 1000;
-  const label = status.error
-    ? ptBR.retryAudio
-    : status.ended
-      ? ptBR.replayStory
-      : status.playing
-        ? ptBR.pauseAudio
-        : ptBR.playAudio;
+  const action = playbackAction(status);
+  const canSeek =
+    status.duration !== null &&
+    duration > 0 &&
+    !status.error &&
+    !status.loading;
+  const secondary = { color: tokens.textMuted, fontFamily: tokens.bodyFont };
+
   return (
     <View
       style={[
@@ -43,96 +59,139 @@ export function PlaybackDock({
         { backgroundColor: tokens.surface, borderColor: tokens.border },
       ]}
     >
-      <View style={styles.dock}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={ptBR.openPlayer}
-          onPress={onOpenPlayer}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-          style={[
-            styles.open,
-            { borderColor: focused ? tokens.focus : 'transparent' },
-          ]}
-        >
-          <StoryCover story={story} thumbnail style={styles.cover} />
-          <View style={styles.copy}>
-            <Text
+      <View style={styles.shell}>
+        <View style={[styles.row, !wide && styles.stackedRow]}>
+          <View style={[styles.identity, !wide && styles.stackedIdentity]}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${ptBR.openPlayingStory}: ${story.title}`}
+              onPress={onOpenStory}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
               style={[
-                styles.title,
-                { color: tokens.text, fontFamily: tokens.labelFont },
+                styles.open,
+                { borderColor: focused ? tokens.focus : 'transparent' },
               ]}
             >
-              {story.title}
-            </Text>
-            <Text
-              style={[
-                styles.state,
-                { color: tokens.textMuted, fontFamily: tokens.bodyFont },
-              ]}
-            >
-              {ptBR.dockProgress(
-                playbackLabel(status),
-                playbackClock(status.position),
-                playbackClock(duration),
-              )}
-            </Text>
+              <StoryCover story={story} thumbnail style={styles.cover} />
+              <View style={styles.copy}>
+                <Text
+                  numberOfLines={1}
+                  style={[
+                    styles.title,
+                    { color: tokens.text, fontFamily: tokens.labelFont },
+                  ]}
+                >
+                  {story.title}
+                </Text>
+                <Text
+                  numberOfLines={1}
+                  accessibilityLiveRegion="polite"
+                  accessibilityRole={status.error ? 'alert' : undefined}
+                  style={[styles.state, secondary]}
+                >
+                  {playbackLabel(status)}
+                </Text>
+              </View>
+            </Pressable>
           </View>
-        </Pressable>
-        <ActionButton
-          compact
-          label={status.error ? '↻' : status.playing ? 'Ⅱ' : '▶'}
-          labelSize={20}
-          accessibilityLabel={label}
-          disabled={status.loading && !status.playing}
-          onPress={status.error ? onRetry : status.playing ? onPause : onPlay}
-          style={styles.control}
-        />
-        <ActionButton
-          compact
-          variant="soft"
-          label="⌃"
-          labelSize={24}
-          accessibilityLabel={ptBR.openPlayer}
-          onPress={onOpenPlayer}
-          style={styles.control}
-        />
+          <View testID="dock-controls" style={styles.controls}>
+            <ActionButton
+              compact
+              variant="soft"
+              label={ptBR.skipBack}
+              icon="rotate-ccw"
+              iconOnly
+              disabled={!canSeek}
+              onPress={() => onSeek(Math.max(0, status.position - 15))}
+              style={styles.skip}
+            />
+            <ActionButton
+              compact
+              label={action.label}
+              icon={action.icon}
+              iconOnly
+              disabled={action.disabled}
+              onPress={
+                status.error ? onRetry : status.playing ? onPause : onPlay
+              }
+              style={styles.control}
+            />
+            <ActionButton
+              compact
+              variant="soft"
+              label={ptBR.skipForward}
+              icon="rotate-cw"
+              iconOnly
+              disabled={!canSeek}
+              onPress={() => onSeek(Math.min(duration, status.position + 15))}
+              style={styles.skip}
+            />
+          </View>
+          {wide && (
+            <View
+              aria-hidden
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+              style={styles.balance}
+            />
+          )}
+        </View>
+        <View style={styles.progress}>
+          <Text style={[styles.time, secondary]}>
+            {playbackClock(status.position)}
+          </Text>
+          <View style={styles.seek}>
+            <SeekControl
+              position={status.position}
+              duration={duration}
+              disabled={!canSeek}
+              onSeek={onSeek}
+            />
+          </View>
+          <Text style={[styles.time, secondary]}>
+            {playbackClock(duration)}
+          </Text>
+        </View>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  outer: { borderTopWidth: 1, paddingHorizontal: 20, paddingVertical: 12 },
-  dock: {
-    width: '100%',
-    maxWidth: 1240,
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
+  outer: { borderTopWidth: 1, paddingHorizontal: 16, paddingVertical: 8 },
+  shell: { width: '100%', maxWidth: 1240, alignSelf: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  stackedRow: { flexDirection: 'column', gap: 0 },
+  identity: { flex: 1, minWidth: 0 },
+  stackedIdentity: { flex: 0, alignSelf: 'stretch' },
+  balance: { flex: 1, minWidth: 0 },
   open: {
     flex: 1,
     minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
     minHeight: 52,
     borderWidth: 2,
     borderRadius: 12,
   },
   cover: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
   },
-  copy: { flex: 1, minWidth: 0, gap: 4 },
+  copy: { flex: 1, minWidth: 0, gap: 2 },
   title: { fontSize: 16 },
   state: { fontSize: 12, lineHeight: 18 },
+  controls: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   control: { width: 48, minHeight: 48, paddingHorizontal: 0 },
+  skip: { width: 44, minHeight: 44, paddingHorizontal: 0 },
+  progress: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  seek: { flex: 1, minWidth: 44 },
+  time: { fontSize: 12, lineHeight: 18 },
 });

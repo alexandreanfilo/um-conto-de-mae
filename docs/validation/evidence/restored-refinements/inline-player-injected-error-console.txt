@@ -1,0 +1,4 @@
+Total messages: 3 (Errors: 1, Warnings: 0)
+Returning 1 messages for level "error"
+
+[ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:3000/api/v1/audio/690e6065-0871-4841-bdd9-40aefd7f4c37/content:0

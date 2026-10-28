@@ -1,10 +1,4 @@
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import type { StoryDetailResponse } from '@story/contracts';
 
 import { ActionButton } from '../../components/StoryControls';
@@ -46,15 +40,13 @@ export function PlayerScreen({
   const secondary = { color: tokens.textMuted, fontFamily: tokens.bodyFont };
 
   return (
-    <ScrollView
-      style={{ backgroundColor: tokens.background }}
-      contentContainerStyle={styles.page}
-    >
+    <View style={styles.page}>
       <View style={styles.shell}>
         <ActionButton
           compact
           variant="soft"
           label={ptBR.backToStory}
+          icon="arrow-left"
           onPress={onBack}
           style={styles.back}
         />
@@ -121,20 +113,28 @@ export function PlayerScreen({
                   </View>
                 </View>
                 {completed ? (
-                  <ActionButton label={ptBR.replayStory} onPress={onPlay} />
+                  <ActionButton
+                    label={ptBR.replayStory}
+                    icon="rotate-ccw"
+                    onPress={onPlay}
+                  />
                 ) : (
                   <View style={styles.controls}>
                     <ActionButton
                       variant="soft"
                       compact
-                      label="↶ 15 s"
+                      label="15 s"
+                      icon="rotate-ccw"
+                      stacked
                       accessibilityLabel={ptBR.skipBack}
                       disabled={!canSeek}
                       onPress={() => onSeek(Math.max(0, status.position - 15))}
                       style={styles.skip}
                     />
                     <ActionButton
-                      label={status.playing ? 'Ⅱ' : '▶'}
+                      label={status.playing ? ptBR.pauseAudio : ptBR.playAudio}
+                      icon={status.playing ? 'pause' : 'play'}
+                      iconOnly
                       labelSize={30}
                       accessibilityLabel={
                         status.playing ? ptBR.pauseAudio : ptBR.playAudio
@@ -146,7 +146,9 @@ export function PlayerScreen({
                     <ActionButton
                       variant="soft"
                       compact
-                      label="15 s ↷"
+                      label="15 s"
+                      icon="rotate-cw"
+                      stacked
                       accessibilityLabel={ptBR.skipForward}
                       disabled={!canSeek}
                       onPress={() =>
@@ -172,12 +174,13 @@ export function PlayerScreen({
             <ActionButton
               variant="soft"
               label={completed ? ptBR.backToCatalog : ptBR.exploreStories}
+              icon="book"
               onPress={onExplore}
             />
           </View>
         </View>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
@@ -224,7 +227,7 @@ const styles = StyleSheet.create({
     borderRadius: 44,
     paddingHorizontal: 0,
   },
-  skip: { minWidth: 64 },
+  skip: { minWidth: 64, paddingHorizontal: 4 },
   state: { fontSize: 14, textAlign: 'center' },
   feedback: { padding: 20, borderRadius: 24, gap: 16 },
 });

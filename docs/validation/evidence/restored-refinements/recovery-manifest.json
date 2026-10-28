@@ -1,0 +1,137 @@
+{
+  "base": "258e762",
+  "faviconCheckpoint": "5379949",
+  "worktree": "/home/alexandreanfilo/um-conto-de-mae-ui-redesign-pendev",
+  "unresolvedSuccessfulEdits": 0,
+  "method": "Replay successful project-local write/edit operations from the existing session; re-export preserved SVG artwork; retain current favicon checkpoint. No session transcript or private runtime configuration is included.",
+  "dependencies": {
+    "react-native-svg": "15.15.4",
+    "lucide-react-native": "1.62.0"
+  },
+  "files": [
+    {
+      "path": "ROADMAP.md",
+      "sha256": "43d8691f6b1d72b6fcb1eed488a1cae72e7c9fde731728b4fcc05c54270e621e"
+    },
+    {
+      "path": "apps/mobile/assets/brand/story-embrace.svg",
+      "sha256": "bd6783dc6c3b673ba5646f6624baf49c359061d8b165b3543bcc63a3a4dfe63f"
+    },
+    {
+      "path": "apps/mobile/assets/brand/story-embrace.ts",
+      "sha256": "5ba3779d76a3343cb543aa61ff6f0389d3d778b7b3c1c9d3fad9faa127413173"
+    },
+    {
+      "path": "apps/mobile/assets/brand/story-family.svg",
+      "sha256": "25354522a9af2da7139cf7d6d35d18cdcf5492f8d3334baec610391da0cc7272"
+    },
+    {
+      "path": "apps/mobile/assets/brand/story-family.ts",
+      "sha256": "7ee1983121b649620bacf1758290d37b28b510935240be61b8b5612d7291964b"
+    },
+    {
+      "path": "apps/mobile/package.json",
+      "sha256": "cefe96a94687907fbdbf88c081471479ea73024755fb76f2103d809e13b6d8ca"
+    },
+    {
+      "path": "apps/mobile/src/App.tsx",
+      "sha256": "2e32cc108db15a88331f91bd3a7df37c978f3a7ce1f9ce3403427b03533b5554"
+    },
+    {
+      "path": "apps/mobile/src/components/AppHeader.tsx",
+      "sha256": "a7ebca2e302a207ce05a895df20f95852ce11b23d58016b7cb793db2e864a252"
+    },
+    {
+      "path": "apps/mobile/src/components/BrandMark.tsx",
+      "sha256": "09b3fc39b8a7698795ff477b21acdb5095d89b2ea14b046131c2cfda98f8f202"
+    },
+    {
+      "path": "apps/mobile/src/components/StoryControls.tsx",
+      "sha256": "d76b1ecbc0de43d09e39337ff70ba96fd5763260c02e715023292ea8d7838281"
+    },
+    {
+      "path": "apps/mobile/src/components/StoryCover.tsx",
+      "sha256": "4fed5eced1dd04d0a15536502e086d43e8eb3906806be0f89b274554a0f105ca"
+    },
+    {
+      "path": "apps/mobile/src/components/StoryIcon.tsx",
+      "sha256": "6d95a568d59732195f33f73f57b9bdb38f9e61572ce5824bb9cf5c495160c793"
+    },
+    {
+      "path": "apps/mobile/src/components/StorySky.tsx",
+      "sha256": "1b078f0cf6d8c4ae5b6f2d2bf7cd9d0c8defd5f4c57b070460af64240c8566ed"
+    },
+    {
+      "path": "apps/mobile/src/components/StorySky.web.tsx",
+      "sha256": "170188d809a1acafd587b93e83e21d04f3645a5173faca8c556414fe7dd53f30"
+    },
+    {
+      "path": "apps/mobile/src/components/useMotionEnvironment.ts",
+      "sha256": "c1b704214ae9b2d70658998f1e8aa4ab8c365015c15896d5c02a5c68f5d52e93"
+    },
+    {
+      "path": "apps/mobile/src/features/auth/LoginScreen.tsx",
+      "sha256": "745c049f555fcd78928e6e5b01b32952b058d8b1f33bf4b4a51f3765d55e31e3"
+    },
+    {
+      "path": "apps/mobile/src/features/catalog/detail/StoryDetailScreen.tsx",
+      "sha256": "b7038f0d8663c569de1ce4578891c1b3691c631febaf74e5eaeb218e2f42e6da"
+    },
+    {
+      "path": "apps/mobile/src/features/catalog/list/CatalogScreen.tsx",
+      "sha256": "4c9fab8996697d1f999424122e08648442f6e7bf0a76cc7ac66e15cae4bbcf0d"
+    },
+    {
+      "path": "apps/mobile/src/features/player/PlaybackDock.tsx",
+      "sha256": "f60e2168a82ec1a7be44de73acc3bc01a0303ae390aa9b53bb4ad0b08df043c8"
+    },
+    {
+      "path": "apps/mobile/src/features/player/PlayerScreen.tsx",
+      "sha256": "a15eeacf73892c06c62af89c0620ae94a398f187e62e05c2320a879bc0913359"
+    },
+    {
+      "path": "apps/mobile/src/features/player/playback-presentation.ts",
+      "sha256": "1d215d0f5538bd85a7c103e5796810361f8bd1d3c8040638d3efa0705025124b"
+    },
+    {
+      "path": "apps/mobile/src/locales/pt-BR.ts",
+      "sha256": "48d9e8f424d070e39789c9efa27d4e7a4bd2587693dd1dea645d0147a69b30f5"
+    },
+    {
+      "path": "apps/mobile/test/brand-artwork.test.mjs",
+      "sha256": "c614e662c608584df5ecd65195253968bba8b598f93ed1470bfe5917a313238e"
+    },
+    {
+      "path": "apps/mobile/test/playback-presentation.test.mjs",
+      "sha256": "823edd30ceaec34ad2766e9c04fab9d6bd9d895af7fe979adecb9161576ebe34"
+    },
+    {
+      "path": "docs/decisions/0005-illustrated-motion.md",
+      "sha256": "f7c41182917620411dddf1e06b0311376811cac4e4f67d813044474f076c70b0"
+    },
+    {
+      "path": "docs/decisions/0006-viewport-scroll-and-family-mark.md",
+      "sha256": "aed34f482535d3e1cac0cb501815a90d6cb2d2c41e524cc564c6a4cc38470054"
+    },
+    {
+      "path": "docs/decisions/0007-inline-listening-dock.md",
+      "sha256": "5d6485fe890604bf51e7518af01d56962593e1b386d75810a3db6517bb49309a"
+    },
+    {
+      "path": "docs/validation/inline-listening-8082.md",
+      "sha256": "12c6e635e875e067728d4411fac9cab5998b989fb81e72a2e9ffb65c7e156c54"
+    },
+    {
+      "path": "docs/validation/viewport-scroll-family-8082.md",
+      "sha256": "d6512c13fb8260147c87a1fc38f1a5c3fac3641bbd18c4e0f6eb590be250a187"
+    },
+    {
+      "path": "docs/validation/visual-polish-8082.md",
+      "sha256": "d6a389aafa809e2653b2cee6a7f2340d5d2ddd1c89bdd626d5a5c9518714e363"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "44abb1b2c406eb48c474d300c3d2992bbe065d145978ac3d41fa2cec789d5793"
+    }
+  ]
+}

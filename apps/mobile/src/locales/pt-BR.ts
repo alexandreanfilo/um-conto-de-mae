@@ -9,6 +9,8 @@ const categoryLabels: Record<string, string> = {
 
 export const ptBR = {
   applicationTitle: 'Um Conto de Mãe',
+  brandWordmark: 'Um Conto\nde Mãe',
+  brandHome: 'Um Conto de Mãe — início',
   completedHeading: 'História concluída',
   replayStory: 'Ouvir novamente',
   storyFinishedMessage: 'A história terminou. O carinho fica.',
@@ -132,6 +134,7 @@ export const ptBR = {
   listenToStory: 'Ouvir esta história',
   backToStory: 'Voltar à história',
   openPlayer: 'Abrir reprodutor completo',
+  openPlayingStory: 'Ver a história em reprodução',
   playbackProgress: (position: string, duration: string) =>
     `Reprodução ${position} de ${duration}`,
   nowPlaying: 'Agora ouvindo',

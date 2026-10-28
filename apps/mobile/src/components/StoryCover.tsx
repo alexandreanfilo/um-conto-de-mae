@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  AccessibilityInfo,
   Animated,
-  AppState,
   Easing,
   Image,
   Platform,
@@ -17,6 +15,7 @@ import antonioConcept from '../../assets/story-art/antonio-concept.png';
 import { ptBR } from '../locales/pt-BR';
 import { useAppearance } from '../theme/AppearanceContext';
 import { StoryArtwork } from '../features/catalog/list/StoryArtwork';
+import { useMotionEnvironment } from './useMotionEnvironment';
 
 // These local concept assets do not change the editorial record or publication state.
 function conceptFor(title: string): ImageSourcePropType | undefined {
@@ -41,6 +40,7 @@ interface StoryCoverProps {
   active?: boolean;
   thumbnail?: boolean;
   playheadSeconds?: number;
+  hovered?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -49,13 +49,15 @@ export function StoryCover({
   active = false,
   thumbnail = false,
   playheadSeconds,
+  hovered = false,
   style,
 }: StoryCoverProps) {
   const { appearance, tokens } = useAppearance();
   const host = useRef<View>(null);
   const camera = useRef(new Animated.Value(0)).current;
-  const [reduced, setReduced] = useState(true);
-  const [foreground, setForeground] = useState(true);
+  const { reduced, foreground, finePointer } = useMotionEnvironment();
+  const hover = useRef(new Animated.Value(0)).current;
+  const [localHover, setLocalHover] = useState(false);
   const [visible, setVisible] = useState(true);
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const source =
@@ -64,39 +66,19 @@ export function StoryCover({
       : conceptFor(story.title);
 
   useEffect(() => {
-    let mounted = true;
-    void AccessibilityInfo.isReduceMotionEnabled().then((value) => {
-      if (mounted) setReduced(value);
+    if (reduced || !foreground || !finePointer) {
+      hover.setValue(0);
+      return;
+    }
+    const animation = Animated.timing(hover, {
+      toValue: hovered || localHover ? 1 : 0,
+      duration: 650,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: Platform.OS !== 'web',
     });
-    const motion = AccessibilityInfo.addEventListener(
-      'reduceMotionChanged',
-      setReduced,
-    );
-    const app = AppState.addEventListener('change', (state) =>
-      setForeground(state === 'active'),
-    );
-    if (Platform.OS !== 'web')
-      return () => {
-        mounted = false;
-        motion.remove();
-        app.remove();
-      };
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => {
-      setReduced(media.matches);
-      setForeground(!document.hidden);
-    };
-    media.addEventListener('change', sync);
-    document.addEventListener('visibilitychange', sync);
-    sync();
-    return () => {
-      mounted = false;
-      motion.remove();
-      app.remove();
-      media.removeEventListener('change', sync);
-      document.removeEventListener('visibilitychange', sync);
-    };
-  }, []);
+    animation.start();
+    return () => animation.stop();
+  }, [finePointer, foreground, hover, hovered, localHover, reduced]);
 
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof IntersectionObserver === 'undefined')
@@ -145,6 +127,8 @@ export function StoryCover({
   return (
     <View
       ref={host}
+      onPointerEnter={() => setLocalHover(true)}
+      onPointerLeave={() => setLocalHover(false)}
       accessible
       accessibilityRole="image"
       accessibilityLabel={ptBR.artworkFor(story.title)}
@@ -155,22 +139,40 @@ export function StoryCover({
         style,
       ]}
     >
-      {source ? (
-        <Animated.View
-          style={[
-            StyleSheet.absoluteFill,
-            {
-              transform: [
-                {
-                  scale: camera.interpolate({
+      <Animated.View
+        style={[
+          StyleSheet.absoluteFill,
+          {
+            transform: [
+              {
+                scale: Animated.add(
+                  camera.interpolate({
                     inputRange: [0, 1],
                     outputRange: [1, 1.04],
                   }),
-                },
-              ],
-            },
-          ]}
-        >
+                  hover.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0, 0.04],
+                  }),
+                ),
+              },
+              {
+                rotate: hover.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: ['0deg', '-1deg'],
+                }),
+              },
+              {
+                translateY: hover.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0, -3],
+                }),
+              },
+            ],
+          },
+        ]}
+      >
+        {source ? (
           <Image
             source={source}
             resizeMode="cover"
@@ -179,15 +181,22 @@ export function StoryCover({
               if (story.artworkUrl) setFailedSource(story.artworkUrl);
             }}
           />
-        </Animated.View>
-      ) : (
-        <StoryArtwork
-          appearance={appearance}
-          artworkUrl={null}
-          label={ptBR.artworkFor(story.title)}
-          style={styles.fallback}
-        />
-      )}
+        ) : (
+          <View
+            aria-hidden={true}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            style={StyleSheet.absoluteFill}
+          >
+            <StoryArtwork
+              appearance={appearance}
+              artworkUrl={null}
+              label={ptBR.artworkFor(story.title)}
+              style={styles.fallback}
+            />
+          </View>
+        )}
+      </Animated.View>
     </View>
   );
 }

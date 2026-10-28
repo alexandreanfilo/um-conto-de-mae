@@ -1,0 +1,18 @@
+umcontodemae.com.br {
+	encode zstd gzip
+
+	@api path /api/v1 /api/v1/*
+	handle @api {
+		reverse_proxy api:3000
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+www.umcontodemae.com.br {
+	redir https://umcontodemae.com.br{uri} permanent
+}

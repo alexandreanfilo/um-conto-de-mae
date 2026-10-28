@@ -11,6 +11,9 @@ Local TypeScript monorepo for the Um Conto de Mãe story application. Stage 1 pr
 
 Expo runs on the host. PostgreSQL and the backend run through Docker Compose.
 
+For a public web deployment on an existing OCI Free Tier VM, follow the
+[OCI deployment runbook](docs/deployment/oci-free-tier.md).
+
 ## Configure the local environment
 
 Create the untracked local environment file:

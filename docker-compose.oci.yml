@@ -1,0 +1,30 @@
+name: um-conto-de-mae-oci
+
+services:
+  migrate:
+    image: um-conto-de-mae-migrate:oci
+    pull_policy: never
+
+  api:
+    image: um-conto-de-mae-api:oci
+    pull_policy: never
+    ports: !reset []
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./deploy/oci/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./apps/mobile/dist-web:/srv:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  caddy-data:
+  caddy-config:

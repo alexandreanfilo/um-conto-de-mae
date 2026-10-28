@@ -1,27 +1,31 @@
-name: um-conto-de-mae-oci
+name: story-live
 
 services:
+  postgres:
+    restart: unless-stopped
+
   migrate:
     image: um-conto-de-mae-migrate:oci
     pull_policy: never
 
   api:
     image: um-conto-de-mae-api:oci
+    restart: unless-stopped
     pull_policy: never
-    ports: !reset []
+    ports: !override
+      - '127.0.0.1:3001:3000'
 
   web:
     image: caddy:2-alpine
     restart: unless-stopped
+    network_mode: host
     depends_on:
       api:
         condition: service_healthy
-    ports:
-      - '80:80'
-      - '443:443'
     volumes:
       - ./deploy/oci/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./apps/mobile/dist-web:/srv:ro
+      - ./deploy/oci/gateway-web:/srv-gateway:ro
       - caddy-data:/data
       - caddy-config:/config
 

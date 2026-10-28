@@ -17,3 +17,4 @@ apps/mobile/dist-web/
 # User recordings and local-only review metadata stay outside version control.
 /apps/backend/assets/catalog/*.m4a
 /apps/backend/assets/catalog/*.local.json
+deploy/oci/gateway-web/

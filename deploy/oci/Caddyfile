@@ -1,9 +1,10 @@
 umcontodemae.com.br {
 	encode zstd gzip
+	header Cache-Control "no-cache"
 
 	@api path /api/v1 /api/v1/*
 	handle @api {
-		reverse_proxy api:3000
+		reverse_proxy 127.0.0.1:3001
 	}
 
 	handle {
@@ -15,4 +16,29 @@ umcontodemae.com.br {
 
 www.umcontodemae.com.br {
 	redir https://umcontodemae.com.br{uri} permanent
+}
+
+contodemae.com.br, umcontodemae.com, contodemae.com {
+	redir https://umcontodemae.com.br{uri} permanent
+}
+
+http://contodemae.com.br, http://umcontodemae.com, http://contodemae.com {
+	redir https://umcontodemae.com.br{uri} permanent
+}
+
+octoble.com {
+	encode zstd gzip
+	header Cache-Control "no-cache"
+	redir /apigateway /apigateway/ 308
+	handle_path /apigateway/gateway-api/* {
+		reverse_proxy 127.0.0.1:3000
+	}
+	handle_path /apigateway/* {
+		root * /srv-gateway
+		try_files {path} /index.html
+		file_server
+	}
+	handle {
+		respond "Not found" 404
+	}
 }

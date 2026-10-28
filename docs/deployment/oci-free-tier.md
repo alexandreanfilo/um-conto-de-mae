@@ -65,8 +65,11 @@ docker compose -f docker-compose.yml -f docker-compose.oci.yml up --no-build --d
 docker compose -f docker-compose.yml -f docker-compose.oci.yml ps
 ```
 
-The overlay removes the API host port. Caddy reaches the API through the Compose
-network, while PostgreSQL stays private. Keep both Caddy volumes and the base
+The overlay binds the story API to `127.0.0.1:3001`; the host-networked Caddy
+reaches it there and the gateway API at `127.0.0.1:3000`. PostgreSQL stays
+private. Prepare the gateway bundle as described in
+[the domain transition plan](oci-domain-transition.md) before starting Caddy.
+Keep both Caddy volumes and the base
 Compose volumes across restarts. Never use `down --volumes` for a normal update.
 
 ## Verify

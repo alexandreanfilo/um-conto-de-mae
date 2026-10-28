@@ -1,5 +1,9 @@
 FROM node:24.20.0-bookworm-slim AS build
 
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends ca-certificates openssl \
+    && rm -rf /var/lib/apt/lists/*
+
 ENV COREPACK_HOME=/tmp/corepack
 WORKDIR /workspace
 

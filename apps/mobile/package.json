@@ -9,9 +9,11 @@
     "lint": "eslint .",
     "start": "expo start",
     "web": "expo start --web",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test test/*.test.mjs"
   },
   "dependencies": {
+    "@expo-google-fonts/fredoka": "0.4.1",
     "@expo-google-fonts/lora": "0.4.2",
     "@expo-google-fonts/nunito-sans": "0.4.2",
     "@expo-google-fonts/plus-jakarta-sans": "0.4.2",
@@ -23,9 +25,11 @@
     "expo-audio": "~57.0.5",
     "expo-font": "~57.0.4",
     "expo-secure-store": "~57.0.4",
+    "lucide-react-native": "1.62.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.86.3",
+    "react-native-svg": "15.15.4",
     "react-native-web": "0.21.2"
   },
   "devDependencies": {

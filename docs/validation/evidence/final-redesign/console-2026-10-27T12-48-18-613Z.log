@@ -1,0 +1,10 @@
+[     242ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/apps/mobile/src/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:1489
+[     288ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined}
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/apps/mobile/src/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:1489
+[     338ms] [WARNING] Image: style.resizeMode is deprecated. Please use props.resizeMode. @ http://localhost:8081/apps/mobile/src/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:1489
+[   11995ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/:0
+[   13230ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/v1/auth/login:0
+[   14471ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:3000/api/v1/audio/68b317a8-8b93-470c-aeea-079e13daaec6/content:0
+[   20143ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/:0

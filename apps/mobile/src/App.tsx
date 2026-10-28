@@ -1,56 +1,43 @@
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
+  Animated,
+  Easing,
   Platform,
-  Pressable,
   SafeAreaView,
+  ScrollView,
   StyleSheet,
-  Text,
-  useWindowDimensions,
   View,
 } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { useFonts } from 'expo-font';
-import {
-  PlusJakartaSans_600SemiBold,
-  PlusJakartaSans_700Bold,
-} from '@expo-google-fonts/plus-jakarta-sans';
+import { Fredoka_500Medium } from '@expo-google-fonts/fredoka';
 import {
   NunitoSans_400Regular,
   NunitoSans_600SemiBold,
   NunitoSans_700Bold,
 } from '@expo-google-fonts/nunito-sans';
-import {
-  Quicksand_500Medium,
-  Quicksand_700Bold,
-} from '@expo-google-fonts/quicksand';
-import { Lora_400Regular_Italic } from '@expo-google-fonts/lora';
+import type { StoryDetailResponse } from '@story/contracts';
 
-import type { StoryDetailResponse, StorySummary } from '@story/contracts';
-
+import { AppHeader } from './components/AppHeader';
+import { StorySky } from './components/StorySky';
+import { useMotionEnvironment } from './components/useMotionEnvironment';
 import { AppearanceProvider, useAppearance } from './theme/AppearanceContext';
 import { LoginScreen } from './features/auth/LoginScreen';
 import { StoryDetailScreen } from './features/catalog/detail/StoryDetailScreen';
 import { CatalogScreen } from './features/catalog/list/CatalogScreen';
 import { PlaybackDock } from './features/player/PlaybackDock';
-import { PlayerScreen } from './features/player/PlayerScreen';
 import { usePlayback } from './features/player/usePlayback';
-import { initialPlaybackStatus } from './features/player/playback-adapter';
-import { catalogApi } from './services/api/client';
-import { ptBR } from './locales/pt-BR';
+
+type Screen = 'catalog' | 'login' | 'detail';
 
 export function App() {
   const [fontsLoaded, fontError] = useFonts({
-    PlusJakartaSans_600SemiBold,
-    PlusJakartaSans_700Bold,
+    Fredoka_500Medium,
     NunitoSans_400Regular,
     NunitoSans_600SemiBold,
     NunitoSans_700Bold,
-    Quicksand_700Bold,
-    Quicksand_500Medium,
-    Lora_400Regular_Italic,
   });
   if (!fontsLoaded && !fontError) return null;
-
   return (
     <AppearanceProvider>
       <AppContent />
@@ -59,259 +46,312 @@ export function App() {
 }
 
 function AppContent() {
-  const { width } = useWindowDimensions();
-  const mobile = width < 768;
-  const [screen, setScreen] = useState<
-    'catalog' | 'login' | 'detail' | 'player'
-  >('catalog');
+  const [screen, setScreen] = useState<Screen>('catalog');
   const [signedIn, setSignedIn] = useState(false);
-  const [selectedStoryId, setSelectedStoryId] = useState<string | null>(null);
-  const [selectedStory, setSelectedStory] =
-    useState<StoryDetailResponse | null>(null);
-  const [featuredStory, setFeaturedStory] = useState<StorySummary | null>(null);
-  const [previewLoading, setPreviewLoading] = useState(false);
-  const [previewError, setPreviewError] = useState(false);
-  const playback = usePlayback();
-  const { appearance, setAppearance, tokens } = useAppearance();
-  const dockStory =
-    selectedStory ?? (screen === 'catalog' ? featuredStory : null);
-  const dockVisible = Boolean(
-    dockStory && (screen === 'catalog' || screen === 'detail'),
+  const [viewedStoryId, setViewedStoryId] = useState<string | null>(null);
+  const [playingStory, setPlayingStory] = useState<StoryDetailResponse | null>(
+    null,
   );
-  const routeBottom = (dockVisible ? 124 : 0) + (mobile ? 72 : 0);
+  const [dockHeight, setDockHeight] = useState(96);
+  const [headerHeight, setHeaderHeight] = useState(96);
+  const [scrollbarWidth, setScrollbarWidth] = useState(0);
+  const scroll = useRef<ScrollView>(null);
+  const header = useRef<View>(null);
+  const dock = useRef<View>(null);
+  const positions = useRef<Partial<Record<Screen, number>>>({});
+  const offset = useRef(0);
+  const restoring = useRef(false);
+  const playback = usePlayback();
+  const { tokens } = useAppearance();
+  const dockVisible = playingStory !== null;
+  const entrance = useRef(new Animated.Value(0)).current;
+  const { reduced, foreground } = useMotionEnvironment();
 
-  async function activatePreview(autoplay: boolean) {
-    if (!featuredStory || previewLoading) return;
-    setPreviewLoading(true);
-    setPreviewError(false);
-    try {
-      const story = await catalogApi.story(featuredStory.id);
-      setSelectedStory(story);
-      setSelectedStoryId(story.id);
-      playback.select(story, autoplay);
-      if (!autoplay) setScreen('player');
-    } catch {
-      setPreviewError(true);
-    } finally {
-      setPreviewLoading(false);
+  useLayoutEffect(() => {
+    entrance.stopAnimation();
+    if (!dockVisible) {
+      entrance.setValue(0);
+      return;
     }
+    if (reduced || !foreground) {
+      entrance.setValue(1);
+      return;
+    }
+    const animation = Animated.timing(entrance, {
+      toValue: 1,
+      duration: 360,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: Platform.OS !== 'web',
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [dockVisible, entrance, foreground, reduced]);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const chrome = [header.current, dock.current].filter(
+      Boolean,
+    ) as unknown as HTMLElement[];
+    const wheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY))
+        return;
+      const node = scroll.current?.getScrollableNode() as
+        HTMLElement | undefined;
+      if (!node) return;
+      const previous = node.scrollTop;
+      const unit =
+        event.deltaMode === 1
+          ? 16
+          : event.deltaMode === 2
+            ? node.clientHeight
+            : 1;
+      node.scrollTop += event.deltaY * unit;
+      if (node.scrollTop !== previous) event.preventDefault();
+    };
+    const keydown = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        (event.target as HTMLElement | null)?.closest(
+          'input, textarea, select, [role="slider"]',
+        )
+      )
+        return;
+      const node = scroll.current?.getScrollableNode() as
+        HTMLElement | undefined;
+      if (!node) return;
+      const targets: Record<string, number> = {
+        PageDown: node.scrollTop + node.clientHeight * 0.8,
+        PageUp: node.scrollTop - node.clientHeight * 0.8,
+        Home: 0,
+        End: node.scrollHeight,
+      };
+      if (event.key in targets) {
+        node.scrollTop = targets[event.key]!;
+        event.preventDefault();
+      }
+    };
+    chrome.forEach((node) => {
+      node.addEventListener('wheel', wheel, { passive: false });
+      node.addEventListener('keydown', keydown);
+    });
+    return () =>
+      chrome.forEach((node) => {
+        node.removeEventListener('wheel', wheel);
+        node.removeEventListener('keydown', keydown);
+      });
+  }, [dockVisible]);
+
+  function measureScrollbar() {
+    if (Platform.OS !== 'web') return;
+    const node = scroll.current?.getScrollableNode() as HTMLElement | undefined;
+    if (node && typeof node.clientWidth === 'number')
+      setScrollbarWidth(Math.max(0, node.offsetWidth - node.clientWidth));
   }
+
+  function navigate(next: Screen, reset = false) {
+    positions.current[screen] = offset.current;
+    if (reset || next !== 'catalog') positions.current[next] = 0;
+    restoring.current = true;
+    if (next === screen) {
+      scroll.current?.scrollTo({
+        y: positions.current[next] ?? 0,
+        animated: false,
+      });
+      requestAnimationFrame(() => {
+        restoring.current = false;
+      });
+    } else setScreen(next);
+  }
+
+  useLayoutEffect(() => {
+    restoring.current = true;
+    let release = 0;
+    const frame = requestAnimationFrame(() => {
+      scroll.current?.scrollTo({
+        y: positions.current[screen] ?? 0,
+        animated: false,
+      });
+      release = requestAnimationFrame(() => {
+        restoring.current = false;
+      });
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(release);
+    };
+  }, [screen]);
+
+  const openPlayingStory = () => {
+    if (
+      !playingStory ||
+      (screen === 'detail' && viewedStoryId === playingStory.id)
+    )
+      return;
+    setViewedStoryId(playingStory.id);
+    navigate('detail');
+  };
 
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: tokens.background }]}
     >
-      <View style={styles.appShell}>
+      <View style={styles.shell}>
+        <StorySky quiet={playback.status.playing} />
         <View
-          style={
-            screen === 'catalog'
-              ? [styles.activeRoute, { marginBottom: routeBottom }]
-              : styles.hidden
+          ref={header}
+          testID="app-header"
+          style={[
+            styles.header,
+            {
+              right: scrollbarWidth,
+              backgroundColor: tokens.background,
+              borderColor: tokens.border,
+            },
+          ]}
+          onLayout={(event) =>
+            setHeaderHeight(Math.ceil(event.nativeEvent.layout.height))
           }
         >
-          <CatalogScreen
-            onAdultAccount={() => setScreen('login')}
-            onFeaturedStoryChange={setFeaturedStory}
-            onOpenStory={(id) => {
-              setSelectedStoryId(id);
-              setScreen('detail');
-            }}
-            playingStoryId={
-              playback.status.playing ? (selectedStory?.id ?? null) : null
-            }
-            signedIn={signedIn}
-            visible={screen === 'catalog'}
+          <AppHeader
+            onCatalog={() => navigate('catalog', true)}
+            onAdultAccount={() => navigate('login')}
           />
         </View>
-        {screen === 'login' && (
-          <View style={[styles.activeRoute, mobile && styles.routeWithNav]}>
-            <LoginScreen
-              onBack={() => setScreen('catalog')}
-              onSignedIn={() => {
-                setSignedIn(true);
-                setScreen('catalog');
+        <ScrollView
+          ref={scroll}
+          testID="app-scroll"
+          showsVerticalScrollIndicator
+          style={[
+            styles.scroll,
+            Platform.OS === 'web' &&
+              ({
+                overflowY: 'scroll',
+                scrollPaddingTop: headerHeight + 12,
+                scrollPaddingBottom: (dockVisible ? dockHeight : 0) + 12,
+              } as ViewStyle),
+          ]}
+          contentContainerStyle={[
+            styles.scrollContent,
+            {
+              paddingTop: headerHeight,
+              paddingBottom: dockVisible ? dockHeight : 0,
+            },
+          ]}
+          keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets
+          onLayout={measureScrollbar}
+          onContentSizeChange={measureScrollbar}
+          scrollEventThrottle={16}
+          onScroll={(event) => {
+            offset.current = event.nativeEvent.contentOffset.y;
+            if (!restoring.current) positions.current[screen] = offset.current;
+          }}
+        >
+          <View style={screen === 'catalog' ? styles.route : styles.hidden}>
+            <CatalogScreen
+              onOpenStory={(id) => {
+                setViewedStoryId(id);
+                navigate('detail');
               }}
+              playingStoryId={
+                playback.status.playing ? (playingStory?.id ?? null) : null
+              }
+              playbackPosition={playback.status.position}
+              signedIn={signedIn}
+              visible={screen === 'catalog'}
             />
           </View>
-        )}
-        {screen === 'detail' && selectedStoryId && (
-          <View style={[styles.activeRoute, { marginBottom: routeBottom }]}>
-            <StoryDetailScreen
-              id={selectedStoryId}
-              onBack={() => setScreen('catalog')}
-              onListen={(story) => {
-                setSelectedStory(story);
-                playback.select(story);
-                setScreen('player');
-              }}
-            />
-          </View>
-        )}
-        {screen === 'player' && selectedStory && (
-          <View style={[styles.activeRoute, mobile && styles.routeWithNav]}>
-            <PlayerScreen
-              story={selectedStory}
-              status={playback.status}
-              onBack={() => setScreen('detail')}
-              onPlay={() => void playback.play()}
-              onPause={playback.pause}
-              onSeek={(position) => void playback.seek(position)}
-              onRetry={playback.retry}
-            />
-          </View>
-        )}
-        {dockStory && dockVisible && (
-          <View
-            style={[styles.dockOverlay, mobile && styles.dockAboveNav]}
-            pointerEvents="box-none"
+          {screen === 'login' && (
+            <View style={styles.route}>
+              <LoginScreen
+                onBack={() => navigate('catalog')}
+                onSignedIn={() => {
+                  setSignedIn(true);
+                  navigate('catalog');
+                }}
+              />
+            </View>
+          )}
+          {screen === 'detail' && viewedStoryId && (
+            <View style={styles.route}>
+              <StoryDetailScreen
+                id={viewedStoryId}
+                onBack={() => navigate('catalog')}
+                playbackStatus={
+                  playingStory?.id === viewedStoryId ? playback.status : null
+                }
+                onListen={(story) => {
+                  if (playingStory?.id === story.id && playback.status.playing)
+                    playback.pause();
+                  else if (
+                    playingStory?.id === story.id &&
+                    playback.status.error
+                  )
+                    playback.retry();
+                  else {
+                    setPlayingStory(story);
+                    playback.select(story);
+                  }
+                }}
+              />
+            </View>
+          )}
+        </ScrollView>
+        {dockVisible && playingStory && (
+          <Animated.View
+            ref={dock}
+            testID="app-dock"
+            style={[
+              styles.dock,
+              {
+                right: scrollbarWidth,
+                opacity: entrance,
+                transform: [
+                  {
+                    translateY: entrance.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [dockHeight + 16, 0],
+                    }),
+                  },
+                ],
+              },
+            ]}
+            onLayout={(event) =>
+              setDockHeight(Math.ceil(event.nativeEvent.layout.height))
+            }
           >
             <PlaybackDock
-              story={dockStory}
-              status={selectedStory ? playback.status : initialPlaybackStatus}
-              preview={!selectedStory}
-              previewLoading={previewLoading}
-              previewError={previewError}
-              onPlay={() =>
-                selectedStory
-                  ? void playback.play()
-                  : void activatePreview(true)
-              }
+              story={playingStory}
+              status={playback.status}
+              onPlay={() => void playback.play()}
               onPause={playback.pause}
               onRetry={playback.retry}
               onSeek={(position) => void playback.seek(position)}
-              onOpenPlayer={() =>
-                selectedStory
-                  ? setScreen('player')
-                  : void activatePreview(false)
-              }
+              onOpenStory={openPlayingStory}
             />
-          </View>
-        )}
-        {mobile && (
-          <View
-            accessibilityLabel={ptBR.mobileNavigation}
-            accessibilityRole="toolbar"
-            style={[
-              styles.mobileNav,
-              {
-                backgroundColor:
-                  appearance === 'night'
-                    ? 'rgba(12,22,42,0.95)'
-                    : 'rgba(255,255,255,0.95)',
-                borderColor: tokens.border,
-              },
-              Platform.OS === 'web' &&
-                ({ backdropFilter: 'blur(24px)' } as ViewStyle),
-            ]}
-          >
-            <NavButton
-              active={screen === 'catalog' || screen === 'detail'}
-              icon="⌂"
-              label={ptBR.catalogNav}
-              onPress={() => setScreen('catalog')}
-              tokens={tokens}
-            />
-            {selectedStory && (
-              <NavButton
-                active={screen === 'player'}
-                icon="♫"
-                label={ptBR.playerNav}
-                onPress={() => setScreen('player')}
-                tokens={tokens}
-              />
-            )}
-            <NavButton
-              active={false}
-              icon={appearance === 'night' ? '☀' : '☾'}
-              label={appearance === 'night' ? ptBR.themeDay : ptBR.themeNight}
-              onPress={() =>
-                setAppearance(appearance === 'night' ? 'day' : 'night')
-              }
-              tokens={tokens}
-            />
-            <NavButton
-              active={screen === 'login'}
-              icon="◯"
-              label={ptBR.adultAccountShort}
-              onPress={() => setScreen('login')}
-              tokens={tokens}
-            />
-          </View>
+          </Animated.View>
         )}
       </View>
     </SafeAreaView>
   );
 }
 
-function NavButton({
-  active,
-  icon,
-  label,
-  onPress,
-  tokens,
-}: {
-  active: boolean;
-  icon: string;
-  label: string;
-  onPress: () => void;
-  tokens: ReturnType<typeof useAppearance>['tokens'];
-}) {
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      accessibilityState={{ selected: active }}
-      onPress={onPress}
-      style={[styles.navButton, active && { backgroundColor: tokens.chip }]}
-    >
-      <Text
-        style={[
-          styles.navIcon,
-          { color: active ? tokens.accent : tokens.text },
-        ]}
-      >
-        {icon}
-      </Text>
-      <Text
-        style={[
-          styles.navLabel,
-          { color: tokens.text, fontFamily: tokens.labelFont },
-        ]}
-      >
-        {label}
-      </Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
-  hidden: { display: 'none' },
-  activeRoute: { flex: 1 },
-  dockAboveNav: { bottom: 84 },
-  dockOverlay: { bottom: 12, left: 0, position: 'absolute', right: 0 },
-  mobileNav: {
-    alignItems: 'center',
-    borderRadius: 22,
-    borderWidth: 1,
-    bottom: 8,
-    flexDirection: 'row',
-    height: 60,
-    justifyContent: 'space-around',
-    left: 12,
-    position: 'absolute',
-    right: 12,
-  },
-  navButton: {
-    alignItems: 'center',
-    borderRadius: 16,
-    justifyContent: 'center',
-    minHeight: 48,
-    minWidth: 72,
-    paddingHorizontal: 8,
-  },
-  navIcon: { fontSize: 21, lineHeight: 24 },
-  navLabel: { fontSize: 10 },
-  routeWithNav: { marginBottom: 72 },
-  appShell: { flex: 1 },
   safeArea: { flex: 1 },
+  shell: { flex: 1 },
+  scroll: { flex: 1 },
+  scrollContent: { flexGrow: 1 },
+  route: { flexGrow: 1, width: '100%' },
+  hidden: { display: 'none' },
+  header: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    zIndex: 20,
+    borderBottomWidth: 1,
+  },
+  dock: { position: 'absolute', bottom: 0, left: 0, zIndex: 20 },
 });

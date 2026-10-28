@@ -1,0 +1,9 @@
+7. [GET] http://localhost:3000/api/v1/categories => [200] OK
+8. [GET] http://localhost:3000/api/v1/stories?page=1&pageSize=7 => [200] OK
+13. [GET] http://localhost:3000/api/v1/stories?page=1&pageSize=7&emotion=calm => [200] OK
+14. [GET] http://localhost:3000/api/v1/stories?page=1&pageSize=7&emotion=calm&q=Piquenique => [200] OK
+15. [GET] http://localhost:3000/api/v1/stories/b8d9e06f-5315-4d00-a268-2b7106387604 => [200] OK
+16. [GET] http://localhost:3000/api/v1/audio/68b317a8-8b93-470c-aeea-079e13daaec6/content => [206] Partial Content
+18. [GET] http://localhost:3000/api/v1/audio/68b317a8-8b93-470c-aeea-079e13daaec6/content => [206] Partial Content
+
+Note: 11 static requests not shown, run with "static" option to see them.

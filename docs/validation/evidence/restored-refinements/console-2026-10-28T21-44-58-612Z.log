@@ -1,0 +1,12 @@
+[     465ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8082/apps/mobile/src/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:1489
+[     682ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined}
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8082/apps/mobile/src/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:1489
+[    2546ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8082/apps/mobile/src/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:1489
+[    2593ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined}
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8082/apps/mobile/src/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:1489
+[    2709ms] [ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:3000/api/v1/stories?page=1&pageSize=7:0
+[    3208ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/api/v1/stories/b8d9e06f-5315-4d00-a268-2b7106387604:0

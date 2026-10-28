@@ -9,6 +9,66 @@ const categoryLabels: Record<string, string> = {
 
 export const ptBR = {
   applicationTitle: 'Um Conto de Mãe',
+  brandWordmark: 'Um Conto\nde Mãe',
+  brandHome: 'Um Conto de Mãe — início',
+  completedHeading: 'História concluída',
+  replayStory: 'Ouvir novamente',
+  storyFinishedMessage: 'A história terminou. O carinho fica.',
+  storyListeningMessage: 'Um conto no ouvido. Um abraço por perto.',
+  storySharingMessage: 'Que bom compartilhar esse momento.',
+  exploreStories: 'Explorar outras histórias',
+  creditsHeading: 'Créditos e origem',
+  storyInvitation: 'Um conto para compartilhar',
+  loginInvitation: 'Um cantinho\npara quem cuida.',
+  loginDescription:
+    'Entre na área do responsável. O catálogo e as histórias não precisam de login.',
+  loginClosing: 'Histórias abertas. Um momento de vocês.',
+  loginIllustrationHeading: 'Pequenas histórias.\nGrandes momentos juntos.',
+  loginEmailPlaceholder: 'voce@exemplo.com',
+  loginPasswordPlaceholder: 'Digite sua senha',
+  emailInvalid: 'Informe um e-mail válido, como ana@email.com.',
+  passwordRequired: 'Digite sua senha para continuar.',
+  showPassword: 'Mostrar senha',
+  hidePassword: 'Ocultar senha',
+  returnToCatalog: 'Voltar ao catálogo',
+  dockProgress: (state: string, position: string, duration: string) =>
+    `${state} · ${position} de ${duration}`,
+  sliderValue: (position: string, duration: string) =>
+    `${position} de ${duration}`,
+  finalWelcome: 'Uma história,\num abraço.',
+  finalDescription: 'Escolham juntos. Depois, é só ouvir.',
+  finalFeatured: 'Um momento para estar junto',
+  finalMoreStories: 'Mais um mundo para descobrir',
+  finalStoryDetails: 'Conhecer a história',
+  finalSearchPlaceholder: 'Buscar por título ou texto',
+  clearAll: 'Limpar busca e filtros',
+  closeFilters: 'Fechar filtros',
+  filtersApplied: 'Filtros aplicados',
+  emptyLibraryTitle: 'Nosso livro está chegando',
+  emptyLibraryDescription:
+    'Ainda não há histórias por aqui. Volte em breve para descobrir novos mundos.',
+  noMatchesTitle: 'Nenhum conto por aqui',
+  noMatchesDescription:
+    'Tente outro nome ou limpe os filtros para encontrar uma história.',
+  connectionTitle: 'A conexão tirou uma pausa',
+  filterGroup: {
+    EMOTION: 'Emoção',
+    TIME_OF_DAY: 'Momento',
+    CLASSIC_CHARACTER: 'Personagem',
+  },
+  durationClock: (milliseconds: number) => {
+    const seconds = Math.max(0, Math.floor(milliseconds / 1000));
+    return `${Math.floor(seconds / 60)} min ${String(seconds % 60).padStart(2, '0')} s`;
+  },
+  durationSpoken: (milliseconds: number) => {
+    const seconds = Math.max(0, Math.floor(milliseconds / 1000));
+    const minutes = Math.floor(seconds / 60);
+    const remaining = seconds % 60;
+    return `${minutes} ${minutes === 1 ? 'minuto' : 'minutos'} e ${remaining} ${remaining === 1 ? 'segundo' : 'segundos'}`;
+  },
+  resultCount: (count: number) =>
+    count === 1 ? '1 história encontrada' : `${count} histórias encontradas`,
+  filterToggle: (label: string) => `Filtrar por ${label}`,
   catalogLoading: 'Carregando catálogo…',
   catalogReady: 'Catálogo disponível',
   catalogError: 'Não foi possível carregar o catálogo. Tente novamente.',
@@ -74,6 +134,7 @@ export const ptBR = {
   listenToStory: 'Ouvir esta história',
   backToStory: 'Voltar à história',
   openPlayer: 'Abrir reprodutor completo',
+  openPlayingStory: 'Ver a história em reprodução',
   playbackProgress: (position: string, duration: string) =>
     `Reprodução ${position} de ${duration}`,
   nowPlaying: 'Agora ouvindo',

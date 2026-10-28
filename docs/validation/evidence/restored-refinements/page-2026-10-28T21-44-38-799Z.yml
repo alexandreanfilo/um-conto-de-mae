@@ -1,0 +1,17 @@
+- generic [ref=e4]:
+  - generic [ref=e7]:
+    - button "Um Conto de Mãe — início" [ref=e8] [cursor=pointer]:
+      - generic [ref=e54]: Um Conto de Mãe
+    - generic [ref=e55]:
+      - button "Modo noturno" [ref=e57] [cursor=pointer]
+      - button "Área do responsável" [ref=e61] [cursor=pointer]
+  - generic [ref=e71]:
+    - generic [ref=e72]:
+      - heading "Uma história, um abraço." [level=1] [ref=e73]
+      - generic [ref=e74]: Escolham juntos. Depois, é só ouvir.
+      - generic [ref=e75]:
+        - textbox "Buscar histórias" [ref=e76]:
+          - /placeholder: Buscar por título ou texto
+        - button "Buscar histórias" [ref=e78] [cursor=pointer]
+      - generic [ref=e81]: Carregando filtros…
+    - generic [ref=e82]: Carregando catálogo…

@@ -1,34 +1,31 @@
 import { useEffect, useState } from 'react';
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native';
-
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import type { StoryDetailResponse } from '@story/contracts';
 
+import { ActionButton } from '../../../components/StoryControls';
+import { StoryCover } from '../../../components/StoryCover';
 import { ptBR } from '../../../locales/pt-BR';
 import { ApiClientError, catalogApi } from '../../../services/api/client';
 import { useAppearance } from '../../../theme/AppearanceContext';
-import { StoryArtwork } from '../list/StoryArtwork';
+import type { PlaybackStatus } from '../../player/playback-adapter';
+import { playbackAction } from '../../player/playback-presentation';
 
 interface StoryDetailScreenProps {
   id: string;
+  playbackStatus: PlaybackStatus | null;
   onBack: () => void;
   onListen: (story: StoryDetailResponse) => void;
 }
 
 export function StoryDetailScreen({
   id,
+  playbackStatus,
   onBack,
   onListen,
 }: StoryDetailScreenProps) {
   const { width } = useWindowDimensions();
-  const wide = width >= 768;
-  const { appearance, tokens } = useAppearance();
+  const wide = width >= 1000;
+  const { tokens } = useAppearance();
   const [story, setStory] = useState<StoryDetailResponse | null>(null);
   const [status, setStatus] = useState<
     'loading' | 'ready' | 'missing' | 'error'
@@ -59,242 +56,158 @@ export function StoryDetailScreen({
     };
   }, [id, reload]);
 
+  const body = { color: tokens.textMuted, fontFamily: tokens.bodyFont };
+  const action = playbackAction(playbackStatus);
   return (
-    <ScrollView
-      style={[styles.page, { backgroundColor: tokens.background }]}
-      contentContainerStyle={styles.pageContent}
-    >
-      <View style={[styles.shell, wide && styles.wideShell]}>
-        <Pressable
-          accessibilityLabel={ptBR.backToCatalog}
-          accessibilityRole="button"
+    <View testID="story-detail" style={styles.page}>
+      <View style={styles.shell}>
+        <ActionButton
+          compact
+          variant="soft"
+          label={ptBR.backToCatalog}
+          icon="arrow-left"
           onPress={onBack}
-          style={[
-            styles.back,
-            { backgroundColor: tokens.surface, borderColor: tokens.border },
-          ]}
-        >
-          <Text style={[styles.backIcon, { color: tokens.accent }]}>←</Text>
-          <Text
-            style={[
-              styles.backText,
-              { color: tokens.text, fontFamily: tokens.labelFont },
-            ]}
-          >
-            {ptBR.backToCatalog}
-          </Text>
-        </Pressable>
-
+          style={styles.back}
+        />
         {status === 'loading' && (
-          <Text
-            accessibilityLiveRegion="polite"
-            style={[styles.messageText, { color: tokens.textMuted }]}
-          >
+          <Text accessibilityLiveRegion="polite" style={[styles.body, body]}>
             {ptBR.storyLoading}
           </Text>
         )}
         {status === 'missing' && (
-          <Text
-            accessibilityRole="alert"
-            style={[styles.messageText, { color: tokens.text }]}
-          >
+          <Text accessibilityRole="alert" style={[styles.body, body]}>
             {ptBR.storyMissing}
           </Text>
         )}
         {status === 'error' && (
-          <View
-            style={[
-              styles.message,
-              { backgroundColor: tokens.surface, borderColor: tokens.border },
-            ]}
-          >
-            <Text accessibilityRole="alert" style={{ color: tokens.text }}>
+          <View style={styles.feedback}>
+            <Text accessibilityRole="alert" style={[styles.body, body]}>
               {ptBR.storyError}
             </Text>
             <ActionButton
               label={ptBR.retry}
-              tokens={tokens}
               onPress={() => setReload((value) => value + 1)}
             />
           </View>
         )}
         {status === 'ready' && story && (
-          <View
-            style={[
-              styles.detail,
-              {
-                backgroundColor: tokens.surface,
-                borderColor: tokens.border,
-              },
-              wide && styles.wideDetail,
-            ]}
-          >
-            <StoryArtwork
-              appearance={appearance}
-              artworkUrl={story.artworkUrl}
-              label={ptBR.artworkFor(story.title)}
-              style={[styles.artwork, wide && styles.wideArtwork]}
-            />
-            <View style={[styles.copy, wide && styles.wideCopy]}>
-              <Text style={[styles.eyebrow, { color: tokens.accent }]}>
-                {ptBR.storyDetails}
-              </Text>
-              <Text
-                accessibilityRole="header"
-                style={[
-                  styles.title,
-                  { color: tokens.text, fontFamily: tokens.headingFont },
-                ]}
-              >
-                {story.title}
-              </Text>
-              <View style={styles.metadata}>
+          <>
+            <View style={[styles.detail, wide && styles.wideDetail]}>
+              <StoryCover
+                story={story}
+                style={[styles.artwork, wide && styles.wideArtwork]}
+              />
+              <View style={styles.copy}>
                 <Text
                   style={[
-                    styles.meta,
-                    { color: tokens.text, fontFamily: tokens.labelFont },
+                    styles.eyebrow,
+                    { color: tokens.accent, fontFamily: tokens.labelFont },
                   ]}
                 >
-                  {ptBR.durationMinutes(Math.ceil(story.durationMs / 60_000))}
+                  {ptBR.storyInvitation}
                 </Text>
-                <Text style={{ color: tokens.textMuted }}>·</Text>
-                <Text style={[styles.meta, { color: tokens.textMuted }]}>
-                  {ptBR.authorCredit(story.author)}
+                <Text
+                  accessibilityRole="header"
+                  style={[
+                    styles.title,
+                    wide && styles.wideTitle,
+                    { color: tokens.text, fontFamily: tokens.headingFont },
+                  ]}
+                >
+                  {story.title}
                 </Text>
-              </View>
-              <Text
-                style={[
-                  styles.synopsis,
-                  { color: tokens.textMuted, fontFamily: tokens.bodyFont },
-                ]}
-              >
-                {story.synopsis}
-              </Text>
-              <Text
-                style={[
-                  styles.source,
-                  { color: tokens.textMuted, fontFamily: tokens.bodyFont },
-                ]}
-              >
-                {ptBR.sourceCredit(story.sourceCredit)}
-              </Text>
-              <View style={styles.categories}>
-                {story.categories.map((category) => (
-                  <View
-                    key={category.id}
-                    style={[
-                      styles.category,
-                      {
-                        backgroundColor: tokens.chip,
-                        borderColor: tokens.border,
-                      },
-                    ]}
-                  >
+                <View style={styles.categories}>
+                  <View style={[styles.tag, { backgroundColor: tokens.chip }]}>
                     <Text
                       style={[
-                        styles.categoryText,
+                        styles.tagText,
                         { color: tokens.text, fontFamily: tokens.labelFont },
                       ]}
                     >
-                      {ptBR.categoryLabel(
-                        category.dimension,
-                        category.slug,
-                        category.name,
-                      )}
+                      {ptBR.durationClock(story.durationMs)}
                     </Text>
                   </View>
-                ))}
+                  {story.categories.map((category) => (
+                    <View
+                      key={category.id}
+                      style={[styles.tag, { backgroundColor: tokens.chip }]}
+                    >
+                      <Text
+                        style={[
+                          styles.tagText,
+                          { color: tokens.text, fontFamily: tokens.labelFont },
+                        ]}
+                      >
+                        {ptBR.categoryLabel(
+                          category.dimension,
+                          category.slug,
+                          category.name,
+                        )}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+                <Text style={[styles.synopsis, body]}>{story.synopsis}</Text>
+                <Text style={[styles.body, body]}>
+                  {ptBR.authorCredit(story.author)}
+                </Text>
+                <ActionButton
+                  label={action.label}
+                  icon={action.icon}
+                  disabled={action.disabled}
+                  onPress={() => onListen(story)}
+                />
               </View>
-              <ActionButton
-                label={ptBR.listenToStory}
-                tokens={tokens}
-                onPress={() => onListen(story)}
-              />
             </View>
-          </View>
+            <View style={[styles.credits, { borderColor: tokens.border }]}>
+              <Text
+                style={[
+                  styles.creditTitle,
+                  { color: tokens.text, fontFamily: tokens.labelFont },
+                ]}
+              >
+                {ptBR.creditsHeading}
+              </Text>
+              <Text style={[styles.body, body]}>
+                {ptBR.sourceCredit(story.sourceCredit)}
+              </Text>
+            </View>
+          </>
         )}
       </View>
-    </ScrollView>
-  );
-}
-
-function ActionButton({
-  label,
-  tokens,
-  onPress,
-}: {
-  label: string;
-  tokens: ReturnType<typeof useAppearance>['tokens'];
-  onPress: () => void;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={[styles.actionButton, { backgroundColor: tokens.accent }]}
-    >
-      <Text
-        style={[
-          styles.actionText,
-          { color: tokens.accentText, fontFamily: tokens.labelFont },
-        ]}
-      >
-        {label}
-      </Text>
-    </Pressable>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  actionButton: {
-    alignItems: 'center',
-    borderRadius: 999,
-    justifyContent: 'center',
-    minHeight: 52,
-    paddingHorizontal: 24,
+  page: { padding: 24, paddingBottom: 40 },
+  shell: { width: '100%', maxWidth: 1240, alignSelf: 'center', gap: 24 },
+  back: { alignSelf: 'flex-start' },
+  detail: { gap: 28 },
+  wideDetail: { flexDirection: 'row', alignItems: 'center', gap: 64 },
+  artwork: {
+    height: 300,
+    borderTopLeftRadius: 160,
+    borderTopRightRadius: 160,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
   },
-  actionText: { fontSize: 15, fontWeight: '600' },
-  artwork: { height: 250 },
-  back: {
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    borderRadius: 999,
-    borderWidth: 1,
-    flexDirection: 'row',
-    gap: 8,
-    minHeight: 44,
-    paddingHorizontal: 16,
+  wideArtwork: {
+    height: 560,
+    width: '48%',
+    borderTopLeftRadius: 240,
+    borderTopRightRadius: 240,
   },
-  backIcon: { fontSize: 20 },
-  backText: { fontSize: 14 },
+  copy: { flex: 1, minWidth: 0, gap: 22 },
+  title: { fontSize: 36, lineHeight: 42 },
+  wideTitle: { fontSize: 48, lineHeight: 54 },
+  eyebrow: { fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase' },
   categories: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  category: {
-    borderRadius: 999,
-    borderWidth: 1,
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-  },
-  categoryText: { fontSize: 13 },
-  copy: { gap: 16 },
-  detail: { borderRadius: 32, borderWidth: 1, gap: 24, padding: 16 },
-  eyebrow: { fontSize: 12, fontWeight: '700', letterSpacing: 1.2 },
-  message: { borderRadius: 24, borderWidth: 1, gap: 16, padding: 24 },
-  messageText: { fontSize: 16, paddingVertical: 20 },
-  meta: { fontSize: 14 },
-  metadata: { alignItems: 'center', flexDirection: 'row', gap: 10 },
-  page: { flex: 1 },
-  pageContent: { paddingHorizontal: 16, paddingVertical: 24 },
-  shell: { alignSelf: 'center', gap: 24, width: '100%' },
-  source: { fontSize: 13, lineHeight: 20 },
-  synopsis: { fontSize: 17, lineHeight: 27 },
-  title: { fontSize: 34, fontWeight: '700', lineHeight: 42 },
-  wideArtwork: { height: 500, width: '45%' },
-  wideCopy: { flex: 1, justifyContent: 'center', padding: 20 },
-  wideDetail: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 16,
-    padding: 20,
-  },
-  wideShell: { maxWidth: 1200 },
+  tag: { borderRadius: 24, paddingVertical: 10, paddingHorizontal: 14 },
+  tagText: { fontSize: 14 },
+  synopsis: { fontSize: 18, lineHeight: 28 },
+  body: { fontSize: 15, lineHeight: 23 },
+  credits: { borderTopWidth: 1, paddingTop: 24, gap: 10 },
+  creditTitle: { fontSize: 16 },
+  feedback: { gap: 16, paddingVertical: 24 },
 });

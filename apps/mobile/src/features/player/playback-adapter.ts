@@ -7,6 +7,7 @@ export interface PlaybackStatus {
   playing: boolean;
   loading: boolean;
   error: boolean;
+  ended: boolean;
 }
 
 export interface PlaybackAdapter {
@@ -23,6 +24,7 @@ export const initialPlaybackStatus: PlaybackStatus = {
   playing: false,
   loading: false,
   error: false,
+  ended: false,
 };
 
 export function createPlaybackAdapter(
@@ -41,6 +43,7 @@ export function createPlaybackAdapter(
         playing: !audio.paused && !audio.ended && !audio.error,
         loading: audio.networkState === 2 && audio.readyState < 3,
         error: Boolean(audio.error),
+        ended: audio.ended,
       });
     const events = [
       'loadedmetadata',
@@ -64,6 +67,7 @@ export function createPlaybackAdapter(
         report();
       },
       async play() {
+        if (audio.ended) audio.currentTime = 0;
         await audio.play();
         report();
       },
@@ -92,17 +96,22 @@ export function createPlaybackAdapter(
     allowsRecording: false,
   });
   let lockScreenMetadata: { title: string; artist: string } | null = null;
+  let completed = false;
   const subscription = player.addListener('playbackStatusUpdate', (status) => {
+    if (status.didJustFinish) completed = true;
+    else if (status.playing) completed = false;
     onStatus({
       position: status.currentTime,
       duration: status.duration > 0 ? status.duration : null,
-      playing: status.playing && !status.error,
+      playing: status.playing && !status.error && !completed,
       loading: status.isBuffering || !status.isLoaded,
       error: Boolean(status.error),
+      ended: completed,
     });
   });
   return {
     load(url, metadata) {
+      completed = false;
       player.pause();
       player.clearLockScreenControls();
       lockScreenMetadata = metadata;
@@ -110,6 +119,10 @@ export function createPlaybackAdapter(
     },
     async play() {
       await ready;
+      if (completed) {
+        completed = false;
+        await player.seekTo(0);
+      }
       if (lockScreenMetadata) {
         player.setActiveForLockScreen(true, lockScreenMetadata, {
           showSeekBackward: true,
@@ -122,6 +135,7 @@ export function createPlaybackAdapter(
       player.pause();
     },
     async seek(position) {
+      completed = false;
       await player.seekTo(position);
     },
     dispose() {

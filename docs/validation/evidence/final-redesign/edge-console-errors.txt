@@ -1,0 +1,5 @@
+Total messages: 7 (Errors: 2, Warnings: 1)
+Returning 2 messages for level "error"
+
+[ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:3000/api/v1/auth/login:0
+[ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:3000/api/v1/audio/68b317a8-8b93-470c-aeea-079e13daaec6/content:0

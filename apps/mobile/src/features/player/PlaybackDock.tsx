@@ -1,343 +1,197 @@
 import { useState } from 'react';
 import {
-  Platform,
   Pressable,
   StyleSheet,
   Text,
   useWindowDimensions,
   View,
 } from 'react-native';
-import type { ViewStyle } from 'react-native';
-
 import type { StorySummary } from '@story/contracts';
 
+import { ActionButton } from '../../components/StoryControls';
+import { StoryCover } from '../../components/StoryCover';
 import { ptBR } from '../../locales/pt-BR';
 import { useAppearance } from '../../theme/AppearanceContext';
-import { StoryArtwork } from '../catalog/list/StoryArtwork';
 import type { PlaybackStatus } from './playback-adapter';
+import {
+  playbackAction,
+  playbackClock,
+  playbackLabel,
+} from './playback-presentation';
+import { SeekControl } from './SeekControl';
 
 interface PlaybackDockProps {
   story: StorySummary;
   status: PlaybackStatus;
-  preview: boolean;
-  previewLoading: boolean;
-  previewError: boolean;
   onPlay: () => void;
   onPause: () => void;
   onRetry: () => void;
   onSeek: (position: number) => void;
-  onOpenPlayer: () => void;
-}
-
-function clock(seconds: number | null) {
-  if (seconds === null || !Number.isFinite(seconds))
-    return ptBR.unknownDuration;
-  const value = Math.max(0, Math.floor(seconds));
-  return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`;
+  onOpenStory: () => void;
 }
 
 export function PlaybackDock({
   story,
   status,
-  preview,
-  previewLoading,
-  previewError,
   onPlay,
   onPause,
   onRetry,
   onSeek,
-  onOpenPlayer,
+  onOpenStory,
 }: PlaybackDockProps) {
-  const { appearance, setAppearance, tokens } = useAppearance();
+  const { tokens } = useAppearance();
   const { width } = useWindowDimensions();
-  const [focusedControl, setFocusedControl] = useState<string | null>(null);
+  const wide = width >= 768;
+  const [focused, setFocused] = useState(false);
   const duration = status.duration ?? story.durationMs / 1000;
-  const position = preview ? 0 : status.position;
-  const progress =
-    duration > 0 ? Math.min(1, Math.max(0, position / duration)) : 0;
-  const stateLabel = preview
-    ? previewError
-      ? ptBR.previewUnavailable
-      : previewLoading
-        ? ptBR.storyLoading
-        : ptBR.previewReady
-    : status.error
-      ? ptBR.audioUnavailable
-      : status.loading
-        ? ptBR.audioLoading
-        : status.playing
-          ? ptBR.audioPlaying
-          : ptBR.audioPaused;
-  const playbackLabel =
-    previewError || status.error
-      ? ptBR.retryAudio
-      : status.playing && !preview
-        ? ptBR.pauseAudio
-        : ptBR.playAudio;
-  const onPlaybackPress = preview
-    ? onPlay
-    : status.error
-      ? onRetry
-      : status.playing
-        ? onPause
-        : onPlay;
-  const seekDisabled = preview || status.loading || status.error;
-
-  function control(label: string, action: () => void, disabled = false) {
-    return (
-      <Pressable
-        accessibilityLabel={label}
-        accessibilityRole="button"
-        accessibilityState={{ disabled }}
-        disabled={disabled}
-        onBlur={() => setFocusedControl(null)}
-        onFocus={() => setFocusedControl(label)}
-        onPress={action}
-        style={[
-          styles.control,
-          { backgroundColor: tokens.surface, borderColor: tokens.border },
-          disabled && styles.disabled,
-          focusedControl === label && {
-            borderColor: tokens.accent,
-            borderWidth: 3,
-          },
-        ]}
-      >
-        <Text style={[styles.controlIcon, { color: tokens.text }]}>
-          {label === ptBR.skipBack ? '↶' : '↷'}
-        </Text>
-      </Pressable>
-    );
-  }
+  const action = playbackAction(status);
+  const canSeek =
+    status.duration !== null &&
+    duration > 0 &&
+    !status.error &&
+    !status.loading;
+  const secondary = { color: tokens.textMuted, fontFamily: tokens.bodyFont };
 
   return (
     <View
       style={[
-        styles.dock,
-        {
-          backgroundColor:
-            appearance === 'night'
-              ? 'rgba(12,22,42,0.94)'
-              : 'rgba(255,255,255,0.94)',
-          borderColor: tokens.border,
-          shadowColor: tokens.glow,
-        },
-        Platform.OS === 'web' &&
-          ({ backdropFilter: 'blur(24px)' } as ViewStyle),
+        styles.outer,
+        { backgroundColor: tokens.surface, borderColor: tokens.border },
       ]}
     >
-      <View style={styles.timeline}>
-        <Text style={[styles.time, { color: tokens.textMuted }]}>
-          {clock(position)}
-        </Text>
-        <View
-          accessibilityLabel={ptBR.playbackProgress(
-            clock(position),
-            clock(duration),
-          )}
-          accessibilityRole="progressbar"
-          accessibilityValue={{
-            min: 0,
-            max: 100,
-            now: Math.round(progress * 100),
-          }}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progress * 100)}
-          style={[styles.progressTrack, { backgroundColor: tokens.border }]}
-        >
-          <View
-            style={[
-              styles.progress,
-              { backgroundColor: '#F3C969', width: `${progress * 100}%` },
-              Platform.OS === 'web' &&
-                ({
-                  backgroundImage:
-                    'linear-gradient(90deg, #FFFFFF 0%, #FFE690 45%, #F3C969 100%)',
-                } as ViewStyle),
-            ]}
-          />
-        </View>
-        <Text style={[styles.time, { color: tokens.textMuted }]}>
-          {clock(duration)}
-        </Text>
-      </View>
-      <View style={styles.contentRow}>
-        <Pressable
-          accessibilityLabel={ptBR.openPlayer}
-          accessibilityRole="button"
-          accessibilityState={{ disabled: previewLoading }}
-          disabled={previewLoading}
-          onBlur={() => setFocusedControl(null)}
-          onFocus={() => setFocusedControl('story')}
-          onPress={onOpenPlayer}
-          style={[
-            styles.identity,
-            width >= 768 && styles.wideIdentity,
-            focusedControl === 'story' && {
-              borderColor: tokens.accent,
-              borderWidth: 2,
-            },
-          ]}
-        >
-          <StoryArtwork
-            appearance={appearance}
-            artworkUrl={story.artworkUrl}
-            label={ptBR.artworkFor(story.title)}
-            style={styles.artwork}
-          />
-          <Text
-            numberOfLines={1}
-            style={[
-              styles.title,
-              {
-                color: tokens.text,
-                fontFamily:
-                  width >= 768 ? 'Quicksand_700Bold' : tokens.headingFont,
-              },
-            ]}
-          >
-            {story.title}
-          </Text>
-          <Text
-            numberOfLines={1}
-            style={[styles.state, { color: tokens.textMuted }]}
-          >
-            {stateLabel}
-          </Text>
-        </Pressable>
-        <View style={styles.controls}>
-          {control(
-            ptBR.skipBack,
-            () => onSeek(Math.max(0, position - 15)),
-            seekDisabled,
-          )}
-          <Pressable
-            accessibilityLabel={playbackLabel}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: previewLoading }}
-            disabled={previewLoading}
-            onBlur={() => setFocusedControl(null)}
-            onFocus={() => setFocusedControl('playback')}
-            onPress={onPlaybackPress}
-            style={[
-              styles.playButton,
-              { backgroundColor: tokens.accent },
-              previewLoading && styles.disabled,
-              focusedControl === 'playback' && {
-                borderColor: tokens.text,
-                borderWidth: 3,
-              },
-            ]}
-          >
-            <Text style={[styles.playIcon, { color: tokens.accentText }]}>
-              {previewError || status.error
-                ? '↻'
-                : status.playing && !preview
-                  ? 'Ⅱ'
-                  : '▶'}
-            </Text>
-          </Pressable>
-          {control(
-            ptBR.skipForward,
-            () => onSeek(Math.min(duration, position + 15)),
-            seekDisabled,
+      <View style={styles.shell}>
+        <View style={[styles.row, !wide && styles.stackedRow]}>
+          <View style={[styles.identity, !wide && styles.stackedIdentity]}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${ptBR.openPlayingStory}: ${story.title}`}
+              onPress={onOpenStory}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
+              style={[
+                styles.open,
+                { borderColor: focused ? tokens.focus : 'transparent' },
+              ]}
+            >
+              <StoryCover story={story} thumbnail style={styles.cover} />
+              <View style={styles.copy}>
+                <Text
+                  numberOfLines={1}
+                  style={[
+                    styles.title,
+                    { color: tokens.text, fontFamily: tokens.labelFont },
+                  ]}
+                >
+                  {story.title}
+                </Text>
+                <Text
+                  numberOfLines={1}
+                  accessibilityLiveRegion="polite"
+                  accessibilityRole={status.error ? 'alert' : undefined}
+                  style={[styles.state, secondary]}
+                >
+                  {playbackLabel(status)}
+                </Text>
+              </View>
+            </Pressable>
+          </View>
+          <View testID="dock-controls" style={styles.controls}>
+            <ActionButton
+              compact
+              variant="soft"
+              label={ptBR.skipBack}
+              icon="rotate-ccw"
+              iconOnly
+              disabled={!canSeek}
+              onPress={() => onSeek(Math.max(0, status.position - 15))}
+              style={styles.skip}
+            />
+            <ActionButton
+              compact
+              label={action.label}
+              icon={action.icon}
+              iconOnly
+              disabled={action.disabled}
+              onPress={
+                status.error ? onRetry : status.playing ? onPause : onPlay
+              }
+              style={styles.control}
+            />
+            <ActionButton
+              compact
+              variant="soft"
+              label={ptBR.skipForward}
+              icon="rotate-cw"
+              iconOnly
+              disabled={!canSeek}
+              onPress={() => onSeek(Math.min(duration, status.position + 15))}
+              style={styles.skip}
+            />
+          </View>
+          {wide && (
+            <View
+              aria-hidden
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+              style={styles.balance}
+            />
           )}
         </View>
-        <Pressable
-          accessibilityLabel={
-            appearance === 'night' ? ptBR.themeDay : ptBR.themeNight
-          }
-          accessibilityRole="button"
-          onBlur={() => setFocusedControl(null)}
-          onFocus={() => setFocusedControl('appearance')}
-          onPress={() =>
-            setAppearance(appearance === 'night' ? 'day' : 'night')
-          }
-          style={[
-            styles.appearanceButton,
-            {
-              borderColor:
-                focusedControl === 'appearance' ? tokens.accent : tokens.border,
-            },
-          ]}
-        >
-          <Text style={[styles.appearanceIcon, { color: tokens.accent }]}>
-            {appearance === 'night' ? '☀' : '☾'}
+        <View style={styles.progress}>
+          <Text style={[styles.time, secondary]}>
+            {playbackClock(status.position)}
           </Text>
-        </Pressable>
+          <View style={styles.seek}>
+            <SeekControl
+              position={status.position}
+              duration={duration}
+              disabled={!canSeek}
+              onSeek={onSeek}
+            />
+          </View>
+          <Text style={[styles.time, secondary]}>
+            {playbackClock(duration)}
+          </Text>
+        </View>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  artwork: { borderRadius: 10, height: 36, width: 36 },
-  appearanceButton: {
-    alignItems: 'center',
-    borderRadius: 14,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: 'center',
-    width: 44,
-  },
-  appearanceIcon: { fontSize: 23, lineHeight: 27 },
-  control: {
-    alignItems: 'center',
-    borderRadius: 999,
-    borderWidth: 1,
-    height: 44,
-    justifyContent: 'center',
-    width: 44,
-  },
-  controlIcon: { fontSize: 22, fontWeight: '700' },
-  controls: {
-    alignItems: 'center',
+  outer: { borderTopWidth: 1, paddingHorizontal: 16, paddingVertical: 8 },
+  shell: { width: '100%', maxWidth: 1240, alignSelf: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  stackedRow: { flexDirection: 'column', gap: 0 },
+  identity: { flex: 1, minWidth: 0 },
+  stackedIdentity: { flex: 0, alignSelf: 'stretch' },
+  balance: { flex: 1, minWidth: 0 },
+  open: {
+    flex: 1,
+    minWidth: 0,
     flexDirection: 'row',
-    gap: 4,
-    justifyContent: 'center',
-  },
-  contentRow: {
     alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: 6,
-  },
-  disabled: { opacity: 0.45 },
-  dock: {
-    alignSelf: 'center',
-    borderRadius: 22,
-    borderWidth: 1,
-    gap: 5,
-    maxWidth: 768,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.18,
-    shadowRadius: 30,
-    width: '94%',
-  },
-  identity: {
-    alignItems: 'center',
+    gap: 10,
+    minHeight: 52,
+    borderWidth: 2,
     borderRadius: 12,
-    gap: 1,
-    justifyContent: 'center',
-    minHeight: 66,
-    width: 96,
   },
-  wideIdentity: { width: 140 },
-  playButton: {
-    alignItems: 'center',
-    borderRadius: 999,
-    height: 48,
-    justifyContent: 'center',
-    width: 48,
+  cover: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
   },
-  playIcon: { fontSize: 18, fontWeight: '700' },
-  progress: { borderRadius: 99, height: '100%' },
-  progressTrack: { borderRadius: 99, flex: 1, height: 4, overflow: 'hidden' },
-  state: { fontSize: 9 },
-  time: { fontSize: 11, minWidth: 34, textAlign: 'center' },
-  timeline: { alignItems: 'center', flexDirection: 'row', gap: 8 },
-  title: { fontSize: 11, fontWeight: '700' },
+  copy: { flex: 1, minWidth: 0, gap: 2 },
+  title: { fontSize: 16 },
+  state: { fontSize: 12, lineHeight: 18 },
+  controls: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  control: { width: 48, minHeight: 48, paddingHorizontal: 0 },
+  skip: { width: 44, minHeight: 44, paddingHorizontal: 0 },
+  progress: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  seek: { flex: 1, minWidth: 44 },
+  time: { fontSize: 12, lineHeight: 18 },
 });

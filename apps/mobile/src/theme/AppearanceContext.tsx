@@ -18,40 +18,52 @@ export interface AppearanceTokens {
   headingFont: string;
   bodyFont: string;
   labelFont: string;
+  focus: string;
+  lilac: string;
+  lilacText: string;
+  error: string;
 }
 
 const appearances: Record<Appearance, AppearanceTokens> = {
   day: {
-    background: '#FAF7F2',
-    surface: 'rgba(255, 255, 255, 0.94)',
-    surfaceRaised: 'rgba(255, 253, 250, 0.96)',
-    text: '#243E63',
-    textMuted: '#596B7E',
-    accent: '#E88D67',
+    background: '#FFF8EB',
+    surface: '#FFFCF5',
+    surfaceRaised: '#FFFFFF',
+    text: '#344B42',
+    textMuted: '#5E695B',
+    accent: '#42634C',
     accentText: '#FFFFFF',
-    secondaryAccent: '#89B4A1',
-    border: 'rgba(120, 78, 58, 0.16)',
-    chip: '#DDE9F5',
-    glow: '#B95F39',
-    headingFont: 'PlusJakartaSans_700Bold',
+    secondaryAccent: '#E7EBCF',
+    border: '#D5D9C9',
+    chip: '#E7EBCF',
+    glow: '#42634C',
+    headingFont: 'Fredoka_500Medium',
     bodyFont: 'NunitoSans_400Regular',
-    labelFont: 'PlusJakartaSans_600SemiBold',
+    labelFont: 'NunitoSans_700Bold',
+    focus: '#634C71',
+    lilac: '#E9DDF0',
+    lilacText: '#634C71',
+    error: '#A04439',
   },
   night: {
-    background: '#0A0F1D',
-    surface: 'rgba(7, 10, 20, 0.92)',
-    surfaceRaised: 'rgba(17, 26, 43, 0.94)',
-    text: '#E2E8F0',
-    textMuted: '#B8C5D7',
-    accent: '#F3C969',
-    accentText: '#15213A',
-    secondaryAccent: '#52658C',
-    border: 'rgba(169, 188, 220, 0.24)',
-    chip: '#19263E',
-    glow: '#F3C969',
-    headingFont: 'PlusJakartaSans_700Bold',
+    background: '#19223C',
+    surface: '#24314B',
+    surfaceRaised: '#24314B',
+    text: '#FFF1D4',
+    textMuted: '#C5CADB',
+    accent: '#F0D49E',
+    accentText: '#303248',
+    secondaryAccent: '#303A55',
+    border: '#4B5671',
+    chip: '#303A55',
+    glow: '#F0D49E',
+    headingFont: 'Fredoka_500Medium',
     bodyFont: 'NunitoSans_400Regular',
-    labelFont: 'PlusJakartaSans_600SemiBold',
+    labelFont: 'NunitoSans_700Bold',
+    focus: '#EADCF4',
+    lilac: '#443B5B',
+    lilacText: '#EADCF4',
+    error: '#FFB4A8',
   },
 };
 

@@ -3,6 +3,7 @@
 The intended routing is `https://umcontodemae.com.br/` for the story web app,
 `/api/v1` on that origin for its API, and `https://octoble.com/apigateway/`
 for the existing gateway. Preserve the current gateway database and volumes.
+The gateway API is exposed at `https://octoble.com/apigateway/api`.
 `contodemae.com.br`, `umcontodemae.com`, and `contodemae.com` permanently
 redirect to the corresponding path and query on `umcontodemae.com.br`.
 
@@ -20,12 +21,12 @@ requires appropriately reviewed and authorized content.
 
 ## Work required before switching traffic
 
-1. Copy the original gateway frontend from its running container into an empty
-   `deploy/oci/gateway-web` directory using `docker cp`, then run
-   `python3 deploy/oci/prepare-gateway-bundle.py deploy/oci/gateway-web`.
-   The script is intentionally specific to the inspected build and fails if its
-   expected bundle patterns change. Test the resulting frontend and account for
-   existing gateway clients before changing any public API URL.
+1. Build the current gateway frontend from its source repository with
+   `VITE_API_BASE_URL=https://octoble.com/apigateway/api npm run build -w app-api-gateway-frontend -- --base=/apigateway/`.
+   Stage its `dist/` and publish assets before replacing `deploy/oci/gateway-web/index.html`.
+   The `prepare-gateway-bundle.py` script is a fallback for the original legacy
+   bundle only; do not run it on a source build. Account for existing gateway
+   clients before changing any public API URL.
 2. Verify DNS for both domains and `www.umcontodemae.com.br`, HTTPS issuance,
    gateway authentication redirects, cookies, and any CORS or callback URLs.
 3. Build the story web export and backend images from the chosen revision as

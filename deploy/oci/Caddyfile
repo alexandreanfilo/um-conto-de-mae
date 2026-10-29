@@ -30,7 +30,7 @@ octoble.com {
 	encode zstd gzip
 	header Cache-Control "no-cache"
 	redir /apigateway /apigateway/ 308
-	handle_path /apigateway/gateway-api/* {
+	handle_path /apigateway/api/* {
 		reverse_proxy 127.0.0.1:3000
 	}
 	handle_path /apigateway/* {

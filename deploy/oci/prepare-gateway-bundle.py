@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adapt a copy of the deployed gateway frontend for its public subpath."""
+"""Adapt the original legacy gateway bundle; current source builds use Vite --base."""
 
 from pathlib import Path
 import re
@@ -27,7 +27,7 @@ def main() -> None:
     javascript = replace_once(
         javascript,
         "VITE_API_BASE_URL:`http://localhost:3000`",
-        "VITE_API_BASE_URL:`https://octoble.com/apigateway/gateway-api`",
+        "VITE_API_BASE_URL:`https://octoble.com/apigateway/api`",
     )
     for path in ("/assets/", "/foundation/", "/favicon.svg"):
         if path not in html:
